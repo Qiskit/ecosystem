@@ -68,8 +68,10 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     ```
     """
     if coming_releases_toml.startswith("http"):
-        with urllib.request.urlopen(coming_releases_toml) as response:
-            releases = tomllib.load(response)
+        ...
+        # fetch the TOML from the URL.
+        # with urllib.request.urlopen(coming_releases_toml) as response:
+        #     releases = tomllib.load(response)
     else:
         releases = tomllib.loads(Path(coming_releases_toml).read_text())
     now = datetime.now(timezone.utc)
