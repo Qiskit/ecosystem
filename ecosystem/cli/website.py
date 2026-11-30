@@ -14,17 +14,18 @@
 
 import re
 import tomllib
-from datetime import datetime, timezone
+from datetime import date, timedelta
 from pathlib import Path
-import ics
-from ics.grammar.parse import ContentLine
+import icalendar
 
 NEW_URL = "https://ibm.com/quantum/ecosystem"
 
-MILESTONES = {
+LABELS = {
     "freeze": "Qiskit {version} feature freeze",
     "rc": "Qiskit {version} release candidate",
     "stable": "Qiskit {version} stable release",
+    "milestone": "Milestone",
+    "project_board": "Project board",
 }
 
 
@@ -57,7 +58,8 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     """
     Generates calendar (ICS) for coming releases, based on a toml linked in coming_releases_toml.
 
-    One all-day event per milestone, named after MILESTONES.
+    One all-day event per date in LABELS. The URL keys there are optional and go in the
+    event body; the milestone is also the event URL.
 
     The TOML format should be:
     ```toml
@@ -65,6 +67,8 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     stable = 2027-04-29
     rc = 2027-04-15
     freeze = 2027-04-01
+    milestone = "https://github.com/Qiskit/qiskit/milestone/101"
+    project_board = "https://github.com/orgs/Qiskit/projects/72"
     ```
     """
     if coming_releases_toml.startswith("http"):
@@ -74,23 +78,41 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
         #     releases = tomllib.load(response)
     else:
         releases = tomllib.loads(Path(coming_releases_toml).read_text())
-    now = datetime.now(timezone.utc)
+    schedule = sorted(
+        (value, version, key)
+        for version, release in releases.items()
+        for key, value in release.items()
+        if isinstance(value, date)
+    )
 
-    cal = ics.Calendar(creator="-//Qiskit//Coming releases//EN")
-    cal.extra.append(ContentLine("X-WR-CALNAME", value="Qiskit releases"))
-
-    for version, milestones in releases.items():
-        for milestone, day in milestones.items():
-            event = ics.Event(
-                name=MILESTONES[milestone].format(version=version),
-                begin=day,
-                uid=f"{version}-{milestone}@qiskit.org",
-                created=now,
-                transparent=True,
+    refresh = timedelta(days=1)  # the site rebuilds nightly, so poll daily
+    # Fixed calendar UID, new() would otherwise make up a different one per run.
+    cal = icalendar.Calendar.new(
+        name="Qiskit releases",
+        prodid="-//Qiskit//Coming releases//EN",
+        uid="coming-releases@qiskit.org",
+        refresh_interval=refresh,
+    )
+    # Outlook reads this one rather than the RFC 7986 REFRESH-INTERVAL.
+    cal.add("x-published-ttl", icalendar.vDuration(refresh))
+    for day, version, stage in schedule:
+        release = releases[version]
+        body = "\n".join(
+            f"{LABELS[key]}: {url}"
+            for key, url in release.items()
+            if isinstance(url, str)
+        )
+        cal.add_component(
+            icalendar.Event.new(
+                # Stable, so regenerating updates events instead of duplicating them.
+                uid=f"{version}-{stage}@qiskit.org",
+                summary=LABELS[stage].format(version=version),
+                start=day,  # a date rather than a datetime makes it all-day
+                description=body or None,
+                url=release.get("milestone"),
+                transparency=icalendar.TRANSP.TRANSPARENT,
             )
-            event.make_all_day()
-            cal.events.add(event)
+        )
 
     Path(output).parent.mkdir(parents=True, exist_ok=True)
-    # Every content line ends in CRLF, including the last one.
-    Path(output).write_text(cal.serialize() + "\r\n", newline="")
+    Path(output).write_bytes(cal.to_ical())
