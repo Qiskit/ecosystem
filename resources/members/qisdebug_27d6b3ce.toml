@@ -11,8 +11,6 @@ interfaces = [
 ]
 category = "Tooling"
 documentation = "https://qisdebug.readthedocs.io"
-packages = [
-  "https://pypi.org/project/qisdebug",
-]
+packages = ["https://pypi.org/project/qisdebug"]
 uuid = "27d6b3ce-865c-42b4-aeb4-188e873208dc"
 maturity = "production-ready"
