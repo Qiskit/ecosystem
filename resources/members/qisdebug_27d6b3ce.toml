@@ -13,13 +13,47 @@ documentation = "https://qisdebug.readthedocs.io"
 packages = ["https://pypi.org/project/qisdebug"]
 uuid = "27d6b3ce-865c-42b4-aeb4-188e873208dc"
 maturity = "production-ready"
+status = "Early Project"
 
 [github]
+url = "https://github.com/kriss-u/QisDebug"
 owner = "kriss-u"
 repo = "QisDebug"
+stars = 1
+homepage = "https://qisplay.nepcodex.com/"
+license = "MIT"
+description = "A findings-first debugger for Qiskit."
+created_at = 2026-07-02
+last_commit = 2026-12-01
+last_activity = 2026-12-01
+topics = [
+  "debugging",
+  "dynamic-analysis",
+  "instrumentation",
+  "qiskit",
+  "quantum-computing",
+  "quantum-software-engineering",
+  "regression-testing",
+  "transpiler-verification",
+]
 
 [badge]
 style = "flat"
 
 [[pypi]]
 package_name = "qisdebug"
+version = "1.3.1"
+last_release_date = 2026-12-01
+license = "MIT"
+description = "Findings-first debugger for Qiskit"
+url = "https://pypi.org/project/qisdebug/"
+development_status = "5 - Production/Stable"
+status = "active"
+maintainers = ["https://pypi.org/user/nullvector/"]
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-11-05
+highest_supported_qiskit_version = "2.6.2"
+last_month_downloads = 834
+last_180_days_downloads = 1320
