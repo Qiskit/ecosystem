@@ -48,7 +48,8 @@
         agenda: {
           type: 'list',
           duration: { months: 4 },
-          dateAlignment: 'day' // from today, not from the 1st of this month
+          dateAlignment: 'day', // from today, not from the 1st of this month
+          dateIncrement: { months: 1 } // arrows page a month at a time
         }
       },
       headerToolbar: {
