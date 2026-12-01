@@ -1,0 +1,19 @@
+name = "QisDebug"
+url = "https://github.com/kriss-u/QisDebug"
+submission_number = 1486
+description = "Finds bugs in Qiskit code without changing it: records circuits, transpilation and results, and points to the line behind each problem."
+contact_info = "krishnaupadhyay1997@gmail.com"
+labels = []
+interfaces = [
+  "Python",
+  "Command-line interface (CLI)",
+  "Graphical User Interface (GUI)",
+]
+category = "Tooling"
+documentation = "https://qisdebug.readthedocs.io"
+packages = [
+  "https://pypi.org/project/qisdebug",
+  "https://github.com/kriss-u/QisDebug/blob/main/pyproject.toml",
+]
+uuid = "27d6b3ce-865c-42b4-aeb4-188e873208dc"
+maturity = "production-ready"
