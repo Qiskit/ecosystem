@@ -1,0 +1,14 @@
+name = "QisPlay"
+url = "https://github.com/kriss-u/QisPlay"
+submission_number = 1488
+description = "Learn and practice Qiskit in your browser, nothing to install: guided course labs, a code editor, plots and Aer simulators."
+contact_info = "krishnaupadhyay1997@gmail.com"
+labels = ["environment setup"]
+interfaces = ["Web interface"]
+website = "https://qisplay.nepcodex.com"
+category = "Game/Educational"
+packages = [
+  "https://github.com/kriss-u/QisPlay/blob/main/public/wheels/requirements.txt",
+]
+uuid = "338806b7-ef13-431c-8511-29ea93f93699"
+maturity = "experimental"
