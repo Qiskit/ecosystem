@@ -14,7 +14,7 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/Qiskit.jl"
 owner = "Qiskit"
 repo = "Qiskit.jl"
-stars = 22
+stars = 23
 homepage = "https://qiskit.github.io/Qiskit.jl"
 license = "Apache-2.0"
 description = "Julia binding for Qiskit"
@@ -23,7 +23,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2025-11-03
 last_commit = 2026-11-18
-last_activity = 2026-11-18
+last_activity = 2026-11-30
 topics = [
   "julia",
   "julia-language",
@@ -47,5 +47,5 @@ release_date = 2026-10-01
 juliahub_url = "https://juliahub.com/ui/Packages/General/Qiskit"
 uuid = "91d9a17d-f964-4b6c-a3c4-2f4cfdea2c95"
 estimated_unique_users = 5
-monthly_downloads = 58
-total_downloads = 160
+monthly_downloads = 53
+total_downloads = 171

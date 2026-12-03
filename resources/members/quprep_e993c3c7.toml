@@ -17,7 +17,7 @@ status = "Early Project"
 url = "https://github.com/quprep/quprep"
 owner = "quprep"
 repo = "quprep"
-stars = 3
+stars = 2
 homepage = "https://quprep.org"
 license = "Apache-2.0"
 description = "QuPrep is an open-source Python library for converting classical datasets into quantum-computing-ready formats. It provides a frame..."
@@ -53,8 +53,8 @@ url = "https://pypi.org/project/quprep/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/org/quprep/"]
-last_month_downloads = 19
-last_180_days_downloads = 477
+last_month_downloads = 39
+last_180_days_downloads = 338
 
 [[pypi.requires]]
 specifier = ">=1.0"

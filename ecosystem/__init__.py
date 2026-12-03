@@ -14,7 +14,7 @@
 
 import fire
 
-from ecosystem.cli import CliMembers, CliCI, build_website
+from ecosystem.cli import CliMembers, CliCI, build_website, build_calendar
 
 
 def main():
@@ -23,6 +23,7 @@ def main():
         {
             "members": CliMembers,
             "build": build_website,
+            "calendar": build_calendar,
             "ci": CliCI,
         }
     )

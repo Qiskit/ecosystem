@@ -20,14 +20,14 @@ maturity = "experimental"
 url = "https://github.com/qiskit-community/bicycle-architecture-compiler"
 owner = "qiskit-community"
 repo = "bicycle-architecture-compiler"
-stars = 43
+stars = 44
 license = "Apache-2.0"
 description = "A compiler prototype targeting a bicycle architecture from PBC circuits"
 total_dependent_repositories = 0
 total_dependent_packages = 13
 created_at = 2025-07-30
 last_commit = 2026-11-10
-last_activity = 2026-11-13
+last_activity = 2026-12-01
 topics = ["compiler", "fault-tolerance", "qiskit", "quantum"]
 
 [badge]
@@ -44,8 +44,8 @@ url = "https://crates.io/crates/bicycle_benchmark"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 1049
-last_90_days_downloads = 114
+total_downloads = 1057
+last_90_days_downloads = 113
 
 [[crates]]
 package_name = "bicycle_cliffords"
@@ -57,8 +57,8 @@ url = "https://crates.io/crates/bicycle_cliffords"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4053
-last_90_days_downloads = 330
+total_downloads = 4068
+last_90_days_downloads = 298
 
 [[crates]]
 package_name = "bicycle_common"
@@ -70,8 +70,8 @@ url = "https://crates.io/crates/bicycle_common"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4284
-last_90_days_downloads = 386
+total_downloads = 4302
+last_90_days_downloads = 355
 
 [[crates]]
 package_name = "bicycle_compiler"
@@ -83,8 +83,8 @@ url = "https://crates.io/crates/bicycle_compiler"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 3801
-last_90_days_downloads = 267
+total_downloads = 3813
+last_90_days_downloads = 234
 
 [[crates]]
 package_name = "bicycle_numerics"
@@ -96,8 +96,8 @@ url = "https://crates.io/crates/bicycle_numerics"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 798
-last_90_days_downloads = 73
+total_downloads = 802
+last_90_days_downloads = 71
 
 [[crates]]
 package_name = "bicycle_random_numerics"
@@ -110,7 +110,7 @@ maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
 total_downloads = 509
-last_90_days_downloads = 17
+last_90_days_downloads = 14
 
 [[cargo]]
 package_name = "bicycle_pyext"
