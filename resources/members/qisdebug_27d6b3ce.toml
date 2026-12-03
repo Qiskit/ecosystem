@@ -25,8 +25,8 @@ homepage = "https://qisdebug.readthedocs.io/"
 license = "MIT"
 description = "A findings-first debugger for Qiskit."
 created_at = 2026-07-02
-last_commit = 2026-12-01
-last_activity = 2026-12-01
+last_commit = 2026-12-02
+last_activity = 2026-12-02
 topics = [
   "debugging",
   "dynamic-analysis",
@@ -57,5 +57,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-11-05
 highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 834
-last_180_days_downloads = 1320
+last_month_downloads = 1182
+last_180_days_downloads = 1669
