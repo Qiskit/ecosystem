@@ -9,7 +9,7 @@ category = "Application"
 packages = []
 uuid = "88fd22ed-6a13-4cfc-95b8-7a7e699224cd"
 maturity = "experimental"
-status = "Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/RexRowan/Qiskit-Certified-QRNG"
@@ -41,6 +41,11 @@ highest_supported_qiskit_version = "2.6.2"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []
+
+[[checks.G12]]
+since = 2026-12-03
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

@@ -9,7 +9,7 @@ category = "Tooling"
 packages = []
 uuid = "4a6945d4-e435-495a-b4cb-fefe6be7c5aa"
 maturity = "experimental"
-status = "Very Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/RexRowan/Qiskit-Magic-Metrics"
@@ -41,6 +41,11 @@ highest_supported_qiskit_version = "2.6.2"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []
+
+[[checks.G12]]
+since = 2026-12-03
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"
