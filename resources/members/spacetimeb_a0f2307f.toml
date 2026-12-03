@@ -10,7 +10,7 @@ reference_paper = "https://arxiv.org/abs/2304.05943"
 packages = ["https://pypi.org/project/qiskit-spacetime-bridge/"]
 uuid = "a0f2307f-3dcf-47e6-ba73-34790ba78901"
 maturity = "as-is"
-status = "Under revision"
+status = "Unmaintained"
 
 [github]
 url = "https://github.com/RexRowan/Spacetime-Bridge"
@@ -48,8 +48,3 @@ last_180_days_downloads = 184
 since = 2026-09-24
 details = "Unmaintained project should have an archived GitHub repository"
 importance = "NICE-TO-HAVE"
-
-[[checks.G12]]
-since = 2026-12-03
-details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
-importance = "IMPORTANT"
