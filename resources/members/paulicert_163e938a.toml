@@ -6,14 +6,14 @@ labels = [
   "error correction",
   "error mitigation",
   "quantum information",
-  "research",
+  "circuit building",
 ]
 interfaces = ["Python"]
 category = "Noise Management"
 documentation = "https://paulicert.moefqy.com"
 packages = ["https://pypi.org/project/paulicert/"]
 uuid = "163e938a-6059-49f3-bacb-a961eb555ddd"
-maturity = "production-ready"
+maturity = "experimental"
 
 [github]
 owner = "moefqy"
