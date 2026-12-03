@@ -1,0 +1,48 @@
+name = "QisPlay"
+url = "https://github.com/kriss-u/QisPlay"
+submission_number = 1488
+description = "Learn and practice Qiskit in your browser, nothing to install: guided course labs, a code editor, plots and Aer simulators."
+contact_info = "krishnaupadhyay1997@gmail.com"
+labels = ["environment setup"]
+interfaces = ["Web interface"]
+website = "https://qisplay.nepcodex.com"
+category = "Game/Educational"
+packages = [
+  "https://github.com/kriss-u/QisPlay/blob/main/public/wheels/requirements.txt",
+]
+uuid = "338806b7-ef13-431c-8511-29ea93f93699"
+maturity = "experimental"
+status = "Very Early Project"
+
+[github]
+url = "https://github.com/kriss-u/QisPlay"
+owner = "kriss-u"
+repo = "QisPlay"
+stars = 2
+homepage = "https://qisplay.nepcodex.com"
+license = "MIT"
+description = "Qiskit Playground on Web"
+created_at = 2026-10-13
+last_commit = 2026-12-02
+last_activity = 2026-11-30
+topics = [
+  "browser",
+  "ide",
+  "playground",
+  "python",
+  "qiskit",
+  "qiskit-aer",
+  "quantum-computing",
+]
+
+[badge]
+url = "https://qisk.it/e-338806b7"
+style = "flat"
+
+[[requirements]]
+file = "public/wheels/requirements.txt"
+requires_qiskit = "==2.6.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-11-05
+highest_supported_qiskit_version = "2.6.2"

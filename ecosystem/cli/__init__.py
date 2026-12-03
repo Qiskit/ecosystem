@@ -13,5 +13,5 @@
 """CLI."""
 
 from .members import CliMembers
-from .website import build_website
+from .website import build_website, build_calendar
 from .ci import CliCI
