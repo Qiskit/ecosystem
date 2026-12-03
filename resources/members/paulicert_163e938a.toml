@@ -1,5 +1,4 @@
 name = "paulicert"
-url = "https://github.com/moefqy/paulicert"
 submission_number = 1490
 description = "Certifies the Pauli Twirl Approximation, minimal selective twirling, and exact logical channels for stabilizer and qLDPC codes."
 contact_info = "moefqy@rocketmail.com"
@@ -15,3 +14,13 @@ documentation = "https://paulicert.moefqy.com"
 packages = ["https://pypi.org/project/paulicert/"]
 uuid = "163e938a-6059-49f3-bacb-a961eb555ddd"
 maturity = "production-ready"
+
+[github]
+owner = "moefqy"
+repo = "paulicert"
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "paulicert"
