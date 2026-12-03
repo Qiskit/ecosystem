@@ -20,7 +20,7 @@ status = "Very Early Project"
 url = "https://github.com/pdd23001/fastcircuit"
 owner = "pdd23001"
 repo = "fastcircuit"
-stars = 6
+stars = 8
 homepage = "https://pdd23001.github.io/fastcircuit/"
 license = "Apache-2.0"
 description = "Write Python. Run your Qiskit code at native speed: one 'with fastcircuit:' line, up to 100× faster, identical results."
@@ -28,7 +28,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2026-11-23
 last_commit = 2026-11-24
-last_activity = 2026-11-25
+last_activity = 2026-12-02
 topics = [
   "compiler",
   "llvm",
@@ -55,7 +55,7 @@ maintainers = ["https://pypi.org/user/parthdanve39/"]
 requires_qiskit = "<2.7,>=2.6.0"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 125
-last_180_days_downloads = 125
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 132
+last_180_days_downloads = 132
