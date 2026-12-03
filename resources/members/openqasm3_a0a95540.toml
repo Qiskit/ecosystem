@@ -47,8 +47,8 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1028653
-last_90_days_downloads = 149115
+total_downloads = 1033647
+last_90_days_downloads = 143871
 
 [[crates]]
 package_name = "oq3_parser"
@@ -64,8 +64,8 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1028218
-last_90_days_downloads = 149077
+total_downloads = 1033215
+last_90_days_downloads = 143832
 
 [[crates]]
 package_name = "oq3_semantics"
@@ -77,8 +77,8 @@ url = "https://crates.io/crates/oq3_semantics"
 maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1021204
-last_90_days_downloads = 146385
+total_downloads = 1025980
+last_90_days_downloads = 140975
 
 [[crates]]
 package_name = "oq3_source_file"
@@ -90,8 +90,8 @@ url = "https://crates.io/crates/oq3_source_file"
 maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1024528
-last_90_days_downloads = 146474
+total_downloads = 1029307
+last_90_days_downloads = 141067
 
 [[crates]]
 package_name = "oq3_syntax"
@@ -107,5 +107,5 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1025394
-last_90_days_downloads = 146944
+total_downloads = 1030188
+last_90_days_downloads = 141493

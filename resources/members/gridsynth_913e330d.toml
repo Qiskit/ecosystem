@@ -19,8 +19,8 @@ description = "high-precision Rust-based synthesizer that decomposes single-qubi
 total_dependent_repositories = 24
 total_dependent_packages = 3
 created_at = 2025-10-21
-last_commit = 2026-08-01
-last_activity = 2026-11-02
+last_commit = 2026-12-01
+last_activity = 2026-12-01
 
 [badge]
 url = "https://qisk.it/e-913e330d"
@@ -36,5 +36,5 @@ url = "https://crates.io/crates/rsgridsynth"
 maintainers = ["https://github.com/to24toro", "https://github.com/qiskit"]
 rust_version = "1.87"
 edition = "2021"
-total_downloads = 250362
-last_90_days_downloads = 91979
+total_downloads = 254370
+last_90_days_downloads = 91244

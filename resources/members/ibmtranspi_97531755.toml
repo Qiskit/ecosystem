@@ -23,8 +23,8 @@ description = "A library to use the Qiskit Transpiler Service and the AI-powered
 total_dependent_repositories = 24
 total_dependent_packages = 2
 created_at = 2024-03-06
-last_commit = 2026-11-18
-last_activity = 2026-11-20
+last_commit = 2026-12-01
+last_activity = 2026-12-01
 
 [badge]
 url = "https://qisk.it/e-97531755"
@@ -32,8 +32,8 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-ibm-transpiler"
-version = "0.18.0"
-last_release_date = 2026-03-10
+version = "0.19.0"
+last_release_date = 2026-12-01
 license = "Apache-2.0"
 description = "A library to use Qiskit IBM Transpiler (https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-transpiler) and the AI transpiler passes (https://quantum.cloud.ibm.com/docs/guides/ai-transpiler-passes)"
 url = "https://pypi.org/project/qiskit-ibm-transpiler/"
@@ -47,5 +47,5 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-11-05
 highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 2416
-last_180_days_downloads = 19298
+last_month_downloads = 2662
+last_180_days_downloads = 19797
