@@ -54,24 +54,24 @@ description = "A source-compiled, type-safe functional quantum programming langu
 url = "https://pypi.org/project/qamomile/"
 status = "active"
 maintainers = ["https://pypi.org/user/jijpypi/"]
-last_month_downloads = 7192
-last_180_days_downloads = 10485
+last_month_downloads = 7124
+last_180_days_downloads = 10529
 
 [[pypi.requires]]
 specifier = "<3,>=2.3.0"
 extra = "qiskit"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[pypi.requires]]
 specifier = "<3,>=2.3.0"
 extra = "qbraid"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[cargo]]
 package_name = "qamomile-compiler"

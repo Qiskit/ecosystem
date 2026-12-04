@@ -23,8 +23,8 @@ description = "Thin and vendor agnostic layer to access, control and monitor und
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2025-08-05
-last_commit = 2026-12-02
-last_activity = 2026-12-02
+last_commit = 2026-12-03
+last_activity = 2026-12-03
 topics = [
   "c",
   "hpc",
@@ -44,15 +44,15 @@ style = "flat"
 
 [[pypi]]
 package_name = "qrmi"
-version = "0.28.1"
-last_release_date = 2026-11-26
+version = "0.28.2"
+last_release_date = 2026-12-03
 license = "Apache-2.0"
 description = "Quantum Resource Management Interface(QRMI)"
 url = "https://pypi.org/project/qrmi/"
 status = "active"
 maintainers = ["https://pypi.org/user/ohtanim/"]
-last_month_downloads = 3562
-last_180_days_downloads = 15606
+last_month_downloads = 3470
+last_180_days_downloads = 15748
 
 [[cargo]]
 package_name = "alice-bob-felis"
@@ -96,7 +96,7 @@ path = "dependencies/pasqal_local_client"
 
 [[cargo]]
 package_name = "qrmi"
-version = "0.28.1"
+version = "0.28.2"
 license = "Apache-2.0"
 description = "Quantum Resource Management Interface(QRMI)"
 edition = "2021"
@@ -127,29 +127,29 @@ file = "examples/qiskit_primitives/maestro_local/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[requirements]]
 file = "examples/task_runner/maestro_local/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[requirements]]
 file = "examples/task_runner/oqtopus/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[requirements]]
 file = "examples/task_runner/qpp/requirements.txt"
 requires_qiskit = "<3,>=1.4.2"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"

@@ -53,10 +53,10 @@ maintainers = ["https://pypi.org/user/roman.wixinger/"]
 requires_qiskit = ">=2.0"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 56
-last_180_days_downloads = 797
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 50
+last_180_days_downloads = 790
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"
