@@ -18,11 +18,11 @@ stars = 27
 homepage = "https://qiskit.github.io/qiskit-qasm3-import"
 license = "Apache-2.0"
 description = "Importer from OpenQASM 3 to Qiskit's QuantumCircuit"
-total_dependent_repositories = 239
+total_dependent_repositories = 240
 total_dependent_packages = 80
 created_at = 2022-11-09
-last_commit = 2026-11-30
-last_activity = 2026-11-30
+last_commit = 2026-12-04
+last_activity = 2026-12-04
 topics = ["openqasm", "qiskit", "quantum-computing"]
 
 [badge]
@@ -46,8 +46,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 446718
-last_180_days_downloads = 2058957
+last_month_downloads = 442078
+last_180_days_downloads = 2073092
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/Qiskit/qiskit-qasm3-import/issues/68, waiting for a release with the fix"

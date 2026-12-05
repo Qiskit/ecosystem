@@ -45,8 +45,8 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-addon-cutting"
-version = "0.10.0"
-last_release_date = 2025-03-28
+version = "0.10.1"
+last_release_date = 2026-12-04
 license = "Apache-2.0"
 description = "Reduce width and depth of quantum circuits by cutting gates and wires."
 url = "https://pypi.org/project/qiskit-addon-cutting/"
@@ -61,5 +61,5 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 2133
-last_180_days_downloads = 27025
+last_month_downloads = 1815
+last_180_days_downloads = 27028
