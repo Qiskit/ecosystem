@@ -12,7 +12,7 @@ labels = [
 ]
 interfaces = ["Python"]
 website = "https://qscope.readthedocs.io/en/latest/"
-category = "Circuit simulator"
+category = "Tooling"
 documentation = "https://qscope.readthedocs.io/en/latest/"
 packages = [
   "https://pypi.org/project/qscope/",
@@ -20,4 +20,4 @@ packages = [
   "https://github.com/Raunakg2005/qscope/blob/main/requirements.txt",
 ]
 uuid = "221fc4a6-f622-4c36-a484-4ccb0c4f3713"
-maturity = "production-ready"
+maturity = "experimental"
