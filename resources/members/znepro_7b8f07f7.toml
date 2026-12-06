@@ -1,0 +1,13 @@
+name = "ZNEPro"
+url = "https://github.com/Znepro/znepro-python"
+submission_number = 1497
+description = "Qiskit client for the ZNEPro single-scale error-mitigation API. One hardware run per ticket, with optional calibration cards."
+contact_info = "info@znepro.com"
+labels = ["error mitigation", "openqasm", "cloud service"]
+interfaces = ["Rust", "Python"]
+website = "https://znepro.com"
+category = "Noise Management"
+documentation = "https://znepro.com/docs"
+packages = ["https://pypi.org/project/znepro"]
+uuid = "7b8f07f7-905c-4aa9-95dd-39aa3eaf6262"
+maturity = "production-ready"
