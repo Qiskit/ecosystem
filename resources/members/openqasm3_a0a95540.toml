@@ -20,14 +20,14 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/openqasm3_parser"
 owner = "Qiskit"
 repo = "openqasm3_parser"
-stars = 28
+stars = 29
 license = "Apache-2.0"
 description = "Parser and semantic analyzer for the OpenQASM3 language "
 total_dependent_repositories = 295
 total_dependent_packages = 14
 created_at = 2024-01-05
 last_commit = 2026-09-24
-last_activity = 2026-11-23
+last_activity = 2026-12-05
 
 [badge]
 url = "https://qisk.it/e-a0a95540"
@@ -47,8 +47,8 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1032047
-last_90_days_downloads = 146250
+total_downloads = 1038513
+last_90_days_downloads = 141234
 
 [[crates]]
 package_name = "oq3_parser"
@@ -64,8 +64,8 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1031610
-last_90_days_downloads = 146209
+total_downloads = 1038079
+last_90_days_downloads = 141192
 
 [[crates]]
 package_name = "oq3_semantics"
@@ -77,8 +77,8 @@ url = "https://crates.io/crates/oq3_semantics"
 maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1024452
-last_90_days_downloads = 143398
+total_downloads = 1030646
+last_90_days_downloads = 138150
 
 [[crates]]
 package_name = "oq3_source_file"
@@ -90,8 +90,8 @@ url = "https://crates.io/crates/oq3_source_file"
 maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1027779
-last_90_days_downloads = 143491
+total_downloads = 1033973
+last_90_days_downloads = 138242
 
 [[crates]]
 package_name = "oq3_syntax"
@@ -107,5 +107,5 @@ maintainers = [
 ]
 rust_version = "1.70"
 edition = "2021"
-total_downloads = 1028652
-last_90_days_downloads = 143936
+total_downloads = 1034859
+last_90_days_downloads = 138664

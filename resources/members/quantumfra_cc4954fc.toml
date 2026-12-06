@@ -9,7 +9,7 @@ reference_paper = "https://arxiv.org/abs/2512.17130"
 packages = []
 uuid = "cc4954fc-12f8-421c-833b-f8de1328cdc0"
 maturity = "experimental"
-status = "Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/qiskit-community/quantum-fragment-methods"
@@ -46,15 +46,13 @@ requires_python = ">=3.8"
 requires_qiskit = ">=1.0.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []
 
 [[checks.Q03]]
-xfailed = "Issue asking for the cap submitted https://github.com/qiskit-community/quantum-fragment-methods/issues/13, waiting for the fix"
-xfailed_until = 2026-11-30
 since = 2026-09-28
 details = "The qiskit requirement in the quantum-fragment-methods manifest in the repository allows a not-yet-released major version of Qiskit"
 discussion = "https://github.com/qiskit-community/quantum-fragment-methods/issues/13"

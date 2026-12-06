@@ -1,14 +1,8 @@
 name = "Zephirum"
 url = "https://github.com/SerenaSolutions/zephirum-lang"
 submission_number = 1432
-description = "Trivalent quantum decision language (Lisp syntax): verdicts are 1, 0, or REFUSED with sealed, traceable receipts. Built on Qiskit."
-labels = [
-  "error mitigation",
-  "QML",
-  "quantum information",
-  "tensor networks",
-  "openqasm",
-]
+description = "Trivalent quantum decision language: verdicts 1, 0 or REFUSED, each with a sealed, verifiable receipt."
+labels = ["quantum information", "openqasm"]
 interfaces = ["Python", "Command-line interface (CLI)"]
 website = "https://serenasolutions.github.io/zephirum-lang/"
 category = "SDK"
@@ -30,8 +24,8 @@ estimated_contributors = 3
 total_dependent_repositories = 1
 total_dependent_packages = 0
 created_at = 2026-10-12
-last_commit = 2026-12-01
-last_activity = 2026-11-30
+last_commit = 2026-12-05
+last_activity = 2026-12-04
 topics = [
   "compiler",
   "cudaq",
@@ -63,10 +57,10 @@ maintainers = ["https://pypi.org/user/ZEPHIRUM_010101010100001/"]
 requires_qiskit = "<3,>=2.6.1"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 1028
-last_180_days_downloads = 1310
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 992
+last_180_days_downloads = 1391
 
 [[python]]
 package_name = "zephirum"
@@ -77,8 +71,8 @@ requires_python = ">=3.10"
 requires_qiskit = "<3,>=2.6.1"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []

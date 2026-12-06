@@ -18,15 +18,15 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/qiskit-ibm-runtime"
 owner = "Qiskit"
 repo = "qiskit-ibm-runtime"
-stars = 244
+stars = 246
 homepage = "https://docs.quantum.ibm.com/api/qiskit-ibm-runtime"
 license = "Apache-2.0"
 description = "Client for IBM Quantum Compute (formerly known as Qiskit Runtime)"
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2021-11-05
-last_commit = 2026-12-01
-last_activity = 2026-12-01
+last_commit = 2026-12-04
+last_activity = 2026-12-05
 topics = ["ibm-quantum", "qiskit"]
 
 [badge]
@@ -45,7 +45,7 @@ maintainers = ["https://pypi.org/org/qiskit/"]
 requires_qiskit = "<3,>=2.3.0"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 473151
-last_180_days_downloads = 3049966
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 445742
+last_180_days_downloads = 3033212
