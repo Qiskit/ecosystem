@@ -11,9 +11,8 @@ labels = [
   "circuit building",
 ]
 interfaces = ["Python"]
-website = "https://qscope.readthedocs.io/en/latest/"
-category = "Tooling"
-documentation = "https://qscope.readthedocs.io/en/latest/"
+category = "Circuit simulator"
+documentation = "https://qscope.readthedocs.io/"
 packages = [
   "https://pypi.org/project/qscope/",
   "https://github.com/Raunakg2005/qscope/blob/main/setup.py",
