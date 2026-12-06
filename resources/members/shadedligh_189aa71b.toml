@@ -25,7 +25,7 @@ total_dependent_repositories = 2
 total_dependent_packages = 2
 created_at = 2025-10-06
 last_commit = 2026-12-02
-last_activity = 2026-12-01
+last_activity = 2026-12-04
 topics = ["qiskit", "qiskit-addon"]
 
 [badge]
@@ -47,7 +47,7 @@ maintainers = [
 requires_qiskit = "<3,>=2.2"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 2286
-last_180_days_downloads = 15086
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 1670
+last_180_days_downloads = 15301

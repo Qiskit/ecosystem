@@ -27,7 +27,7 @@ total_dependent_repositories = 46
 total_dependent_packages = 27
 created_at = 2019-09-11
 last_commit = 2026-12-01
-last_activity = 2026-12-01
+last_activity = 2026-12-04
 topics = [
   "openqasm",
   "python",
@@ -54,24 +54,24 @@ url = "https://pypi.org/project/qbraid/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/qBraid/"]
-last_month_downloads = 25664
-last_180_days_downloads = 126063
+last_month_downloads = 22886
+last_180_days_downloads = 125130
 
 [[pypi.requires]]
 specifier = "<3.0,>=1.0"
 extra = "aqt"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[pypi.requires]]
 specifier = "<3.0,>=1.0"
 extra = "qiskit"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

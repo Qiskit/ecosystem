@@ -23,8 +23,8 @@ estimated_contributors = 3
 total_dependent_repositories = 3
 total_dependent_packages = 1
 created_at = 2026-05-12
-last_commit = 2026-12-01
-last_activity = 2026-12-02
+last_commit = 2026-12-04
+last_activity = 2026-12-04
 
 [badge]
 url = "https://qisk.it/e-3309662b"
@@ -42,7 +42,13 @@ maintainers = ["https://pypi.org/org/qiskit/"]
 requires_qiskit = "<3,>=2.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
-last_month_downloads = 3228
-last_180_days_downloads = 13396
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 2362
+last_180_days_downloads = 13722
+
+[[cargo]]
+package_name = "_internal-r"
+version = "0.1.0"
+edition = "2024"
+crate_type = ["cdylib", "rlib"]

@@ -44,7 +44,7 @@ url = "https://crates.io/crates/bicycle_benchmark"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 1057
+total_downloads = 1059
 last_90_days_downloads = 113
 
 [[crates]]
@@ -57,8 +57,8 @@ url = "https://crates.io/crates/bicycle_cliffords"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4068
-last_90_days_downloads = 298
+total_downloads = 4071
+last_90_days_downloads = 297
 
 [[crates]]
 package_name = "bicycle_common"
@@ -70,8 +70,8 @@ url = "https://crates.io/crates/bicycle_common"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4302
-last_90_days_downloads = 355
+total_downloads = 4306
+last_90_days_downloads = 354
 
 [[crates]]
 package_name = "bicycle_compiler"
@@ -83,7 +83,7 @@ url = "https://crates.io/crates/bicycle_compiler"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 3813
+total_downloads = 3816
 last_90_days_downloads = 234
 
 [[crates]]
@@ -96,7 +96,7 @@ url = "https://crates.io/crates/bicycle_numerics"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 802
+total_downloads = 803
 last_90_days_downloads = 71
 
 [[crates]]
@@ -129,8 +129,8 @@ requires_python = ">=3.11"
 requires_qiskit = ">=2.5"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
-highest_supported_qiskit_version = "2.6.2"
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml", "setup.py"]
 deferred = ["rust_extensions"]
