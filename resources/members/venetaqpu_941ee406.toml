@@ -1,0 +1,14 @@
+name = "veneta-qpu-preflight"
+url = "https://github.com/veneta-ai/veneta-qpu-preflight"
+submission_number = 1499
+description = "Pre-flight check of a plan against a backend's reported calibration, plus a depth-one live probe: PASS, WARN or FAIL with reasons."
+contact_info = "contact@veneta.ai"
+labels = []
+interfaces = ["Python", "Command-line interface (CLI)"]
+website = "https://veneta.ai"
+category = "Tooling"
+packages = [
+  "https://github.com/veneta-ai/veneta-qpu-preflight/blob/main/pyproject.toml",
+]
+uuid = "941ee406-2ad8-4d2b-a3a1-a4464b54847d"
+maturity = "experimental"
