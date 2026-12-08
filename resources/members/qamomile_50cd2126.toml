@@ -25,8 +25,8 @@ estimated_contributors = 15
 total_dependent_repositories = 4
 total_dependent_packages = 2
 created_at = 2023-06-18
-last_commit = 2026-12-02
-last_activity = 2026-12-04
+last_commit = 2026-12-07
+last_activity = 2026-12-07
 topics = [
   "amazon-braket",
   "cirq",
@@ -47,15 +47,15 @@ style = "flat"
 
 [[pypi]]
 package_name = "qamomile"
-version = "0.16.0"
-last_release_date = 2026-11-24
+version = "0.17.0"
+last_release_date = 2026-12-07
 license = "Apache-2.0"
 description = "A source-compiled, type-safe functional quantum programming language"
 url = "https://pypi.org/project/qamomile/"
 status = "active"
 maintainers = ["https://pypi.org/user/jijpypi/"]
-last_month_downloads = 7193
-last_180_days_downloads = 10333
+last_month_downloads = 7153
+last_180_days_downloads = 10352
 
 [[pypi.requires]]
 specifier = "<3,>=2.3.0"

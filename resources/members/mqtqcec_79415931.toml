@@ -19,15 +19,15 @@ maturity = "production-ready"
 url = "https://github.com/munich-quantum-toolkit/qcec"
 owner = "munich-quantum-toolkit"
 repo = "qcec"
-stars = 125
+stars = 126
 homepage = "https://mqt.readthedocs.io/projects/qcec"
 license = "MIT"
 description = "MQT QCEC - A Tool for Quantum Circuit Equivalence Checking"
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2020-01-02
-last_commit = 2026-12-05
-last_activity = 2026-12-05
+last_commit = 2026-12-07
+last_activity = 2026-12-06
 topics = [
   "cpp20",
   "equivalence-checker",
@@ -53,8 +53,8 @@ url = "https://pypi.org/project/mqt-qcec/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
-last_month_downloads = 19098
-last_180_days_downloads = 80882
+last_month_downloads = 20505
+last_180_days_downloads = 82512
 
 [[pypi.requires]]
 specifier = "<3,>=2.1"
