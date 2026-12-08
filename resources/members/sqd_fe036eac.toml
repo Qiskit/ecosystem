@@ -25,8 +25,8 @@ estimated_contributors = 17
 total_dependent_repositories = 21
 total_dependent_packages = 8
 created_at = 2024-08-16
-last_commit = 2026-12-05
-last_activity = 2026-12-06
+last_commit = 2026-12-07
+last_activity = 2026-12-07
 topics = [
   "computational-chemistry",
   "hpc",
@@ -58,8 +58,8 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 14136
-last_180_days_downloads = 187927
+last_month_downloads = 13073
+last_180_days_downloads = 187553
 
 [[pypi.requires]]
 specifier = ">=0"
@@ -78,6 +78,29 @@ highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
 
 [[pypi.requires]]
+specifier = ">=0"
+extra = "notebook-dependencies"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[python]]
+package_name = "qiskit-sqd"
+version = "0.14.0"
+license = "Apache-2.0"
+description = "Classically postprocess noisy quantum samples to yield more accurate energy estimations"
+requires_python = ">=3.11"
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "hatchling.build"
+source = ["pyproject.toml"]
+deferred = []
+
+[[python.requires]]
 specifier = ">=0"
 extra = "notebook-dependencies"
 compatible_with_qiskit_v1 = true
