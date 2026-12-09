@@ -1,0 +1,20 @@
+name = "Topological Seam Quantum Engine"
+url = "https://github.com/333universe/topological-seam-quantum-engine"
+submission_number = 1501
+description = "3+1 topological seam transpiler pass and T1/T2 coherence stabilizer outperforming XY4 dynamical decoupling on IBM Quantum."
+contact_info = "skrub.trebor@gmail.com"
+labels = [
+  "error mitigation",
+  "circuit optimization",
+  "Hamiltonian simulation",
+  "quantum information",
+  "research",
+]
+interfaces = ["Python"]
+category = "Transpiler plugin"
+documentation = "https://github.com/333universe/topological-seam-quantum-engine"
+packages = [
+  "https://github.com/333universe/topological-seam-quantum-engine/blob/main/pyproject.toml",
+]
+uuid = "d597cc03-391b-495e-a373-3667bfffaa4a"
+maturity = "production-ready"
