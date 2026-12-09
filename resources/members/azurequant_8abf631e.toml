@@ -36,15 +36,15 @@ style = "flat"
 
 [[pypi]]
 package_name = "azure-quantum"
-version = "3.13.0"
-last_release_date = 2026-10-01
+version = "3.14.0"
+last_release_date = 2026-12-08
 license = "MIT"
 description = "Python client for Azure Quantum"
 url = "https://pypi.org/project/azure-quantum/"
 status = "active"
 maintainers = ["https://pypi.org/user/microsoft/"]
-last_month_downloads = 89819
-last_180_days_downloads = 253590
+last_month_downloads = 92710
+last_180_days_downloads = 256362
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

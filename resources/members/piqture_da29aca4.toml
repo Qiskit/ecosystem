@@ -27,7 +27,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2022-11-08
 last_commit = 2026-09-24
-last_activity = 2026-09-24
+last_activity = 2026-12-08
 topics = [
   "hacktoberfest",
   "image-processing",
@@ -56,8 +56,8 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 22
-last_180_days_downloads = 174
+last_month_downloads = 24
+last_180_days_downloads = 175
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/SaashaJoshi/piQture/issues/176, waiting for a release with the fix"
