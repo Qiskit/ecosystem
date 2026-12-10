@@ -8,7 +8,7 @@ category = "Application"
 packages = []
 uuid = "b8503609-a794-464e-bd04-cf1b366888c0"
 maturity = "experimental"
-status = "Very Early Project"
+status = "Early Project"
 
 [github]
 url = "https://github.com/qiskit-community/vib-sqd"
@@ -40,12 +40,3 @@ highest_supported_qiskit_version = "2.6.3"
 build_backend = "hatchling.build"
 source = ["pyproject.toml"]
 deferred = []
-
-[[checks.Q03]]
-xfailed = "Issue asking for the cap submitted https://github.com/qiskit-community/vib-sqd/issues/7, waiting for a release with the fix"
-xfailed_until = 2027-02-05
-since = 2026-10-30
-details = "The qiskit requirement in the vib-sqd manifest in the repository allows a not-yet-released major version of Qiskit"
-discussion = "https://github.com/qiskit-community/vib-sqd/issues/7"
-subtest = "python:vib-sqd"
-importance = "RECOMMENDATION"

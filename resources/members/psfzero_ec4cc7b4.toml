@@ -10,7 +10,7 @@ documentation = "status-404://github.com/TN-Holdings-LLC/README/blob/main/LOVE_O
 packages = []
 uuid = "ec4cc7b4-0953-4a29-bea9-d9abeeddc16a"
 maturity = "production-ready"
-status = "Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/TN-Holdings-LLC/psf-zero"
@@ -49,3 +49,8 @@ highest_supported_qiskit_version = "2.5.2"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []
+
+[[checks.016]]
+since = 2026-12-10
+details = "does not resolve: member.documentation (https://github.com/TN-Holdings-LLC/README/blob/main/LOVE_OS_WHITE_PAPER_V1.md)"
+importance = "CRITICAL"
