@@ -30,7 +30,7 @@ estimated_contributors = 31
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2022-09-15
-last_commit = 2026-12-08
+last_commit = 2026-12-09
 last_activity = 2026-12-08
 topics = ["cloud", "python", "qiskit", "qiskit-serverless", "quantum-computing"]
 
@@ -53,14 +53,14 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 9887
-last_180_days_downloads = 97735
+last_month_downloads = 10140
+last_180_days_downloads = 97812
 
 [[python]]
 package_name = "qiskit-serverless-gateway"
 version = "0.1.0"
 requires_python = ">=3.12"
-requires_qiskit = "<3,>=2.6.2"
+requires_qiskit = "<3,>=2.6.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
