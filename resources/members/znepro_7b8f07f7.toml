@@ -17,12 +17,12 @@ status = "Very Early Project"
 url = "https://github.com/Znepro/znepro-python"
 owner = "Znepro"
 repo = "znepro-python"
-stars = 0
+stars = 4
 license = "Apache-2.0"
 description = "Official Python & Rust SDK, multi-QPU hardware calibration adapters (Qiskit, Braket, Cirq, Pytket, Neutral-Atom), and public benchm..."
 created_at = 2026-11-12
-last_commit = 2026-12-09
-last_activity = 2026-12-07
+last_commit = 2026-12-10
+last_activity = 2026-12-10
 
 [badge]
 url = "https://qisk.it/e-7b8f07f7"
@@ -38,8 +38,8 @@ url = "https://pypi.org/project/znepro/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/znepro/"]
-last_month_downloads = 1138
-last_180_days_downloads = 1138
+last_month_downloads = 1151
+last_180_days_downloads = 1151
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"

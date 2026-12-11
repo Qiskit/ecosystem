@@ -18,7 +18,7 @@ maturity = "production-ready"
 url = "https://github.com/microsoft/azure-quantum-python"
 owner = "microsoft"
 repo = "azure-quantum-python"
-stars = 165
+stars = 166
 homepage = "https://learn.microsoft.com/azure/quantum/"
 license = "MIT"
 description = "The azure-quantum python package submits jobs to the Azure Quantum service."
@@ -27,7 +27,7 @@ total_dependent_repositories = 148
 total_dependent_packages = 29
 created_at = 2021-01-05
 last_commit = 2026-12-08
-last_activity = 2026-12-08
+last_activity = 2026-12-10
 topics = ["azure", "azure-sdk-for-python", "microsoft", "python", "quantum"]
 
 [badge]
@@ -43,8 +43,8 @@ description = "Python client for Azure Quantum"
 url = "https://pypi.org/project/azure-quantum/"
 status = "active"
 maintainers = ["https://pypi.org/user/microsoft/"]
-last_month_downloads = 89099
-last_180_days_downloads = 258910
+last_month_downloads = 88251
+last_180_days_downloads = 261992
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

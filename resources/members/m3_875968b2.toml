@@ -17,7 +17,7 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/qiskit-mthree"
 owner = "Qiskit"
 repo = "qiskit-mthree"
-stars = 56
+stars = 57
 homepage = "https://qiskit.github.io/qiskit-mthree/"
 license = "Apache-2.0"
 description = "Matrix-free Measurement Mitigation"
@@ -26,7 +26,7 @@ total_dependent_repositories = 133
 total_dependent_packages = 16
 created_at = 2021-08-16
 last_commit = 2026-09-29
-last_activity = 2026-12-05
+last_activity = 2026-12-10
 topics = ["qiskit", "qiskit-addon"]
 
 [badge]
@@ -50,8 +50,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 18277
-last_180_days_downloads = 175530
+last_month_downloads = 17268
+last_180_days_downloads = 174694
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/Qiskit/qiskit-addon-mthree/issues/287, waiting for a release with the fix"
