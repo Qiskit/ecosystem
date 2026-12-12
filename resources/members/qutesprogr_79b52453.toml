@@ -14,7 +14,6 @@ packages = [
 ]
 uuid = "79b52453-af83-4d4e-8d9b-e54a5ec7e326"
 maturity = "production-ready"
-status = "Under revision"
 
 [github]
 url = "https://github.com/GabrieleMessina/qutes_lang"
@@ -52,3 +51,4 @@ style = "flat"
 since = 2026-12-10
 details = "http://qutes-lang.org/ is not HTTPS"
 importance = "IMPORTANT"
+xfailed = "schema set by GitHub"
