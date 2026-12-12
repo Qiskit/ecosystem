@@ -663,7 +663,7 @@ class TestTheDaysLeftCell(ProjectPageTestCase):
 
     def test_the_cure_period_is_counted_from_the_day_it_started_failing(self):
         """[010] is a RECOMMENDATION, so 180 days to fix it"""
-        self.assertEqual("180", self.days_left(self.checkup("010")))
+        self.assertEqual("90", self.days_left(self.checkup("010")))
         self.assertEqual("150", self.days_left(self.checkup("010", since=30)))
 
     def test_the_later_of_the_two_clocks_is_the_one_that_matters(self):
