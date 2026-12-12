@@ -79,6 +79,9 @@ def checkup_G07(member):
 def checkup_G12(member):
     """Have last commit within the last (age * 2/3) months.
     See https://github.com/orgs/Qiskit/discussions/58"""
+    if member.unmaintained:
+        pytest.skip("projects with no maintenance expectations are exempt")
+
     if member.age_in_months is None:
         pytest.skip("member.age_in_months is None")
 

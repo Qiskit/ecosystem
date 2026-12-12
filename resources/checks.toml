@@ -258,7 +258,7 @@ affects = ['member.github.last_commit']
 category = "ACTIVITY"
 related_to = ['G07']
 cure_period_in_days = 60
-description = "Projects whose GitHub repository is less than 12 months old should have commit activity within the last two thirds of the age of that repository, and in any case within the last 2 months. A project that stops committing this early has little track record to fall back on. Older repositories are covered by the flat window of `[G07]` instead."
+description = "Projects whose GitHub repository is less than 12 months old should have commit activity within the last two thirds of the age of that repository, and in any case within the last 2 months. A project that stops committing this early has little track record to fall back on. Older repositories are covered by the flat window of `[G07]` instead. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
 importance = "IMPORTANT"
 checker = "checkup_github.py::checkup_G12"
 

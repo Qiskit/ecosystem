@@ -102,7 +102,7 @@ class GitHubCheckupsTestCase(TestCase):
 
 
 class TestMaturityGatedCheckups(GitHubCheckupsTestCase):
-    """[G05], [G07], [G08] and [G11] ask whether the project is maintained, which is
+    """[G05], [G07], [G08], [G11] and [G12] ask whether the project is maintained, which is
     `member.maturity`, not the `Unmaintained` status derived from it."""
 
     def test_G05_exempts_as_is_only(self):
@@ -129,6 +129,35 @@ class TestMaturityGatedCheckups(GitHubCheckupsTestCase):
         )
         self.assert_same_for_every_status(
             checker, {"G07"}, months_since_commit=24, maturity="production-ready"
+        )
+
+    def test_G12_exempts_declared_unmaintained(self):
+        """Like [G07], but on the age-proportional window.
+
+        The floor of that window is 2 months, so a young project that declares no
+        maintenance expectations used to fail [G12] for the very thing [G16] already
+        allows it two years of."""
+        checker = "checkup_github.py::checkup_G12"
+        self.assert_same_for_every_status(
+            checker,
+            set(),
+            months_old=3,
+            months_since_commit=3,
+            maturity="as-is",
+        )
+        self.assert_same_for_every_status(
+            checker,
+            set(),
+            months_old=3,
+            months_since_commit=3,
+            maturity="deprecated",
+        )
+        self.assert_same_for_every_status(
+            checker,
+            {"G12"},
+            months_old=3,
+            months_since_commit=3,
+            maturity="experimental",
         )
 
     def test_G08_asks_for_the_repository_to_be_archived(self):
