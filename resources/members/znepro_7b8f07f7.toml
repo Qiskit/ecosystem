@@ -21,8 +21,8 @@ stars = 4
 license = "Apache-2.0"
 description = "Official Python & Rust SDK, multi-QPU hardware calibration adapters (Qiskit, Braket, Cirq, Pytket, Neutral-Atom), and public benchm..."
 created_at = 2026-11-12
-last_commit = 2026-12-10
-last_activity = 2026-12-10
+last_commit = 2026-12-11
+last_activity = 2026-12-11
 
 [badge]
 url = "https://qisk.it/e-7b8f07f7"
@@ -30,16 +30,16 @@ style = "flat"
 
 [[pypi]]
 package_name = "znepro"
-version = "1.1.2"
-last_release_date = 2026-12-07
+version = "1.2.0"
+last_release_date = 2026-12-11
 license = "Apache-2.0"
 description = "Official Python client and multi-hardware calibration SDK for ZNEPro"
 url = "https://pypi.org/project/znepro/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/znepro/"]
-last_month_downloads = 1151
-last_180_days_downloads = 1151
+last_month_downloads = 1208
+last_180_days_downloads = 1208
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
@@ -59,7 +59,7 @@ highest_supported_qiskit_version = "2.6.3"
 
 [[cargo]]
 package_name = "znepro-sdk"
-version = "1.1.2"
+version = "1.2.0"
 license = "Apache-2.0"
 description = "Official hardware-calibration extractors and job payload helpers for the ZNEPro API."
 edition = "2021"

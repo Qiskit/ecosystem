@@ -55,8 +55,8 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 2492
-last_180_days_downloads = 7269
+last_month_downloads = 2457
+last_180_days_downloads = 7227
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/munich-quantum-toolkit/qecc/issues/836, waiting for a release with the fix"

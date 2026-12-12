@@ -21,7 +21,7 @@ license = "Apache-2.0"
 description = "Simulate Qiskit circuits using quimb."
 estimated_contributors = 3
 total_dependent_repositories = 8
-total_dependent_packages = 2
+total_dependent_packages = 3
 created_at = 2024-07-30
 last_commit = 2026-07-10
 last_activity = 2026-07-10
@@ -47,8 +47,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 4720
-last_180_days_downloads = 58345
+last_month_downloads = 4877
+last_180_days_downloads = 58361
 
 [[pypi.requires]]
 specifier = ">=0"
