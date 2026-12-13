@@ -613,7 +613,7 @@ class TestTheCheckupsTable(ProjectPageTestCase):
         """Its id, its title, its importance and what it found"""
         table = self.table(checks={"010": self.checkup("010", details="it says TEST")})
         self.assertIn("[`[010]`](../checkups.md#010)", table)
-        self.assertIn("RECOMMENDATION", table)
+        self.assertIn(CheckData("010").importance, table)
         self.assertIn("it says TEST", table)
 
     def test_the_most_severe_check_up_comes_first(self):
@@ -662,21 +662,26 @@ class TestTheDaysLeftCell(ProjectPageTestCase):
         )
 
     def test_the_cure_period_is_counted_from_the_day_it_started_failing(self):
-        """[010] is a RECOMMENDATION, so 180 days to fix it"""
-        self.assertEqual("90", self.days_left(self.checkup("010")))
-        self.assertEqual("60", self.days_left(self.checkup("010", since=30)))
+        """Read from checks.toml, so this does not break when [010] changes importance"""
+        cure_period = CheckData.checks_toml.cure_period("010")
+        self.assertEqual(str(cure_period), self.days_left(self.checkup("010")))
+        self.assertEqual(
+            str(cure_period - 30), self.days_left(self.checkup("010", since=30))
+        )
 
     def test_the_later_of_the_two_clocks_is_the_one_that_matters(self):
         """The check up needs attention again when both have run out"""
-        until = str(CheckData.today + timedelta(days=200))
+        later = CheckData.checks_toml.cure_period("010") + 20
+        until = str(CheckData.today + timedelta(days=later))
         checkup = self.checkup(
             "010", xfailed="waiting on upstream", xfailed_until=until
         )
-        self.assertEqual("200", self.days_left(checkup))
+        self.assertEqual(str(later), self.days_left(checkup))
 
     def test_a_cure_period_behind_us_is_overdue(self):
         """The number itself is not news anymore; that it ran out is"""
-        self.assertEqual("overdue", self.days_left(self.checkup("010", since=200)))
+        since = CheckData.checks_toml.cure_period("010") + 1
+        self.assertEqual("overdue", self.days_left(self.checkup("010", since=since)))
 
     def test_there_is_nothing_to_count_without_a_starting_day(self):
         """A check up written by hand may not say when it started failing"""

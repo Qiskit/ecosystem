@@ -188,7 +188,7 @@ class TestCli(TestCase):
             "checks": {
                 "010": [
                     {
-                        "importance": "RECOMMENDATION",
+                        "importance": CheckData("010").importance,
                         "xfailed": 'This project is allow to have "test" in its name',
                         "xfailed_until": date.today()
                         + relativedelta(months=Member.DEFAULT_XFAILED_PERIOD_IN_MONTHS),
@@ -196,7 +196,7 @@ class TestCli(TestCase):
                 ],
                 "COC": [
                     {
-                        "importance": "CRITICAL",
+                        "importance": CheckData("COC").importance,
                         "xfailed": "This project does not need to agree the CoC",
                         "xfailed_until": date.today()
                         + relativedelta(months=Member.DEFAULT_XFAILED_PERIOD_IN_MONTHS),
