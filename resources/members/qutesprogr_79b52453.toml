@@ -46,3 +46,9 @@ topics = [
 [badge]
 url = "https://qisk.it/e-79b52453"
 style = "flat"
+
+[[checks.013]]
+since = 2026-12-10
+details = "http://qutes-lang.org/ is not HTTPS"
+importance = "IMPORTANT"
+xfailed = "schema set by GitHub"
