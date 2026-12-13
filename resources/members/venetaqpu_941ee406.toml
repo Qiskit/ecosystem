@@ -5,7 +5,7 @@ description = "Pre-flight check of a plan against a backend's reported calibrati
 contact_info = "contact@veneta.ai"
 labels = ["benchmarking", "utility-scale"]
 interfaces = ["Python", "Command-line interface (CLI)"]
-website = "https://veneta.ai/products/#qpu-preflight"
+website = "https://veneta.ai/products/"
 category = "Tooling"
 packages = [
   "https://github.com/veneta-ai/veneta-qpu-preflight/blob/main/pyproject.toml",
