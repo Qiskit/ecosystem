@@ -2,10 +2,10 @@ name = "Qiskit Bosons"
 url = "https://github.com/Qiskit/qiskit-bosons"
 description = "Extends Qiskit with bosonic operators, boson-to-qubit mappers, and synthesis of bosonic circuits into qubit ones."
 labels = ["physics", "quantum information", "high-level synthesis"]
-interfaces = ["Python", "Rust"]
+interfaces = ["Python"]
 ibm_maintained = true
 category = "Application"
-documentation = "https://qiskit.github.io/qiskit-bosons/"
+documentation = "https://quantum.cloud.ibm.com/docs/en/tools/qiskit-bosons"
 packages = ["https://pypi.org/project/qiskit-bosons/"]
 uuid = "1447380d-21eb-4089-a3aa-e18bb265190f"
 maturity = "experimental"
@@ -16,13 +16,20 @@ url = "https://github.com/Qiskit/qiskit-bosons"
 owner = "Qiskit"
 repo = "qiskit-bosons"
 stars = 6
-homepage = "https://quantum.cloud.ibm.com/docs/en/addons/qiskit-bosons"
+homepage = "https://quantum.cloud.ibm.com/docs/en/tools/qiskit-bosons"
 license = "Apache-2.0"
 description = "A toolkit for working with bosonic systems"
 created_at = 2026-10-28
-last_commit = 2026-12-03
-last_activity = 2026-12-03
-topics = ["qiskit", "qiskit-addon"]
+last_commit = 2026-12-10
+last_activity = 2026-12-10
+topics = [
+  "boson-to-qubit-mapping",
+  "bosons",
+  "qiskit",
+  "quantum-computing",
+  "quantum-optics",
+  "vibrational-structure",
+]
 
 [badge]
 url = "https://qisk.it/e-1447380d"
@@ -30,12 +37,12 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-bosons"
-version = "0.1.0a1"
-last_release_date = 2026-11-04
+version = "0.1.0"
+last_release_date = 2026-12-09
 license = "Apache-2.0"
 description = "A toolkit for working with bosonic systems"
 url = "https://pypi.org/project/qiskit-bosons/"
-development_status = "3 - Alpha"
+development_status = "4 - Beta"
 status = "active"
 maintainers = [
   "https://pypi.org/org/qiskit/",
@@ -46,5 +53,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 163
-last_180_days_downloads = 318
+last_month_downloads = 302
+last_180_days_downloads = 492
