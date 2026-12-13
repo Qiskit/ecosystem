@@ -18,7 +18,7 @@ maturity = "production-ready"
 url = "https://github.com/munich-quantum-toolkit/qecc"
 owner = "munich-quantum-toolkit"
 repo = "qecc"
-stars = 244
+stars = 246
 homepage = "https://mqt.readthedocs.io/projects/qecc"
 license = "MIT"
 description = "MQT QECC - Tools for Quantum Error Correcting Codes"
@@ -26,7 +26,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2022-04-21
 last_commit = 2026-12-06
-last_activity = 2026-12-04
+last_activity = 2026-12-10
 topics = [
   "ldpc-codes",
   "mqt",
@@ -55,14 +55,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 2475
-last_180_days_downloads = 7207
-
-[[checks.Q03]]
-xfailed = "Issue asking for the cap submitted https://github.com/munich-quantum-toolkit/qecc/issues/836, waiting for a release with the fix"
-xfailed_until = 2027-03-31
-since = 2026-08-18
-details = "The qiskit requirement in the mqt-qecc release on PyPI allows a not-yet-released major version of Qiskit"
-discussion = "https://github.com/munich-quantum-toolkit/qecc/issues/836"
-subtest = "pypi:mqt-qecc"
-importance = "RECOMMENDATION"
+last_month_downloads = 2457
+last_180_days_downloads = 7227
