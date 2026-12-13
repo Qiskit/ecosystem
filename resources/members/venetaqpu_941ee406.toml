@@ -1,5 +1,4 @@
 name = "veneta-qpu-preflight"
-url = "https://github.com/veneta-ai/veneta-qpu-preflight"
 submission_number = 1499
 description = "Pre-flight check of a plan against a backend's reported calibration, plus a depth-one live probe: PASS, WARN or FAIL with reasons."
 contact_info = "contact@veneta.ai"
@@ -12,3 +11,10 @@ packages = [
 ]
 uuid = "941ee406-2ad8-4d2b-a3a1-a4464b54847d"
 maturity = "experimental"
+
+[github]
+owner = "veneta-ai"
+repo = "veneta-qpu-preflight"
+
+[badge]
+style = "flat"
