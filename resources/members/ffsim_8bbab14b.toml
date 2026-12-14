@@ -25,8 +25,8 @@ estimated_contributors = 12
 total_dependent_repositories = 28
 total_dependent_packages = 10
 created_at = 2023-08-21
-last_commit = 2026-12-05
-last_activity = 2026-12-05
+last_commit = 2026-12-13
+last_activity = 2026-12-12
 topics = ["qiskit"]
 
 [badge]
@@ -35,8 +35,8 @@ style = "flat"
 
 [[pypi]]
 package_name = "ffsim"
-version = "0.0.86"
-last_release_date = 2026-11-05
+version = "0.0.87"
+last_release_date = 2026-12-13
 license = "Apache-2.0"
 description = "Faster simulation of fermionic quantum circuits."
 url = "https://pypi.org/project/ffsim/"
@@ -45,8 +45,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/kevinsung/",
 ]
-last_month_downloads = 50311
-last_180_days_downloads = 241522
+last_month_downloads = 51596
+last_180_days_downloads = 243706
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
