@@ -8,6 +8,10 @@ interfaces = ["Python", "Web interface"]
 created_at = 2022-12-07
 website = "https://ianreppel.org/zoose-codespace/"
 category = "Game/Educational"
-packages = []
+packages = ["https://github.com/ianreppel/zoose/blob/master/quantum/requirements.txt"]
 uuid = "255ca532-6ea0-404d-a7dc-7181cca2e5bd"
 maturity = "production-ready"
+
+[badge]
+url = "https://qisk.it/e-255ca532"
+style = "flat"
