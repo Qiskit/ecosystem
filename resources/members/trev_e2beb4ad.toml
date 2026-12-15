@@ -23,7 +23,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2026-04-09
 last_commit = 2026-10-09
-last_activity = 2026-11-01
+last_activity = 2026-12-08
 
 [badge]
 url = "https://qisk.it/e-e2beb4ad"
@@ -44,8 +44,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 23
-last_180_days_downloads = 163
+last_month_downloads = 21
+last_180_days_downloads = 157
 
 [[checks.G15]]
 xfailed = "membership predates the checkup"
