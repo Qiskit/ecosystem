@@ -18,7 +18,7 @@ maturity = "production-ready"
 url = "https://github.com/qBraid/qBraid"
 owner = "qBraid"
 repo = "qBraid"
-stars = 121
+stars = 122
 homepage = "https://docs.qbraid.com/v2/sdk"
 license = "Apache-2.0"
 description = "A platform-agnostic quantum runtime framework"
@@ -54,8 +54,8 @@ url = "https://pypi.org/project/qbraid/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/qBraid/"]
-last_month_downloads = 14168
-last_180_days_downloads = 122108
+last_month_downloads = 14034
+last_180_days_downloads = 121914
 
 [[pypi.requires]]
 specifier = "<3.0,>=1.0"

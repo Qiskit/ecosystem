@@ -22,18 +22,12 @@ homepage = "https://quantum.cloud.ibm.com/docs/en/addons/qiskit-addon-sqd"
 license = "Apache-2.0"
 description = "Sample-based Quantum Diagonalization: Classically postprocess noisy quantum samples to yield more accurate eigenvalue estimations."
 estimated_contributors = 17
-total_dependent_repositories = 21
-total_dependent_packages = 8
+total_dependent_repositories = 0
+total_dependent_packages = 1
 created_at = 2024-08-16
-last_commit = 2026-12-14
+last_commit = 2026-12-15
 last_activity = 2026-12-14
-topics = [
-  "computational-chemistry",
-  "hpc",
-  "python",
-  "qiskit-addon",
-  "quantum-computing",
-]
+topics = ["computational-chemistry", "hpc", "qiskit", "quantum-computing"]
 
 [badge]
 url = "https://qisk.it/e-fe036eac"
@@ -41,8 +35,8 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-addon-sqd"
-version = "0.14.2"
-last_release_date = 2026-12-03
+version = "0.15.0"
+last_release_date = 2026-12-15
 license = "Apache-2.0"
 description = "Classically postprocess noisy quantum samples to yield more accurate energy estimations"
 url = "https://pypi.org/project/qiskit-addon-sqd/"
@@ -58,8 +52,8 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 11920
-last_180_days_downloads = 186342
+last_month_downloads = 12243
+last_180_days_downloads = 186167
 
 [[pypi.requires]]
 specifier = ">=0"
@@ -87,7 +81,7 @@ highest_supported_qiskit_version = "2.6.3"
 
 [[python]]
 package_name = "qiskit-sqd"
-version = "0.14.0"
+version = "1.0.0"
 license = "Apache-2.0"
 description = "Classically postprocess noisy quantum samples to yield more accurate energy estimations"
 requires_python = ">=3.11"

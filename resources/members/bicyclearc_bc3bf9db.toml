@@ -27,7 +27,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 13
 created_at = 2025-07-30
 last_commit = 2026-11-10
-last_activity = 2026-12-01
+last_activity = 2026-12-14
 topics = ["compiler", "fault-tolerance", "qiskit", "quantum"]
 
 [badge]
@@ -44,8 +44,8 @@ url = "https://crates.io/crates/bicycle_benchmark"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 1065
-last_90_days_downloads = 110
+total_downloads = 1067
+last_90_days_downloads = 112
 
 [[crates]]
 package_name = "bicycle_cliffords"
@@ -57,8 +57,8 @@ url = "https://crates.io/crates/bicycle_cliffords"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4089
-last_90_days_downloads = 300
+total_downloads = 4093
+last_90_days_downloads = 304
 
 [[crates]]
 package_name = "bicycle_common"
@@ -70,8 +70,8 @@ url = "https://crates.io/crates/bicycle_common"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 4326
-last_90_days_downloads = 355
+total_downloads = 4331
+last_90_days_downloads = 360
 
 [[crates]]
 package_name = "bicycle_compiler"
@@ -83,8 +83,8 @@ url = "https://crates.io/crates/bicycle_compiler"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 3830
-last_90_days_downloads = 237
+total_downloads = 3833
+last_90_days_downloads = 240
 
 [[crates]]
 package_name = "bicycle_numerics"
@@ -96,8 +96,8 @@ url = "https://crates.io/crates/bicycle_numerics"
 maintainers = ["https://github.com/eddieschoute", "https://github.com/qiskit"]
 rust_version = "1.86.0"
 edition = "2024"
-total_downloads = 807
-last_90_days_downloads = 70
+total_downloads = 808
+last_90_days_downloads = 71
 
 [[crates]]
 package_name = "bicycle_random_numerics"
