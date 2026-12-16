@@ -1,0 +1,13 @@
+name = "Ferriq"
+url = "https://github.com/glanzz/ferriq"
+submission_number = 1511
+description = "Ferriq is an exact state-vector simulator written in Rust with Python bindings."
+contact_info = "n.bhargav.c@gmail.com"
+labels = ["optimization"]
+interfaces = ["Rust", "Python"]
+website = "https://glanzz.github.io/ferriq/index.html"
+category = "Circuit simulator"
+documentation = "https://glanzz.github.io/ferriq/index.html"
+packages = []
+uuid = "6862d211-b348-4036-a568-2c3b0f14e3b6"
+maturity = "production-ready"
