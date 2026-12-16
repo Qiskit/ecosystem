@@ -7,6 +7,9 @@ labels = ["optimization", "provider", "openqasm"]
 interfaces = ["Rust", "Python"]
 category = "Circuit simulator"
 documentation = "https://glanzz.github.io/ferriq/"
-packages = ["https://pypi.org/project/ferriq/", "https://crates.io/crates/ferriq"]
+packages = [
+  "https://pypi.org/project/ferriq/",
+  "https://crates.io/crates/ferriq",
+]
 uuid = "6862d211-b348-4036-a568-2c3b0f14e3b6"
 maturity = "experimental"
