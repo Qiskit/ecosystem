@@ -1,5 +1,4 @@
 name = "Ferriq"
-url = "https://github.com/glanzz/ferriq"
 submission_number = 1511
 description = "Ferriq is an exact state-vector simulator written in Rust with Python bindings."
 contact_info = "n.bhargav.c@gmail.com"
@@ -13,3 +12,17 @@ packages = [
 ]
 uuid = "6862d211-b348-4036-a568-2c3b0f14e3b6"
 maturity = "experimental"
+
+[github]
+owner = "glanzz"
+repo = "ferriq"
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "ferriq"
+
+[[crates]]
+package_name = "ferriq"
+url = "https://crates.io/crates/ferriq"
