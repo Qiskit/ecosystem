@@ -70,3 +70,8 @@ highest_supported_qiskit_version = "2.6.3"
 build_backend = "hatchling.build"
 source = ["pyproject.toml"]
 deferred = []
+
+[[checks.016]]
+since = 2026-12-17
+details = "does not resolve: member.documentation (https://qiskit.github.io/qiskit-aqc-tensor/)"
+importance = "CRITICAL"

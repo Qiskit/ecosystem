@@ -52,3 +52,8 @@ highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
 last_month_downloads = 1845
 last_180_days_downloads = 15772
+
+[[checks.G05]]
+since = 2026-12-17
+details = "GitHub repository https://github.com/Qiskit/qiskit-slc archived and project is not `as-is`"
+importance = "CRITICAL"
