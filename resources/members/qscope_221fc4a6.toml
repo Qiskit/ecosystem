@@ -90,9 +90,13 @@ since = 2026-12-17
 details = "The qiskit requirement in the qscope release on PyPI (extra all) allows a not-yet-released major version of Qiskit"
 subtest = "pypi:qscope (extra all)"
 importance = "RECOMMENDATION"
+xfailed = "Waiting for package release. Fixed in main https://github.com/Raunakg2005/qscope/commit/34b8e087ca13a16523055a3a094f1fa0fbca2890"
+xfailed_until = 2027-03-01
 
 [[checks.Q03]]
 since = 2026-12-17
 details = "The qiskit requirement in the qscope release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
 subtest = "pypi:qscope (extra qiskit)"
 importance = "RECOMMENDATION"
+xfailed = "Waiting for package release. Fixed in main https://github.com/Raunakg2005/qscope/commit/34b8e087ca13a16523055a3a094f1fa0fbca2890"
+xfailed_until = 2027-03-01
