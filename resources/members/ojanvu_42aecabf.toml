@@ -8,9 +8,7 @@ interfaces = ["Python"]
 website = "https://ojanvu.com"
 category = "Compute provider"
 documentation = "https://cloud.ojanvu.com/"
-packages = [
-  "https://pypi.org/project/qiskit-ojanvu",
-]
+packages = ["https://pypi.org/project/qiskit-ojanvu"]
 uuid = "42aecabf-feec-4111-9ea0-012330958c00"
 maturity = "experimental"
 status = "Very Early Project"
