@@ -3,14 +3,14 @@ url = "https://github.com/ojanvuquantumlabs/qiskit-ojanvu"
 submission_number = 1514
 description = "Qiskit v2.0+ BackendV2 provider for Ojanvu Planck 2 room-temperature 336-qubit optical QPUs with SamplerV2 and EstimatorV2."
 contact_info = "contact@ojanvu.com"
-labels = ["cloud service", "provider", "openqasm", "optimization", "HPC"]
+labels = ["cloud service", "provider", "openqasm"]
 interfaces = ["Python"]
 website = "https://cloud.ojanvu.com"
 category = "Compute provider"
-documentation = "https://github.com/ojanvuquantumlabs/qiskit-ojanvu"
+documentation = "https://cloud.ojanvu.com/#docs"
 packages = [
   "https://pypi.org/project/qiskit-ojanvu",
   "https://github.com/ojanvuquantumlabs/qiskit-ojanvu/blob/main/pyproject.toml",
 ]
 uuid = "42aecabf-feec-4111-9ea0-012330958c00"
-maturity = "production-ready"
+maturity = "experimental"
