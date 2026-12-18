@@ -5,9 +5,9 @@ description = "Qiskit v2.0+ BackendV2 provider for Ojanvu Planck 2 room-temperat
 contact_info = "contact@ojanvu.com"
 labels = ["cloud service", "provider", "openqasm"]
 interfaces = ["Python"]
-website = "https://cloud.ojanvu.com"
+website = "https://ojanvu.com"
 category = "Compute provider"
-documentation = "https://cloud.ojanvu.com/"
+documentation = "https://cloud.ojanvu.com/#docs"
 packages = [
   "https://pypi.org/project/qiskit-ojanvu",
   "https://github.com/ojanvuquantumlabs/qiskit-ojanvu/blob/main/pyproject.toml",
