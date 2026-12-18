@@ -1,0 +1,43 @@
+name = "Topological Seam Quantum Engine"
+url = "https://github.com/333universe/topological-seam-quantum-engine"
+submission_number = 1501
+description = "Model-free Qiskit transpiler pass and T1/T2 coherence stabilizer using 3-qubit triad partitioning and Triple Attractor echo sequences."
+contact_info = "skrub.trebor@gmail.com"
+labels = ["error mitigation", "quantum information", "research"]
+interfaces = ["Python"]
+category = "Noise Management"
+packages = [
+  "https://github.com/333universe/topological-seam-quantum-engine/blob/main/pyproject.toml",
+]
+uuid = "d597cc03-391b-495e-a373-3667bfffaa4a"
+maturity = "experimental"
+status = "Very Early Project"
+
+[github]
+url = "https://github.com/333universe/topological-seam-quantum-engine"
+owner = "333universe"
+repo = "topological-seam-quantum-engine"
+stars = 0
+license = "MIT"
+description = "A unified **neuro-topological discovery engine** and **model-free quantum hardware stabilizer** governed by a conserved 3+1 barycen..."
+created_at = 2026-12-03
+last_commit = 2026-12-17
+last_activity = 2026-12-17
+
+[badge]
+url = "https://qisk.it/e-d597cc03"
+style = "flat"
+
+[[python]]
+package_name = "topological-seam-engine"
+version = "0.5.0"
+description = "3+1 Conserved Barycentric Seam Engine & Quantum-Classical Topological Discovery Bridge"
+requires_python = ">=3.10"
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
