@@ -66,4 +66,83 @@ highest_supported_qiskit_version = "2.6.3"
 
 [[crates]]
 package_name = "ferriq"
+version = "0.2.0"
+last_release_date = 2026-12-16
+license = "MIT OR Apache-2.0"
+description = "Exact state-vector quantum simulator in Rust, built for VQE and QAOA"
 url = "https://crates.io/crates/ferriq"
+maintainers = ["https://github.com/glanzz"]
+rust_version = "1.75"
+edition = "2021"
+total_downloads = 7
+last_90_days_downloads = 7
+
+[[cargo]]
+package_name = "ferriq-backend"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Experimental hardware backend abstraction for Ferriq"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-backend"
+
+[[cargo]]
+package_name = "ferriq-compiler"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Circuit optimization and compilation for Ferriq"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-compiler"
+
+[[cargo]]
+package_name = "ferriq-core"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Core types and traits for the Ferriq quantum simulator"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-core"
+
+[[cargo]]
+package_name = "ferriq-gates"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Quantum gate library for Ferriq"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-gates"
+
+[[cargo]]
+package_name = "ferriq-macros"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Procedural macros for compile-time gate matrix generation"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-macros"
+
+[[cargo]]
+package_name = "ferriq-sim"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "State-vector simulator, gradients and VQE/QAOA helpers for Ferriq"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-sim"
+
+[[cargo]]
+package_name = "ferriq-state"
+version = "0.2.0"
+license = "MIT OR Apache-2.0"
+description = "Quantum state representations for Ferriq"
+rust_version = "1.75"
+edition = "2021"
+crate_type = ["rlib"]
+path = "ferriq-state"
