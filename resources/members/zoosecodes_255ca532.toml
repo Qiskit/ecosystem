@@ -1,5 +1,4 @@
 name = "Zoose Quantum"
-url = "https://github.com/ianreppel/zoose"
 description = "Run any major quantum library in your browser with only two clicks! No installation required. Ideal for beginners or coders on the go."
 license = "MIT"
 contact_info = "web@ianreppel.org"
@@ -11,6 +10,31 @@ category = "Game/Educational"
 packages = []
 uuid = "255ca532-6ea0-404d-a7dc-7181cca2e5bd"
 maturity = "production-ready"
+
+[github]
+url = "https://github.com/ianreppel/zoose"
+owner = "ianreppel"
+repo = "zoose"
+stars = 5
+homepage = "https://ianreppel.org"
+license = "MIT"
+description = "JupyterLab Docker images for Python with separate flavours for Neo4j and quantum computing libraries"
+estimated_contributors = 3
+created_at = 2021-08-02
+last_commit = 2026-12-15
+last_activity = 2026-12-15
+topics = [
+  "data-science",
+  "geospatial",
+  "gitpod",
+  "gitpod-workspace",
+  "jupyter",
+  "jupyterlab",
+  "neo4j",
+  "notebook",
+  "python",
+  "quantum-computing",
+]
 
 [badge]
 url = "https://qisk.it/e-255ca532"

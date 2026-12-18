@@ -22,7 +22,7 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/qiskit-aer"
 owner = "Qiskit"
 repo = "qiskit-aer"
-stars = 726
+stars = 727
 homepage = "https://qiskit.github.io/qiskit-aer/"
 license = "Apache-2.0"
 description = "Aer is a high performance simulator for quantum circuits that includes noise models"
@@ -30,7 +30,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2018-12-17
 last_commit = 2026-11-24
-last_activity = 2026-12-16
+last_activity = 2026-12-17
 topics = ["gpu", "qiskit", "quantum-computing", "simulator"]
 
 [badge]
@@ -51,8 +51,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 565565
-last_180_days_downloads = 3467180
+last_month_downloads = 572067
+last_180_days_downloads = 3471014
 
 [[pypi]]
 package_name = "qiskit-aer-gpu"
@@ -68,8 +68,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 3980
-last_180_days_downloads = 17637
+last_month_downloads = 4026
+last_180_days_downloads = 17702
 
 [[pypi]]
 package_name = "qiskit-aer-gpu-cu11"
@@ -85,5 +85,5 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 2290
-last_180_days_downloads = 11019
+last_month_downloads = 2316
+last_180_days_downloads = 11048
