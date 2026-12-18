@@ -7,7 +7,7 @@ labels = ["cloud service", "provider", "openqasm"]
 interfaces = ["Python"]
 website = "https://cloud.ojanvu.com"
 category = "Compute provider"
-documentation = "https://cloud.ojanvu.com/#docs"
+documentation = "https://cloud.ojanvu.com/"
 packages = [
   "https://pypi.org/project/qiskit-ojanvu",
   "https://github.com/ojanvuquantumlabs/qiskit-ojanvu/blob/main/pyproject.toml",
