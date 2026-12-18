@@ -513,7 +513,7 @@ class TestCompileJson(UpdateStatusTestCase):
         self.cli_members.compile_json(str(output))
 
         exported = json.loads(output.read_text())["members"][0]
-        self.assertEqual("GPL-3.0", exported["licence"])
+        self.assertEqual("GPL-3.0-only", exported["licence"])
 
     def test_a_falsy_value_is_exported_rather_than_dropped(self):
         """A zero and a false are answers, and dropping them reads as unknown"""

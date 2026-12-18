@@ -12,11 +12,11 @@
 
 """Tests for ecosystem.request.License."""
 
-# pylint: disable=redefined-builtin
+# pylint: disable=redefined-builtin,too-many-public-methods
 
 from unittest import TestCase
 
-from ecosystem.license import License
+from ecosystem.license import License, licensing
 
 
 class TestLicense(TestCase):
@@ -106,3 +106,66 @@ class TestLicense(TestCase):
         license1 = License("Apache Software License", where="pypi")
         license2 = License('BSD 3-Clause "New" or "Revised" License')
         self.assertNotEqual(license1, license2)
+
+    def test_licensing_reads_spdx_ids_names_as_aliases(self):
+        """An added alias parses to its SPDX id inside an expression"""
+        expression = licensing.parse("MIT License OR Apache License, Version 2.0")
+        self.assertEqual("MIT OR Apache-2.0", str(expression))
+
+    def test_licensing_alias_with_an_or_inside(self):
+        """`or` inside a known name is part of the name, not an operator"""
+        expression = licensing.parse('BSD 3-Clause "New" or "Revised" License')
+        self.assertEqual("BSD-3-Clause", str(expression))
+
+    def test_licensing_keeps_or_later_ids(self):
+        """An `-or-later` id is its own SPDX license, not an alias of `-only`"""
+        self.assertEqual("GPL-3.0-or-later", str(licensing.parse("GPL-3.0-or-later")))
+
+    def test_old_short_ids_read_as_only(self):
+        """`GPL-3.0` is a deprecated SPDX id for `GPL-3.0-only`"""
+        self.assertEqual("GPL-3.0-only", License("GPL-3.0").spdx_id)
+        self.assertEqual("LGPL-2.1-only", License("LGPL-2.1").spdx_id)
+
+    def test_or_later_id_is_its_own_license(self):
+        """It used to fold into `-only`, and `LGPL-2.1-or-later` into `LGPL-3.0`"""
+        self.assertEqual("LGPL-2.1-or-later", License("LGPL-2.1-or-later").spdx_id)
+        self.assertTrue(License("LGPL-2.1-or-later").is_osi_approved())
+
+    def test_expression_spdx_id(self):
+        """An expression of aliases is normalized as a whole"""
+        license = License("MIT License OR Apache 2.0", "github")
+        self.assertEqual("MIT OR Apache-2.0", license.spdx_id)
+
+    def test_expression_is_osi_approved(self):
+        """Every license in the expression has to be OSI-approved"""
+        self.assertTrue(License("MIT OR Apache-2.0").is_osi_approved())
+        self.assertFalse(License("MIT OR PolyForm-Strict-1.0.0").is_osi_approved())
+
+    def test_expression_with_an_unknown_license(self):
+        """An unknown license anywhere in it leaves the expression unresolved"""
+        license = License("MIT OR Banana License")
+        self.assertIsNone(license.spdx_id)
+        self.assertEqual("MIT OR Banana License", str(license))
+        self.assertFalse(license.is_osi_approved())
+
+    def test_malformed_expression(self):
+        """A name that does not parse is unresolved"""
+        self.assertIsNone(License("MIT OR").spdx_id)
+
+    def test_a_where_alias_is_only_for_that_source(self):
+        """`Apache Software License@pypi` is the trove classifier, it means nothing elsewhere"""
+        self.assertEqual(
+            "Apache-2.0", License("Apache Software License", "pypi").spdx_id
+        )
+        self.assertIsNone(License("Apache Software License").spdx_id)
+        self.assertIsNone(License("Apache Software License", "github").spdx_id)
+
+    def test_a_where_alias_inside_an_expression(self):
+        """The source applies to the whole declared expression"""
+        license = License("MIT OR Apache Software License", "pypi")
+        self.assertEqual("MIT OR Apache-2.0", license.spdx_id)
+
+    def test_a_plain_alias_applies_from_any_source(self):
+        """Trying the `@where` form first must not hide the plain alias"""
+        self.assertEqual("Apache-2.0", License("Apache V2", "github").spdx_id)
+        self.assertEqual("Apache-2.0", License("Apache V2").spdx_id)
