@@ -16,7 +16,7 @@ url = "https://github.com/TN-Holdings-LLC/psf-zero"
 owner = "TN-Holdings-LLC"
 repo = "psf-zero"
 stars = 2
-license = "AGPL-3.0"
+license = "AGPL-3.0-only"
 description = "A Qiskit-compatible compiler that builds ring and chain circuits for IBM heavy-hex devices by formula, without the calibration map"
 total_dependent_repositories = 0
 total_dependent_packages = 0
@@ -37,7 +37,7 @@ crate_type = ["cdylib", "rlib"]
 [[python]]
 package_name = "psf-zero"
 version = "1.0.0"
-license = "AGPL-3.0"
+license = "AGPL-3.0-or-later"
 description = "A Qiskit transpiler pass that replaces heuristic 2-qubit unitary synthesis with an exact, closed-form Cartan (KAK) decomposition."
 requires_python = ">=3.8"
 requires_qiskit = "==2.5.2"

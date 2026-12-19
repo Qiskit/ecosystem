@@ -17,7 +17,7 @@ maturity = "production-ready"
 url = "https://github.com/Jij-Inc/Qamomile"
 owner = "Jij-Inc"
 repo = "Qamomile"
-stars = 29
+stars = 30
 homepage = "https://jij-inc-qamomile.readthedocs-hosted.com/latest/en/"
 license = "Apache-2.0"
 description = "A type-safe, functional quantum programming language embedded in Python. Write a quantum program (qkernel), then estimate its qubit..."
@@ -26,7 +26,7 @@ total_dependent_repositories = 5
 total_dependent_packages = 2
 created_at = 2023-06-18
 last_commit = 2026-12-11
-last_activity = 2026-12-15
+last_activity = 2026-12-18
 topics = [
   "amazon-braket",
   "cirq",
@@ -54,8 +54,8 @@ description = "A source-compiled, type-safe functional quantum programming langu
 url = "https://pypi.org/project/qamomile/"
 status = "active"
 maintainers = ["https://pypi.org/user/jijpypi/"]
-last_month_downloads = 6288
-last_180_days_downloads = 10775
+last_month_downloads = 6183
+last_180_days_downloads = 10867
 
 [[pypi.requires]]
 specifier = "<3,>=2.3.0"

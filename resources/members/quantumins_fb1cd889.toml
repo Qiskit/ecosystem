@@ -22,8 +22,8 @@ estimated_contributors = 9
 total_dependent_repositories = 28
 total_dependent_packages = 6
 created_at = 2018-10-12
-last_commit = 2026-12-17
-last_activity = 2026-12-17
+last_commit = 2026-12-18
+last_activity = 2026-12-18
 topics = ["qiskit", "quantum-inspire", "sdk"]
 
 [badge]
@@ -32,8 +32,8 @@ style = "flat"
 
 [[pypi]]
 package_name = "quantuminspire"
-version = "4.2.0"
-last_release_date = 2026-10-19
+version = "4.3.0"
+last_release_date = 2026-12-18
 license = "Apache-2.0"
 description = "SDK for the Quantum Inspire platform."
 url = "https://pypi.org/project/quantuminspire/"
@@ -48,5 +48,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2025-08-19
 highest_supported_qiskit_version = "2.1.2"
-last_month_downloads = 725
-last_180_days_downloads = 5881
+last_month_downloads = 714
+last_180_days_downloads = 5757

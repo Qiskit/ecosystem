@@ -23,7 +23,7 @@ license = "Apache-2.0"
 description = "Python/Rust client for the ZNEPro quantum error mitigation API: one hardware run per job, adapters for Qiskit/IBM, Braket, Cirq, CU..."
 created_at = 2026-11-12
 last_commit = 2026-12-18
-last_activity = 2026-12-16
+last_activity = 2026-12-18
 topics = [
   "amazon-braket",
   "cirq",
@@ -45,16 +45,16 @@ style = "flat"
 
 [[pypi]]
 package_name = "znepro"
-version = "1.4.4"
-last_release_date = 2026-12-17
+version = "1.4.5"
+last_release_date = 2026-12-18
 license = "Apache-2.0"
 description = "Official Python client and multi-hardware calibration SDK for ZNEPro"
 url = "https://pypi.org/project/znepro/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/znepro/"]
-last_month_downloads = 2180
-last_180_days_downloads = 2180
+last_month_downloads = 2800
+last_180_days_downloads = 2800
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
