@@ -26,7 +26,7 @@ description = "MQT QCEC - A Tool for Quantum Circuit Equivalence Checking"
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2020-01-02
-last_commit = 2026-12-18
+last_commit = 2026-12-19
 last_activity = 2026-12-18
 topics = [
   "cpp20",
@@ -53,8 +53,8 @@ url = "https://pypi.org/project/mqt-qcec/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
-last_month_downloads = 28585
-last_180_days_downloads = 91802
+last_month_downloads = 28496
+last_180_days_downloads = 91900
 
 [[pypi.requires]]
 specifier = "<3,>=2.1"

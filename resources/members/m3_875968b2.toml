@@ -25,8 +25,8 @@ estimated_contributors = 16
 total_dependent_repositories = 135
 total_dependent_packages = 16
 created_at = 2021-08-16
-last_commit = 2026-12-14
-last_activity = 2026-12-14
+last_commit = 2026-12-19
+last_activity = 2026-12-19
 topics = ["qiskit"]
 
 [badge]
@@ -50,8 +50,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 10925
-last_180_days_downloads = 169667
+last_month_downloads = 10663
+last_180_days_downloads = 169781
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/Qiskit/qiskit-addon-mthree/issues/287, waiting for a release with the fix"
