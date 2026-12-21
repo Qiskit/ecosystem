@@ -208,6 +208,11 @@
           "package_name": {
             "type": "string"
           },
+          "purl": {
+            "$comment": "Package URL (github.com/package-url/purl-spec), derived from `package_name`",
+            "type": "string",
+            "pattern": "^pkg:pypi/[^/]+$"
+          },
           "version": {
             "type": "string"
           },
@@ -319,6 +324,11 @@
           "package_name": {
             "type": "string"
           },
+          "purl": {
+            "$comment": "Package URL (github.com/package-url/purl-spec), derived from `package_name`",
+            "type": "string",
+            "pattern": "^pkg:cargo/[^/]+$"
+          },
           "version": {
             "type": "string"
           },
@@ -368,6 +378,11 @@
         "properties": {
           "package_name": {
             "type": "string"
+          },
+          "purl": {
+            "$comment": "Package URL (github.com/package-url/purl-spec), derived from `package_name`",
+            "type": "string",
+            "pattern": "^pkg:julia/[^/]+$"
           },
           "registry": {
             "type": "string"

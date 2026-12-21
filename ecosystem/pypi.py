@@ -36,6 +36,7 @@ class PyPIData(
 
     dict_keys = [
         "package_name",
+        "purl",
         "version",
         "last_release_date",
         "license",
@@ -75,6 +76,11 @@ class PyPIData(
 
     def __repr__(self):
         return str(self.to_dict())
+
+    @property
+    def purl(self):
+        """Package URL, `pkg:pypi/<name>`; the name is canonical already, as the spec asks"""
+        return f"pkg:pypi/{self.package_name}"
 
     @classmethod
     def from_dict(cls, dictionary: dict):

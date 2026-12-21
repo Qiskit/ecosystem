@@ -114,6 +114,7 @@ class TestCratesDataFetched(CratesTestCase):
         self.assertEqual(
             {
                 "package_name": "banana_parser",
+                "purl": "pkg:cargo/banana_parser",
                 "version": "0.7.0",
                 "last_release_date": date(2024, 10, 30),
                 "license": "Apache-2.0",

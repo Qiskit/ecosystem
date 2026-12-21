@@ -35,6 +35,7 @@ class JuliaData(JsonSerializable):
 
     dict_keys = [
         "package_name",
+        "purl",
         "registry",
         "version",
         "license",
@@ -80,6 +81,11 @@ class JuliaData(JsonSerializable):
 
     def __repr__(self):
         return str(self.to_dict())
+
+    @property
+    def purl(self):
+        """Package URL, `pkg:julia/<name>`, or None before a juliapackages.com URL is resolved"""
+        return f"pkg:julia/{self.package_name}" if self.package_name else None
 
     def to_dict(self, keys=None) -> dict:
         return super().to_dict(keys=keys or JuliaData.dict_keys)
