@@ -29,6 +29,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "mps-to-circuit"
+purl = "pkg:pypi/mps-to-circuit"
 version = "0.1.2"
 last_release_date = 2025-03-10
 description = "Tool to convert a matrix product state to a Qiskit quantum circuit."

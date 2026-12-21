@@ -35,6 +35,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-addon-slc"
+purl = "pkg:pypi/qiskit-addon-slc"
 version = "0.2.1"
 last_release_date = 2026-12-15
 license = "Apache-2.0"

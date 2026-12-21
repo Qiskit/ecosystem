@@ -31,6 +31,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "pennylane-qiskit"
+purl = "pkg:pypi/pennylane-qiskit"
 version = "0.45.1"
 last_release_date = 2026-10-29
 license = "Apache-2.0"

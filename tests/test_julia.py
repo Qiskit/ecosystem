@@ -129,6 +129,7 @@ class TestJuliaData(TestCase):
             data.to_dict(),
             {
                 "package_name": PACKAGE_NAME,
+                "purl": f"pkg:julia/{PACKAGE_NAME}?uuid={PACKAGE_UUID}",
                 "registry": "General",
                 "version": "1.2.3",
                 "release_date": date(2024, 1, 1),

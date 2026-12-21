@@ -30,6 +30,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-waveform-sim"
+purl = "pkg:pypi/qiskit-waveform-sim"
 version = "0.3.0"
 last_release_date = 2026-10-24
 license = "Apache-2.0"

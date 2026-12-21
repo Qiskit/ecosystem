@@ -45,6 +45,7 @@ class CratesData(JsonSerializable):
 
     dict_keys = [
         "package_name",
+        "purl",
         "version",
         "last_release_date",
         "license",
@@ -71,6 +72,11 @@ class CratesData(JsonSerializable):
 
     def __repr__(self):
         return str(self.to_dict())
+
+    @property
+    def purl(self):
+        """Package URL, `pkg:cargo/<name>`"""
+        return f"pkg:cargo/{self.package_name}"
 
     def to_dict(self, keys=None) -> dict:
         return super().to_dict(keys=keys or CratesData.dict_keys)

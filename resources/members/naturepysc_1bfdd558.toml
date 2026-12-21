@@ -32,6 +32,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-nature-pyscf"
+purl = "pkg:pypi/qiskit-nature-pyscf"
 version = "0.4.0"
 last_release_date = 2024-02-23
 license = "Apache-2.0"

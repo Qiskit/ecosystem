@@ -70,6 +70,7 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             self.assertDictEqual(
                 {
                     "package_name": "banana-compiler",
+                    "purl": "pkg:pypi/banana-compiler",
                     "version": "1.0.0",
                     "requires_qiskit": ">=1,<2",
                     "compatible_with_qiskit_v1": True,

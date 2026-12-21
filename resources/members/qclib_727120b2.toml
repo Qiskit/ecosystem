@@ -30,6 +30,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qclib"
+purl = "pkg:pypi/qclib"
 version = "0.1.15"
 last_release_date = 2025-07-28
 description = "A quantum computing library using qiskit"

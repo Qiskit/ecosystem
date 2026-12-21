@@ -46,6 +46,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "checks-superstaq"
+purl = "pkg:pypi/checks-superstaq"
 version = "0.5.70"
 last_release_date = 2026-09-30
 license = "Apache-2.0"
@@ -58,6 +59,7 @@ last_180_days_downloads = 54977
 
 [[pypi]]
 package_name = "cirq-superstaq"
+purl = "pkg:pypi/cirq-superstaq"
 version = "0.5.70"
 last_release_date = 2026-09-30
 license = "Apache-2.0"
@@ -74,6 +76,7 @@ last_180_days_downloads = 41587
 
 [[pypi]]
 package_name = "general-superstaq"
+purl = "pkg:pypi/general-superstaq"
 version = "0.5.70"
 last_release_date = 2026-09-30
 license = "Apache-2.0"
@@ -86,6 +89,7 @@ last_180_days_downloads = 43679
 
 [[pypi]]
 package_name = "qiskit-superstaq"
+purl = "pkg:pypi/qiskit-superstaq"
 version = "0.5.70"
 last_release_date = 2026-09-30
 license = "Apache-2.0"
@@ -118,6 +122,7 @@ highest_supported_qiskit_version = "2.6.3"
 
 [[pypi]]
 package_name = "supermarq"
+purl = "pkg:pypi/supermarq"
 version = "0.5.70"
 last_release_date = 2026-09-30
 license = "Apache-2.0"

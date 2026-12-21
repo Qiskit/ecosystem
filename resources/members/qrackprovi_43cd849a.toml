@@ -33,6 +33,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-qrack-provider"
+purl = "pkg:pypi/qiskit-qrack-provider"
 version = "1.26.1"
 last_release_date = 2026-12-13
 license = "Apache-2.0"

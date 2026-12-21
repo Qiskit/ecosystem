@@ -33,6 +33,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-scaleway"
+purl = "pkg:pypi/qiskit-scaleway"
 version = "0.3.13"
 last_release_date = 2026-06-10
 license = "Apache-2.0"

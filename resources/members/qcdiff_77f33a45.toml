@@ -46,6 +46,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qcdiff"
+purl = "pkg:pypi/qcdiff"
 version = "0.2.1"
 last_release_date = 2026-10-16
 license = "Apache-2.0"
@@ -59,6 +60,7 @@ last_180_days_downloads = 607
 
 [[crates]]
 package_name = "qcdiff"
+purl = "pkg:cargo/qcdiff"
 version = "0.2.0"
 last_release_date = 2026-10-12
 license = "Apache-2.0"
@@ -71,6 +73,7 @@ last_90_days_downloads = 35
 
 [[crates]]
 package_name = "qcdiff-core"
+purl = "pkg:cargo/qcdiff-core"
 version = "0.1.0"
 last_release_date = 2026-10-12
 license = "Apache-2.0"

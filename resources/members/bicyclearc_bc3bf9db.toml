@@ -36,6 +36,7 @@ style = "flat"
 
 [[crates]]
 package_name = "bicycle_benchmark"
+purl = "pkg:cargo/bicycle_benchmark"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
@@ -49,6 +50,7 @@ last_90_days_downloads = 109
 
 [[crates]]
 package_name = "bicycle_cliffords"
+purl = "pkg:cargo/bicycle_cliffords"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
@@ -62,6 +64,7 @@ last_90_days_downloads = 276
 
 [[crates]]
 package_name = "bicycle_common"
+purl = "pkg:cargo/bicycle_common"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
@@ -75,6 +78,7 @@ last_90_days_downloads = 331
 
 [[crates]]
 package_name = "bicycle_compiler"
+purl = "pkg:cargo/bicycle_compiler"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
@@ -88,6 +92,7 @@ last_90_days_downloads = 214
 
 [[crates]]
 package_name = "bicycle_numerics"
+purl = "pkg:cargo/bicycle_numerics"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
@@ -101,6 +106,7 @@ last_90_days_downloads = 70
 
 [[crates]]
 package_name = "bicycle_random_numerics"
+purl = "pkg:cargo/bicycle_random_numerics"
 version = "0.3.0"
 last_release_date = 2026-10-29
 license = "Apache-2.0"
