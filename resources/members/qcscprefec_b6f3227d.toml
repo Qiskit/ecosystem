@@ -32,7 +32,7 @@ license = "Apache-2.0"
 description = "A modular workspace for portable HPC workflow orchestration with Prefect."
 created_at = 2026-04-10
 last_commit = 2026-12-19
-last_activity = 2026-12-19
+last_activity = 2026-12-18
 
 [badge]
 url = "https://qisk.it/e-b6f3227d"
@@ -50,7 +50,7 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 106
+last_month_downloads = 107
 last_180_days_downloads = 900
 
 [[pypi]]
@@ -65,8 +65,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 116
-last_180_days_downloads = 1164
+last_month_downloads = 114
+last_180_days_downloads = 1165
 
 [[pypi]]
 package_name = "qcsc-prefect-blocks"
@@ -81,7 +81,7 @@ maintainers = [
   "https://pypi.org/user/hitomitak/",
 ]
 last_month_downloads = 112
-last_180_days_downloads = 1152
+last_180_days_downloads = 1134
 
 [[pypi]]
 package_name = "qcsc-prefect-core"
@@ -95,8 +95,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 121
-last_180_days_downloads = 1233
+last_month_downloads = 124
+last_180_days_downloads = 1237
 
 [[pypi]]
 package_name = "qcsc-prefect-dice"
@@ -111,7 +111,7 @@ maintainers = [
   "https://pypi.org/user/hitomitak/",
 ]
 last_month_downloads = 103
-last_180_days_downloads = 840
+last_180_days_downloads = 838
 
 [[pypi]]
 package_name = "qcsc-prefect-executor"
@@ -125,8 +125,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 107
-last_180_days_downloads = 1116
+last_month_downloads = 105
+last_180_days_downloads = 1117
 
 [[pypi]]
 package_name = "qcsc-prefect-fulqrum"
@@ -140,8 +140,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 54
-last_180_days_downloads = 197
+last_month_downloads = 57
+last_180_days_downloads = 200
 
 [[pypi]]
 package_name = "qcsc-prefect-qiskit"
@@ -155,7 +155,7 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 102
+last_month_downloads = 101
 last_180_days_downloads = 897
 
 [[pypi]]
@@ -170,8 +170,8 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 43
-last_180_days_downloads = 176
+last_month_downloads = 41
+last_180_days_downloads = 177
 
 [[python]]
 package_name = "qcsc-prefect"
