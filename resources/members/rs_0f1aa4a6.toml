@@ -5,7 +5,7 @@ labels = ["circuit building"]
 interfaces = ["Rust"]
 ibm_maintained = true
 category = "Language binding"
-packages = []
+packages = ["https://crates.io/crates/qiskit-pyo3-ffi"]
 uuid = "0f1aa4a6-6012-4f23-afe9-17436f718460"
 maturity = "experimental"
 status = "Qiskit Project"
@@ -27,6 +27,20 @@ last_activity = 2026-12-19
 [badge]
 url = "https://qisk.it/e-0f1aa4a6"
 style = "flat"
+
+[[crates]]
+package_name = "qiskit-pyo3-ffi"
+purl = "pkg:cargo/qiskit-pyo3-ffi"
+version = "0.1.0"
+last_release_date = 2026-12-21
+license = "Apache-2.0"
+description = "Raw bindings to the Qiskit C FFI accessed through the Python-space 'qiskit' package"
+url = "https://crates.io/crates/qiskit-pyo3-ffi"
+maintainers = ["https://github.com/Cryoris", "https://github.com/qiskit"]
+rust_version = "1.85"
+edition = "2021"
+total_downloads = 18
+last_90_days_downloads = 18
 
 [[cargo]]
 package_name = "qiskit"
