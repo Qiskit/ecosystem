@@ -31,6 +31,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-code-assistant-jupyterlab"
+purl = "pkg:pypi/qiskit-code-assistant-jupyterlab"
 version = "0.11.0"
 last_release_date = 2026-02-16
 license = "Apache-2.0"

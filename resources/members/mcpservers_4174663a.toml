@@ -37,6 +37,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-docs-mcp-server"
+purl = "pkg:pypi/qiskit-docs-mcp-server"
 version = "0.3.0"
 last_release_date = 2026-07-13
 license = "Apache-2.0"
@@ -53,6 +54,7 @@ last_180_days_downloads = 6442
 
 [[pypi]]
 package_name = "qiskit-gym-mcp-server"
+purl = "pkg:pypi/qiskit-gym-mcp-server"
 version = "0.4.2"
 last_release_date = 2026-10-08
 license = "Apache-2.0"
@@ -73,6 +75,7 @@ last_180_days_downloads = 7340
 
 [[pypi]]
 package_name = "qiskit-ibm-runtime-mcp-server"
+purl = "pkg:pypi/qiskit-ibm-runtime-mcp-server"
 version = "0.6.2"
 last_release_date = 2026-10-08
 license = "Apache-2.0"
@@ -88,6 +91,7 @@ last_180_days_downloads = 8678
 
 [[pypi]]
 package_name = "qiskit-ibm-transpiler-mcp-server"
+purl = "pkg:pypi/qiskit-ibm-transpiler-mcp-server"
 version = "0.4.1"
 last_release_date = 2026-07-13
 license = "Apache-2.0"
@@ -103,6 +107,7 @@ last_180_days_downloads = 6900
 
 [[pypi]]
 package_name = "qiskit-mcp-server"
+purl = "pkg:pypi/qiskit-mcp-server"
 version = "0.3.2"
 last_release_date = 2026-10-08
 license = "Apache-2.0"
@@ -123,6 +128,7 @@ last_180_days_downloads = 14745
 
 [[pypi]]
 package_name = "qiskit-mcp-servers"
+purl = "pkg:pypi/qiskit-mcp-servers"
 version = "0.12.1"
 last_release_date = 2026-10-08
 license = "Apache-2.0"

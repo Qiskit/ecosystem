@@ -29,6 +29,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-ibm-catalog"
+purl = "pkg:pypi/qiskit-ibm-catalog"
 version = "0.23.1"
 last_release_date = 2026-12-18
 license = "Apache-2.0"

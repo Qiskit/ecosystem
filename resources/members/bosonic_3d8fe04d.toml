@@ -30,6 +30,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "bosonic-qiskit"
+purl = "pkg:pypi/bosonic-qiskit"
 version = "15.1"
 last_release_date = 2025-12-09
 description = "National Quantum Initiative Co-design Center for Quantum Advantage bosonic Qiskit simulator"

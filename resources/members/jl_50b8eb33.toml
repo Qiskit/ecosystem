@@ -39,6 +39,7 @@ style = "flat"
 
 [[julia]]
 package_name = "Qiskit"
+purl = "pkg:julia/Qiskit"
 registry = "General"
 version = "0.6.1"
 license = "Apache-2.0"

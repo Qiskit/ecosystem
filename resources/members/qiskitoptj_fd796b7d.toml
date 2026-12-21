@@ -33,6 +33,7 @@ style = "flat"
 
 [[julia]]
 package_name = "QiskitOpt"
+purl = "pkg:julia/QiskitOpt"
 registry = "General"
 version = "0.8.0"
 license = "MIT"

@@ -33,6 +33,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-qm-provider"
+purl = "pkg:pypi/qiskit-qm-provider"
 version = "0.5.0"
 last_release_date = 2026-11-10
 license = "Apache-2.0"

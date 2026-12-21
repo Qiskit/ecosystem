@@ -39,6 +39,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-aer"
+purl = "pkg:pypi/qiskit-aer"
 version = "0.18.4"
 last_release_date = 2026-11-17
 license = "Apache-2.0"
@@ -56,6 +57,7 @@ last_180_days_downloads = 3484735
 
 [[pypi]]
 package_name = "qiskit-aer-gpu"
+purl = "pkg:pypi/qiskit-aer-gpu"
 version = "0.18.4"
 last_release_date = 2026-11-17
 license = "Apache-2.0"
@@ -73,6 +75,7 @@ last_180_days_downloads = 17612
 
 [[pypi]]
 package_name = "qiskit-aer-gpu-cu11"
+purl = "pkg:pypi/qiskit-aer-gpu-cu11"
 version = "0.18.4"
 last_release_date = 2026-11-17
 license = "Apache-2.0"

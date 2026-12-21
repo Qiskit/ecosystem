@@ -33,6 +33,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "qiskit-braket-provider"
+purl = "pkg:pypi/qiskit-braket-provider"
 version = "0.30.2"
 last_release_date = 2026-12-15
 license = "Apache-2.0"

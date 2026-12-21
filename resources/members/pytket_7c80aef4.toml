@@ -31,6 +31,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "pytket-qiskit"
+purl = "pkg:pypi/pytket-qiskit"
 version = "0.79.0"
 last_release_date = 2026-10-15
 license = "Apache-2.0"

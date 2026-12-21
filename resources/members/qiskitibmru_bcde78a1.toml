@@ -33,6 +33,7 @@ style = "flat"
 
 [[julia]]
 package_name = "QiskitIBMRuntime"
+purl = "pkg:julia/QiskitIBMRuntime"
 registry = "General"
 version = "0.3.2"
 homepage = "https://qiskit.github.io/QiskitIBMRuntime.jl/"

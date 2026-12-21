@@ -36,6 +36,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "azure-quantum"
+purl = "pkg:pypi/azure-quantum"
 version = "3.14.0"
 last_release_date = 2026-12-08
 license = "MIT"

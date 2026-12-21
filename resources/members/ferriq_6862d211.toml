@@ -46,6 +46,7 @@ style = "flat"
 
 [[pypi]]
 package_name = "ferriq"
+purl = "pkg:pypi/ferriq"
 version = "0.2.0"
 last_release_date = 2026-12-16
 license = "MIT OR Apache-2.0"
@@ -67,6 +68,7 @@ highest_supported_qiskit_version = "2.6.3"
 
 [[crates]]
 package_name = "ferriq"
+purl = "pkg:cargo/ferriq"
 version = "0.2.0"
 last_release_date = 2026-12-16
 license = "MIT OR Apache-2.0"
