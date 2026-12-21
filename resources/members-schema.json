@@ -382,7 +382,7 @@
           "purl": {
             "$comment": "Package URL (github.com/package-url/purl-spec), derived from `package_name`",
             "type": "string",
-            "pattern": "^pkg:julia/[^/]+$"
+            "pattern": "^pkg:julia/[^/?]+\\?uuid=[0-9a-f-]{36}$"
           },
           "registry": {
             "type": "string"

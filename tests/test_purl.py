@@ -18,6 +18,8 @@ from ecosystem.crates import CratesData
 from ecosystem.julia import JuliaData
 from ecosystem.pypi import PyPIData
 
+UUID = "91d9a17d-f964-4b6c-a3c4-2f4cfdea2c95"
+
 
 class TestPurl(TestCase):
     """A purl is derived from `package_name`, never read back from the stored value"""
@@ -31,25 +33,42 @@ class TestPurl(TestCase):
         self.assertEqual("pkg:cargo/banana_parser", CratesData("banana_parser").purl)
 
     def test_julia(self):
-        """Julia names keep their case"""
+        """Julia names keep their case, and the spec requires the uuid"""
         self.assertEqual(
-            "pkg:julia/BananaCompiler", JuliaData(package_name="BananaCompiler").purl
+            f"pkg:julia/BananaCompiler?uuid={UUID}",
+            JuliaData(package_name="BananaCompiler", uuid=UUID).purl,
         )
 
-    def test_julia_without_a_name_has_no_purl(self):
-        """a juliapackages.com URL names no package until it is resolved"""
-        data = JuliaData(juliapackages_url="https://juliapackages.com/p/banana")
+    def test_julia_without_a_uuid_has_no_purl(self):
+        """without its uuid a Julia purl is not valid"""
+        data = JuliaData(package_name="BananaCompiler")
         self.assertIsNone(data.purl)
         self.assertNotIn("purl", data.to_dict())
 
+    def test_julia_without_a_name_has_no_purl(self):
+        """a juliapackages.com URL names no package until it is resolved"""
+        data = JuliaData(
+            juliapackages_url="https://juliapackages.com/p/banana", uuid=UUID
+        )
+        self.assertIsNone(data.purl)
+
+    def test_julia_outside_general_has_no_purl(self):
+        """another registry needs a `repository_url` qualifier, which is not stored"""
+        data = JuliaData(package_name="BananaCompiler", registry="Banana", uuid=UUID)
+        self.assertIsNone(data.purl)
+
     def test_a_stored_purl_is_recomputed(self):
         """a stale value in the member file is overwritten on the next write"""
-        for cls, name, purl in (
-            (PyPIData, "banana", "pkg:pypi/banana"),
-            (CratesData, "banana", "pkg:cargo/banana"),
-            (JuliaData, "Banana", "pkg:julia/Banana"),
+        for cls, stored_dict, purl in (
+            (PyPIData, {"package_name": "banana"}, "pkg:pypi/banana"),
+            (CratesData, {"package_name": "banana"}, "pkg:cargo/banana"),
+            (
+                JuliaData,
+                {"package_name": "Banana", "uuid": UUID},
+                f"pkg:julia/Banana?uuid={UUID}",
+            ),
         ):
             with self.subTest(cls.__name__):
-                stored = cls.from_dict({"package_name": name, "purl": "pkg:x/stale"})
+                stored = cls.from_dict({**stored_dict, "purl": "pkg:x/stale"})
                 self.assertEqual(purl, stored.purl)
                 self.assertEqual(purl, stored.to_dict()["purl"])

@@ -84,8 +84,14 @@ class JuliaData(JsonSerializable):
 
     @property
     def purl(self):
-        """Package URL, `pkg:julia/<name>`, or None before a juliapackages.com URL is resolved"""
-        return f"pkg:julia/{self.package_name}" if self.package_name else None
+        """Package URL, `pkg:julia/<name>?uuid=<uuid>`; the purl spec requires the uuid.
+
+        None outside General: another registry needs a `repository_url` qualifier, and only
+        the registry's name is stored.
+        """
+        if not self.package_name or not self.uuid or self.registry != "General":
+            return None
+        return f"pkg:julia/{self.package_name}?uuid={self.uuid}"
 
     def to_dict(self, keys=None) -> dict:
         return super().to_dict(keys=keys or JuliaData.dict_keys)
