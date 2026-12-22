@@ -98,11 +98,13 @@ class TestBuildSupport(TestCase):
         self.assertEqual(list(self.support()), ["2.1", "2.0", "1.1", "1.0", "1"])
 
     def test_calendar(self):
-        """freeze, rc and stable of each minor, and the end of life of each major"""
+        """freeze, rc and stable of each minor, and the end of support of each major"""
         output = self.tmp / "qiskit.ics"
         build_calendar(str(self.toml), str(output))
         ics = output.read_text()
-        self.assertEqual(ics.count("BEGIN:VEVENT"), 8)
+        self.assertEqual(ics.count("BEGIN:VEVENT"), 9)
+        self.assertIn("SUMMARY:Qiskit 1.x end of bugfix support", ics)
+        self.assertIn("DTSTART;VALUE=DATE:20260801", ics)
         self.assertIn("SUMMARY:Qiskit 1.x end of life", ics)
         self.assertIn("DTSTART;VALUE=DATE:20270201", ics)
         self.assertNotIn(

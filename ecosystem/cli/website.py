@@ -30,6 +30,7 @@ LABELS = {
 }
 # Keyed by major, e.g. ["2"], so they go in the calendar only once per major.
 MAJOR_LABELS = {
+    "bugfix_until": "Qiskit {version}.x end of bugfix support",
     "security_until": "Qiskit {version}.x end of life",
 }
 
@@ -63,9 +64,9 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     """
     Generates calendar (ICS) for coming releases, based on a toml linked in coming_releases_toml.
 
-    One all-day event per date in LABELS, plus the end of life of each major (MAJOR_LABELS).
-    The URL keys there are optional and go in the event body; the milestone is also the
-    event URL.
+    One all-day event per date in LABELS, plus the end of bugfix support and the end of life
+    of each major (MAJOR_LABELS). The URL keys there are optional and go in the event body;
+    the milestone is also the event URL.
 
     The TOML format should be:
     ```toml
