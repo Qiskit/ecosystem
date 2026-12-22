@@ -18,6 +18,7 @@ import tomllib
 from datetime import date, timedelta
 from pathlib import Path
 import icalendar
+from dateutil.relativedelta import relativedelta
 
 NEW_URL = "https://ibm.com/quantum/ecosystem"
 
@@ -28,11 +29,46 @@ LABELS = {
     "milestone": "Milestone",
     "project_board": "Project board",
 }
-# Keyed by major, e.g. ["2"], so they go in the calendar only once per major.
+# Keyed by major, so they go in the calendar only once per major.
 MAJOR_LABELS = {
     "bugfix_until": "Qiskit {version}.x end of bugfix support",
     "security_until": "Qiskit {version}.x end of life",
 }
+SUPPORT_KEYS = tuple(MAJOR_LABELS)
+# How long a major is supported after the next major's x.0, per https://qisk.it/semver.
+MAJOR_SUPPORT = {
+    "bugfix_until": relativedelta(months=6),
+    "security_until": relativedelta(months=12),
+}
+
+
+def minor_releases(releases: dict) -> list[tuple[tuple[int, ...], dict]]:
+    """The x.y entries of releases.toml, sorted by version."""
+    return sorted(
+        (tuple(int(n) for n in name.split(".")), release)
+        for name, release in releases.items()
+        if "." in name
+    )
+
+
+def major_support(releases: dict) -> dict[int, dict]:
+    """
+    Support dates of each major: MAJOR_SUPPORT after the next major's x.0 stable date,
+    overridden by `bugfix_until`/`security_until` in an `["N"]` entry.
+    """
+    minors = minor_releases(releases)
+    majors = {v[0] for v, _ in minors} | {int(n) for n in releases if "." not in n}
+    support = {}
+    for major in sorted(majors):
+        later = [r for v, r in minors if v[0] > major and "stable" in r]
+        until = (
+            {key: later[0]["stable"] + delta for key, delta in MAJOR_SUPPORT.items()}
+            if later
+            else {}
+        )
+        explicit = releases.get(str(major), {})
+        support[major] = until | {k: explicit[k] for k in SUPPORT_KEYS if k in explicit}
+    return support
 
 
 def build_website(output: str) -> None:
@@ -65,8 +101,8 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     Generates calendar (ICS) for coming releases, based on a toml linked in coming_releases_toml.
 
     One all-day event per date in LABELS, plus the end of bugfix support and the end of life
-    of each major (MAJOR_LABELS). The URL keys there are optional and go in the event body;
-    the milestone is also the event URL.
+    of each major (MAJOR_LABELS, from major_support). The URL keys there are optional and go
+    in the event body; the milestone is also the event URL.
 
     The TOML format should be:
     ```toml
@@ -86,11 +122,18 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     else:
         releases = tomllib.loads(Path(coming_releases_toml).read_text())
     schedule = sorted(
-        (value, version, key)
-        for version, release in releases.items()
-        for key, value in release.items()
-        if key in (LABELS if "." in version else MAJOR_LABELS)
-        and isinstance(value, date)
+        [
+            (value, version, key)
+            for version, release in releases.items()
+            if "." in version
+            for key, value in release.items()
+            if key in LABELS and isinstance(value, date)
+        ]
+        + [
+            (value, str(major), key)
+            for major, until in major_support(releases).items()
+            for key, value in until.items()
+        ]
     )
 
     refresh = timedelta(days=1)  # the site rebuilds nightly, so poll daily
@@ -104,7 +147,7 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     # Outlook reads this one rather than the RFC 7986 REFRESH-INTERVAL.
     cal.add("x-published-ttl", icalendar.vDuration(refresh))
     for day, version, stage in schedule:
-        release = releases[version]
+        release = releases.get(version, {}) if "." in version else {}
         labels = LABELS if "." in version else MAJOR_LABELS
         body = "\n".join(
             f"{LABELS[key]}: {url}"
@@ -134,22 +177,16 @@ def build_support(
     Generates the support.json read by https://endoflife.date/qiskit, based on releases_toml.
 
     A minor is supported until the next minor of its major is released. The last minor of a
-    major is its LTS and inherits the dates of the major, declared as `["2"]` with
-    `bugfix_until` and `security_until`. Both keys also override the rule when set on a minor.
+    major is its LTS and has the dates of the major (major_support). `bugfix_until` and
+    `security_until` set on a minor override the rule.
 
     Only cycles released by today and from `since` on are listed: endoflife.date alerts on
     every cycle that its qiskit.md does not declare.
     """
     today = today or date.today()
     releases = tomllib.loads(Path(releases_toml).read_text())
-    minors = sorted(
-        (tuple(int(n) for n in name.split(".")), release)
-        for name, release in releases.items()
-        if "." in name
-    )
-    majors = {
-        int(name): release for name, release in releases.items() if "." not in name
-    }
+    minors = minor_releases(releases)
+    majors = major_support(releases)
     since_version = tuple(int(n) for n in since.split("."))
 
     def released(version, release):
@@ -179,8 +216,7 @@ def build_support(
             until = majors.get(version[0], {}) | {"lts": True}
         else:
             until = {}
-        keys = ("bugfix_until", "security_until")
-        return until | {k: release[k] for k in keys if k in release}
+        return until | {k: release[k] for k in SUPPORT_KEYS if k in release}
 
     cycles = [
         (v, entry(".".join(map(str, v)), r["stable"], support_until(i)))
