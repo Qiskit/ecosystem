@@ -12,6 +12,7 @@
 
 """CliWebsite class for controlling all CLI functions."""
 
+import json
 import re
 import tomllib
 from datetime import date, timedelta
@@ -82,7 +83,7 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
         (value, version, key)
         for version, release in releases.items()
         for key, value in release.items()
-        if isinstance(value, date)
+        if key in LABELS and isinstance(value, date)
     )
 
     refresh = timedelta(days=1)  # the site rebuilds nightly, so poll daily
@@ -116,3 +117,80 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
 
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     Path(output).write_bytes(cal.to_ical())
+
+
+def build_support(
+    releases_toml: str, output: str, since: str = "1.0", today: date | None = None
+) -> None:
+    """
+    Generates the support.json read by https://endoflife.date/qiskit, based on releases_toml.
+
+    A minor is supported until the next minor of its major is released. The last minor of a
+    major inherits the dates of the major, declared as `["2"]` with `bugfix_until` and
+    `security_until`. Both keys also override the rule when set on a minor.
+
+    Only cycles released by today and from `since` on are listed: endoflife.date alerts on
+    every cycle that its qiskit.md does not declare.
+    """
+    today = today or date.today()
+    releases = tomllib.loads(Path(releases_toml).read_text())
+    minors = sorted(
+        (tuple(int(n) for n in name.split(".")), release)
+        for name, release in releases.items()
+        if "." in name
+    )
+    majors = {
+        int(name): release for name, release in releases.items() if "." not in name
+    }
+    since_version = tuple(int(n) for n in since.split("."))
+
+    def released(version, release):
+        return version >= since_version and release.get("stable", date.max) <= today
+
+    def entry(cycle, stable, until):
+        fields = {
+            "cycle": cycle,
+            "releaseDate": stable,
+            "bugfixUntil": until.get("bugfix_until"),
+            "securityUntil": until.get("security_until"),
+        }
+        return {
+            k: v.isoformat() if isinstance(v, date) else v
+            for k, v in fields.items()
+            if v
+        }
+
+    def support_until(i):
+        version, release = minors[i]
+        later = [v for v, _ in minors[i + 1 :]]
+        if later and later[0][0] == version[0]:
+            stable = minors[i + 1][1]["stable"]
+            until = {"bugfix_until": stable, "security_until": stable}
+        elif any(v[0] > version[0] for v in later):  # last minor of its major
+            until = majors.get(version[0], {})
+        else:
+            until = {}
+        keys = ("bugfix_until", "security_until")
+        return until | {k: release[k] for k in keys if k in release}
+
+    cycles = [
+        (v, entry(".".join(map(str, v)), r["stable"], support_until(i)))
+        for i, (v, r) in enumerate(minors)
+        if released(v, r)
+    ]
+    for major, until in majors.items():
+        first_minor = dict(minors).get((major, 0), {})
+        if released((major, 0), first_minor):
+            # (major, -1) sorts the major right after its x.0
+            cycles.append(
+                ((major, -1), entry(str(major), first_minor["stable"], until))
+            )
+
+    document = {
+        "schemaVersion": 1,
+        "product": "Qiskit SDK",
+        "policy": "https://qisk.it/semver",
+        "cycles": [c for _, c in sorted(cycles, key=lambda c: c[0], reverse=True)],
+    }
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    Path(output).write_text(json.dumps(document, indent=2) + "\n")
