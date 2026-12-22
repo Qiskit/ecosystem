@@ -1,0 +1,124 @@
+# Qiskit minor releases, from https://github.com/Qiskit/qiskit/milestones (patch releases excluded).
+# Released versions use the PyPI upload date (UTC) of x.y.0 and x.y.0rc1. Freeze dates and
+# unreleased versions are the planned dates from the milestone.
+
+["2.10"]
+stable = 2027-11-25
+rc = 2027-11-11
+freeze = 2027-10-29
+milestone = "https://github.com/Qiskit/qiskit/milestone/108"
+
+["2.9"]
+stable = 2027-08-26
+rc = 2027-08-12
+freeze = 2027-07-29
+milestone = "https://github.com/Qiskit/qiskit/milestone/107"
+
+["2.8"]
+stable = 2027-05-27
+rc = 2027-05-13
+freeze = 2027-04-29
+milestone = "https://github.com/Qiskit/qiskit/milestone/101"
+project_board = "https://github.com/orgs/Qiskit/projects/72"
+
+["2.7"]
+stable = 2027-02-18
+rc = 2027-02-04
+freeze = 2027-01-21
+milestone = "https://github.com/Qiskit/qiskit/milestone/95"
+project_board = "https://github.com/orgs/Qiskit/projects/70"
+
+["2.6"]
+stable = 2026-10-16
+rc = 2026-10-02
+freeze = 2026-09-03
+milestone = "https://github.com/Qiskit/qiskit/milestone/94"
+project_board = "https://github.com/orgs/Qiskit/projects/69"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-6-release-summary"
+
+["2.5"]
+stable = 2026-07-02
+rc = 2026-06-18
+freeze = 2026-05-28
+milestone = "https://github.com/Qiskit/qiskit/milestone/93"
+project_board = "https://github.com/orgs/Qiskit/projects/64"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-5-release-summary"
+
+["2.4"]
+stable = 2026-04-16
+rc = 2026-03-19
+freeze = 2026-03-05
+milestone = "https://github.com/Qiskit/qiskit/milestone/84"
+project_board = "https://github.com/orgs/Qiskit/projects/63"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-4-release-summary"
+
+["2.3"]
+stable = 2026-01-08
+rc = 2025-12-12
+freeze = 2025-11-20
+milestone = "https://github.com/Qiskit/qiskit/milestone/83"
+project_board = "https://github.com/orgs/Qiskit/projects/59"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-3-release-summary"
+
+["2.2"]
+stable = 2025-09-18
+rc = 2025-09-04
+freeze = 2025-08-14
+milestone = "https://github.com/Qiskit/qiskit/milestone/77"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-2-release-summary"
+
+["2.1"]
+stable = 2025-06-19
+rc = 2025-06-05
+freeze = 2025-05-22
+milestone = "https://github.com/Qiskit/qiskit/milestone/71"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-1-release-summary"
+
+["2.0"]
+stable = 2025-03-31
+rc = 2025-03-10
+freeze = 2025-02-20
+milestone = "https://github.com/Qiskit/qiskit/milestone/61"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary"
+
+["1.4"]
+stable = 2025-02-21
+milestone = "https://github.com/Qiskit/qiskit/milestone/52"
+
+["1.3"]
+stable = 2024-11-28
+rc = 2024-11-07
+freeze = 2024-10-24
+milestone = "https://github.com/Qiskit/qiskit/milestone/51"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-1-3-release-summary"
+
+["1.2"]
+stable = 2024-08-15
+rc = 2024-08-01
+freeze = 2024-07-18
+milestone = "https://github.com/Qiskit/qiskit/milestone/50"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-1-2-release-summary"
+
+["1.1"]
+stable = 2024-05-16
+rc = 2024-05-03
+freeze = 2024-04-18
+milestone = "https://github.com/Qiskit/qiskit/milestone/49"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-1-1-release-summary"
+
+["1.0"]
+stable = 2024-02-15
+rc = 2024-02-02
+freeze = 2024-01-18
+milestone = "https://github.com/Qiskit/qiskit/milestone/39"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-1-0-release-summary"
+
+# Major series. A major is supported for 6 months (bugfix) and 12 months (security) after
+# the next major's x.0, and its last minor has the same dates. Set them here only to
+# override that rule: 1.x bugfixes lasted until 1.4.5, and security fixes until 1.4.6.
+["2"]
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary"
+
+["1"]
+bugfix_until = 2025-10-13
+security_until = 2026-06-12
