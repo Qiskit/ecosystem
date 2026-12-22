@@ -23,8 +23,8 @@ estimated_contributors = 41
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2022-02-22
-last_commit = 2026-12-18
-last_activity = 2026-12-18
+last_commit = 2026-12-21
+last_activity = 2026-12-21
 topics = ["amazon-braket", "qiskit", "quantum-computing"]
 
 [badge]
@@ -34,8 +34,8 @@ style = "flat"
 [[pypi]]
 package_name = "qiskit-braket-provider"
 purl = "pkg:pypi/qiskit-braket-provider"
-version = "0.30.2"
-last_release_date = 2026-12-15
+version = "0.30.3"
+last_release_date = 2026-12-21
 license = "Apache-2.0"
 description = "Qiskit-Braket provider to execute Qiskit programs on devices via Amazon Braket."
 url = "https://pypi.org/project/qiskit-braket-provider/"
@@ -46,5 +46,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 12020
-last_180_days_downloads = 62839
+last_month_downloads = 11641
+last_180_days_downloads = 62432

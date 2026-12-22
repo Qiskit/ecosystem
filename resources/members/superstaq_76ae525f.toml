@@ -23,15 +23,15 @@ url = "https://github.com/Infleqtion/client-superstaq"
 owner = "Infleqtion"
 repo = "client-superstaq"
 tree = "main/qiskit-superstaq"
-stars = 133
+stars = 132
 license = "Apache-2.0"
 description = "https://superstaq.readthedocs.io"
 estimated_contributors = 38
 total_dependent_repositories = 53
 total_dependent_packages = 8
 created_at = 2022-02-22
-last_commit = 2026-11-11
-last_activity = 2026-12-08
+last_commit = 2026-12-22
+last_activity = 2026-12-21
 topics = [
   "benchmark-framework",
   "benchmark-suite",
@@ -54,8 +54,8 @@ description = "Check script tools for Superstaq."
 url = "https://pypi.org/project/checks-superstaq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
-last_month_downloads = 5223
-last_180_days_downloads = 54977
+last_month_downloads = 4783
+last_180_days_downloads = 54881
 
 [[pypi]]
 package_name = "cirq-superstaq"
@@ -71,8 +71,8 @@ maintainers = [
   "https://pypi.org/user/richrines/",
   "https://pypi.org/user/vtomole/",
 ]
-last_month_downloads = 3399
-last_180_days_downloads = 41587
+last_month_downloads = 3260
+last_180_days_downloads = 41301
 
 [[pypi]]
 package_name = "general-superstaq"
@@ -84,8 +84,8 @@ description = "The general module that provides tools and access to Superstaq."
 url = "https://pypi.org/project/general-superstaq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
-last_month_downloads = 3624
-last_180_days_downloads = 43679
+last_month_downloads = 3500
+last_180_days_downloads = 43410
 
 [[pypi]]
 package_name = "qiskit-superstaq"
@@ -101,8 +101,8 @@ maintainers = [
   "https://pypi.org/user/richrines/",
   "https://pypi.org/user/vtomole/",
 ]
-last_month_downloads = 3005
-last_180_days_downloads = 29983
+last_month_downloads = 2916
+last_180_days_downloads = 29851
 
 [[pypi.requires]]
 specifier = "<3,>=1.3.0"
@@ -130,8 +130,8 @@ description = "Supermarq is a scalable, application-centric quantum benchmarking
 url = "https://pypi.org/project/Supermarq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
-last_month_downloads = 1026
-last_180_days_downloads = 6601
+last_month_downloads = 1023
+last_180_days_downloads = 6604
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

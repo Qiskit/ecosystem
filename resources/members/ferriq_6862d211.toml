@@ -25,7 +25,7 @@ description = "Exact state-vector quantum circuit simulator in Rust, with Python
 total_dependent_repositories = 0
 total_dependent_packages = 6
 created_at = 2025-11-08
-last_commit = 2026-12-20
+last_commit = 2026-12-21
 last_activity = 2026-12-20
 topics = [
   "python",
@@ -55,8 +55,8 @@ url = "https://pypi.org/project/ferriq/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/glanzz/"]
-last_month_downloads = 418
-last_180_days_downloads = 418
+last_month_downloads = 427
+last_180_days_downloads = 427
 
 [[pypi.requires]]
 specifier = ">=1.2"
