@@ -1,0 +1,11 @@
+name = "SS-QAOA Power Grid Optimizer"
+url = "https://github.com/333universe/ss-qaoa-energy-grid"
+submission_number = 1520
+description = "Topology-guided Seam-Stabilized QAOA (SS-QAOA) for power grid unit commitment and congestion using chiral triad echoes."
+contact_info = "skrub.trebor@gmail.com"
+labels = ["optimization"]
+interfaces = ["Python"]
+category = "Application"
+packages = []
+uuid = "097e9b0c-dd4a-4c2c-9983-3cf13b329173"
+maturity = "experimental"
