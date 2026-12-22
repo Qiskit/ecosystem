@@ -70,14 +70,21 @@ class TestBuildSupport(TestCase):
         self.assertEqual(cycles["2.0"]["bugfixUntil"], "2026-09-01")
 
     def test_no_dates_without_a_next_minor_or_a_major_entry(self):
-        """2.1 is followed by 3.0, and there is no ["2"]"""
-        self.assertEqual(set(self.support()["2.1"]), {"cycle", "releaseDate"})
+        """2.1 is followed by 3.0, so it is the LTS, but there is no ["2"]"""
+        self.assertEqual(set(self.support()["2.1"]), {"cycle", "releaseDate", "lts"})
+
+    def test_no_lts_before_the_next_major_is_listed(self):
+        """2.1 is not known to be the last 2.x while there is no 3.0"""
+        self.toml.write_text(RELEASES.replace('["3.0"]\nstable = 2027-06-01\n', ""))
+        self.assertNotIn("lts", self.support()["2.1"])
 
     def test_last_minor_inherits_the_major(self):
-        """1.1 takes bugfix_until from ["1"] and keeps its own security_until"""
+        """1.1 is the LTS, takes bugfix_until from ["1"] and keeps its own security_until"""
         cycles = self.support()
         self.assertEqual(cycles["1.1"]["bugfixUntil"], "2026-08-01")
         self.assertEqual(cycles["1.1"]["securityUntil"], "2026-12-01")
+        self.assertIs(cycles["1.1"]["lts"], True)
+        self.assertNotIn("lts", cycles["1.0"])
         self.assertEqual(
             cycles["1"],
             {

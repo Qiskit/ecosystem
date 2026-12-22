@@ -134,8 +134,8 @@ def build_support(
     Generates the support.json read by https://endoflife.date/qiskit, based on releases_toml.
 
     A minor is supported until the next minor of its major is released. The last minor of a
-    major inherits the dates of the major, declared as `["2"]` with `bugfix_until` and
-    `security_until`. Both keys also override the rule when set on a minor.
+    major is its LTS and inherits the dates of the major, declared as `["2"]` with
+    `bugfix_until` and `security_until`. Both keys also override the rule when set on a minor.
 
     Only cycles released by today and from `since` on are listed: endoflife.date alerts on
     every cycle that its qiskit.md does not declare.
@@ -161,6 +161,7 @@ def build_support(
             "releaseDate": stable,
             "bugfixUntil": until.get("bugfix_until"),
             "securityUntil": until.get("security_until"),
+            "lts": until.get("lts"),
         }
         return {
             k: v.isoformat() if isinstance(v, date) else v
@@ -175,7 +176,7 @@ def build_support(
             stable = minors[i + 1][1]["stable"]
             until = {"bugfix_until": stable, "security_until": stable}
         elif any(v[0] > version[0] for v in later):  # last minor of its major
-            until = majors.get(version[0], {})
+            until = majors.get(version[0], {}) | {"lts": True}
         else:
             until = {}
         keys = ("bugfix_until", "security_until")
