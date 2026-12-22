@@ -182,7 +182,8 @@ def build_support(
     the `link` of their `["N"]` entry.
 
     Only cycles released by today and from `since` on are listed: endoflife.date alerts on
-    every cycle that its qiskit.md does not declare.
+    every cycle that its qiskit.md does not declare. Once a major reaches its end of life,
+    only its major row is listed, not its minors.
     """
     today = today or date.today()
     releases = tomllib.loads(Path(releases_toml).read_text())
@@ -192,6 +193,9 @@ def build_support(
 
     def released(version, release):
         return version >= since_version and release.get("stable", date.max) <= today
+
+    def major_supported(major):
+        return majors[major].get("security_until", date.max) >= today
 
     def entry(cycle, stable, until):
         fields = {
@@ -222,7 +226,7 @@ def build_support(
     cycles = [
         (v, entry(".".join(map(str, v)), r["stable"], support_until(i)))
         for i, (v, r) in enumerate(minors)
-        if released(v, r)
+        if released(v, r) and major_supported(v[0])
     ]
     for major, until in majors.items():
         first_minor = dict(minors).get((major, 0), {})

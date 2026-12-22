@@ -125,6 +125,13 @@ class TestBuildSupport(TestCase):
         )
         self.assertEqual(cycles["3.0"], {"cycle": "3.0", "releaseDate": "2027-06-01"})
 
+    def test_no_minors_after_the_end_of_life_of_their_major(self):
+        """1.x reaches its end of life on 2027-02-01: "1" stays, 1.0 and 1.1 go"""
+        self.assertIn("1.1", self.support(today=date(2027, 2, 1)))
+        cycles = self.support(today=date(2027, 2, 2))
+        self.assertEqual(list(cycles), ["2.1", "2.0", "2", "1"])
+        self.assertEqual(cycles["1"]["securityUntil"], "2027-02-01")
+
     def test_since(self):
         """0.9 is before the default since, and since narrows the list"""
         self.assertNotIn("0.9", self.support())
