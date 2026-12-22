@@ -31,6 +31,7 @@ stable = 2025-08-01
 
 ["1"]
 security_until = 2027-02-01
+link = "https://example.com/1.0"
 """
 NO_3_0 = RELEASES.replace('["3.0"]\nstable = 2027-06-01\n', "")
 
@@ -77,6 +78,7 @@ class TestBuildSupport(TestCase):
                 "releaseDate": "2026-05-01",
                 "bugfixUntil": "2027-12-01",
                 "securityUntil": "2028-06-01",
+                "releaseLabel": "v2",
             },
         )
         self.assertEqual(
@@ -95,7 +97,7 @@ class TestBuildSupport(TestCase):
         """without 3.0, the end of 2.x and its last minor are unknown"""
         self.toml.write_text(NO_3_0)
         cycles = self.support()
-        self.assertEqual(set(cycles["2"]), {"cycle", "releaseDate"})
+        self.assertEqual(set(cycles["2"]), {"cycle", "releaseDate", "releaseLabel"})
         self.assertEqual(set(cycles["2.1"]), {"cycle", "releaseDate"})
 
     def test_major_entry_overrides(self):
@@ -107,10 +109,20 @@ class TestBuildSupport(TestCase):
         self.assertEqual(cycles["1.1"]["securityUntil"], "2026-12-01")
         self.assertIs(cycles["1.1"]["lts"], True)
 
+    def test_major_link(self):
+        """the link of ["1"] goes on the "1" row only"""
+        cycles = self.support()
+        self.assertEqual(cycles["1"]["link"], "https://example.com/1.0")
+        self.assertNotIn("link", cycles["1.1"])
+        self.assertNotIn("link", cycles["2"])
+
     def test_new_major_without_an_entry(self):
         """once 3.0 is out, "3" is listed too, with no dates yet"""
         cycles = self.support(today=date(2027, 7, 1))
-        self.assertEqual(cycles["3"], {"cycle": "3", "releaseDate": "2027-06-01"})
+        self.assertEqual(
+            cycles["3"],
+            {"cycle": "3", "releaseDate": "2027-06-01", "releaseLabel": "v3"},
+        )
         self.assertEqual(cycles["3.0"], {"cycle": "3.0", "releaseDate": "2027-06-01"})
 
     def test_since(self):
