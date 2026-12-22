@@ -15,6 +15,7 @@ stable = 2027-06-01
 ["2.1"]
 stable = 2026-09-01
 rc = 2026-08-15
+release_summary = "https://example.com/2.1"
 
 ["2.0"]
 stable = 2026-05-01
@@ -25,13 +26,13 @@ security_until = 2026-12-01
 
 ["1.0"]
 stable = 2025-11-01
+release_summary = "https://example.com/1.0"
 
 ["0.9"]
 stable = 2025-08-01
 
 ["1"]
 security_until = 2027-02-01
-link = "https://example.com/1.0"
 """
 NO_3_0 = RELEASES.replace('["3.0"]\nstable = 2027-06-01\n', "")
 
@@ -89,6 +90,7 @@ class TestBuildSupport(TestCase):
                 "bugfixUntil": "2027-12-01",
                 "securityUntil": "2028-06-01",
                 "lts": True,
+                "link": "https://example.com/2.1",
             },
         )
         self.assertNotIn("lts", cycles["2.0"])
@@ -98,7 +100,7 @@ class TestBuildSupport(TestCase):
         self.toml.write_text(NO_3_0)
         cycles = self.support()
         self.assertEqual(set(cycles["2"]), {"cycle", "releaseDate", "releaseLabel"})
-        self.assertEqual(set(cycles["2.1"]), {"cycle", "releaseDate"})
+        self.assertEqual(set(cycles["2.1"]), {"cycle", "releaseDate", "link"})
 
     def test_major_entry_overrides(self):
         """["1"] overrides security_until, 1.1 overrides it again; bugfix is derived"""
@@ -109,11 +111,13 @@ class TestBuildSupport(TestCase):
         self.assertEqual(cycles["1.1"]["securityUntil"], "2026-12-01")
         self.assertIs(cycles["1.1"]["lts"], True)
 
-    def test_major_link(self):
-        """the link of ["1"] goes on the "1" row only"""
+    def test_link_is_the_release_summary(self):
+        """of the minor, and of the x.0 for a major"""
         cycles = self.support()
+        self.assertEqual(cycles["2.1"]["link"], "https://example.com/2.1")
+        self.assertEqual(cycles["1.0"]["link"], "https://example.com/1.0")
         self.assertEqual(cycles["1"]["link"], "https://example.com/1.0")
-        self.assertNotIn("link", cycles["1.1"])
+        self.assertNotIn("link", cycles["2.0"])
         self.assertNotIn("link", cycles["2"])
 
     def test_new_major_without_an_entry(self):
@@ -173,6 +177,8 @@ class TestBuildCalendar(TestCase):
         self.assertIn(("Qiskit 2.x end of bugfix support", "20271201"), events)
         self.assertIn(("Qiskit 2.x end of life", "20280601"), events)
         self.assertIn(("Qiskit 2.1 release candidate", "20260815"), events)
+        ics = (self.tmp / "qiskit.ics").read_text().replace("\r\n ", "")
+        self.assertIn("Release summary: https://example.com/2.1", ics)
 
     def test_no_major_events_before_the_next_major_is_listed(self):
         """without 3.0, there is no end of 2.x; a minor's own dates are not events"""

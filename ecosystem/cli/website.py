@@ -28,6 +28,7 @@ LABELS = {
     "stable": "Qiskit {version} stable release",
     "milestone": "Milestone",
     "project_board": "Project board",
+    "release_summary": "Release summary",
 }
 # Keyed by major, so they go in the calendar only once per major.
 MAJOR_LABELS = {
@@ -178,8 +179,8 @@ def build_support(
 
     A minor is supported until the next minor of its major is released. The last minor of a
     major is its LTS and has the dates of the major (major_support). `bugfix_until` and
-    `security_until` set on a minor override the rule. Majors are labelled `vN`, and take
-    the `link` of their `["N"]` entry.
+    `security_until` set on a minor override the rule. Majors are labelled `vN`. The link of
+    a cycle is the `release_summary` of the minor, or of the x.0 for a major.
 
     Only cycles released by today and from `since` on are listed: endoflife.date alerts on
     every cycle that its qiskit.md does not declare. Once a major reaches its end of life,
@@ -197,13 +198,14 @@ def build_support(
     def major_supported(major):
         return majors[major].get("security_until", date.max) >= today
 
-    def entry(cycle, stable, until):
+    def entry(cycle, release, until):
         fields = {
             "cycle": cycle,
-            "releaseDate": stable,
+            "releaseDate": release["stable"],
             "bugfixUntil": until.get("bugfix_until"),
             "securityUntil": until.get("security_until"),
             "lts": until.get("lts"),
+            "link": release.get("release_summary"),
         }
         return {
             k: v.isoformat() if isinstance(v, date) else v
@@ -224,23 +226,16 @@ def build_support(
         return until | {k: release[k] for k in SUPPORT_KEYS if k in release}
 
     cycles = [
-        (v, entry(".".join(map(str, v)), r["stable"], support_until(i)))
+        (v, entry(".".join(map(str, v)), r, support_until(i)))
         for i, (v, r) in enumerate(minors)
         if released(v, r) and major_supported(v[0])
     ]
     for major, until in majors.items():
         first_minor = dict(minors).get((major, 0), {})
         if released((major, 0), first_minor):
-            labels = {"releaseLabel": f"v{major}"}
-            if link := releases.get(str(major), {}).get("link"):
-                labels["link"] = link  # the changelogTemplate has no page for majors
+            label = {"releaseLabel": f"v{major}"}
             # (major, -1) sorts the major right after its x.0
-            cycles.append(
-                (
-                    (major, -1),
-                    entry(str(major), first_minor["stable"], until) | labels,
-                )
-            )
+            cycles.append(((major, -1), entry(str(major), first_minor, until) | label))
 
     document = {
         "schemaVersion": 1,
