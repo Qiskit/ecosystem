@@ -28,6 +28,10 @@ LABELS = {
     "milestone": "Milestone",
     "project_board": "Project board",
 }
+# Keyed by major, e.g. ["2"], so they go in the calendar only once per major.
+MAJOR_LABELS = {
+    "security_until": "Qiskit {version}.x end of life",
+}
 
 
 def build_website(output: str) -> None:
@@ -59,8 +63,9 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     """
     Generates calendar (ICS) for coming releases, based on a toml linked in coming_releases_toml.
 
-    One all-day event per date in LABELS. The URL keys there are optional and go in the
-    event body; the milestone is also the event URL.
+    One all-day event per date in LABELS, plus the end of life of each major (MAJOR_LABELS).
+    The URL keys there are optional and go in the event body; the milestone is also the
+    event URL.
 
     The TOML format should be:
     ```toml
@@ -83,7 +88,8 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
         (value, version, key)
         for version, release in releases.items()
         for key, value in release.items()
-        if key in LABELS and isinstance(value, date)
+        if key in (LABELS if "." in version else MAJOR_LABELS)
+        and isinstance(value, date)
     )
 
     refresh = timedelta(days=1)  # the site rebuilds nightly, so poll daily
@@ -98,6 +104,7 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
     cal.add("x-published-ttl", icalendar.vDuration(refresh))
     for day, version, stage in schedule:
         release = releases[version]
+        labels = LABELS if "." in version else MAJOR_LABELS
         body = "\n".join(
             f"{LABELS[key]}: {url}"
             for key, url in release.items()
@@ -107,7 +114,7 @@ def build_calendar(coming_releases_toml: str, output: str) -> None:
             icalendar.Event.new(
                 # Stable, so regenerating updates events instead of duplicating them.
                 uid=f"{version}-{stage}@qiskit.org",
-                summary=LABELS[stage].format(version=version),
+                summary=labels[stage].format(version=version),
                 start=day,  # a date rather than a datetime makes it all-day
                 description=body or None,
                 url=release.get("milestone"),

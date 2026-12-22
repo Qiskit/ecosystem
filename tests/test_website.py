@@ -97,8 +97,14 @@ class TestBuildSupport(TestCase):
         """newest first, each major right after its x.0; 3.0 is not released yet"""
         self.assertEqual(list(self.support()), ["2.1", "2.0", "1.1", "1.0", "1"])
 
-    def test_calendar_ignores_support_dates(self):
-        """bugfix_until and security_until are not calendar events"""
+    def test_calendar(self):
+        """freeze, rc and stable of each minor, and the end of life of each major"""
         output = self.tmp / "qiskit.ics"
         build_calendar(str(self.toml), str(output))
-        self.assertEqual(output.read_text().count("BEGIN:VEVENT"), 7)
+        ics = output.read_text()
+        self.assertEqual(ics.count("BEGIN:VEVENT"), 8)
+        self.assertIn("SUMMARY:Qiskit 1.x end of life", ics)
+        self.assertIn("DTSTART;VALUE=DATE:20270201", ics)
+        self.assertNotIn(
+            "SUMMARY:Qiskit 1.1 end of life", ics
+        )  # security_until on a minor
