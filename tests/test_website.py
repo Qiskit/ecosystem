@@ -120,6 +120,15 @@ class TestBuildSupport(TestCase):
         self.assertNotIn("link", cycles["2.0"])
         self.assertNotIn("link", cycles["2"])
 
+    def test_major_release_summary(self):
+        """set on ["2"], it is the link of "2" only"""
+        self.toml.write_text(
+            RELEASES + '\n["2"]\nrelease_summary = "https://example.com/2"\n'
+        )
+        cycles = self.support()
+        self.assertEqual(cycles["2"]["link"], "https://example.com/2")
+        self.assertNotIn("link", cycles["2.0"])
+
     def test_new_major_without_an_entry(self):
         """once 3.0 is out, "3" is listed too, with no dates yet"""
         cycles = self.support(today=date(2027, 7, 1))

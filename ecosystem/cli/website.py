@@ -180,7 +180,7 @@ def build_support(
     A minor is supported until the next minor of its major is released. The last minor of a
     major is its LTS and has the dates of the major (major_support). `bugfix_until` and
     `security_until` set on a minor override the rule. Majors are labelled `vN`. The link of
-    a cycle is the `release_summary` of the minor, or of the x.0 for a major.
+    a cycle is its `release_summary`. A major without one takes the one of its x.0.
 
     Only cycles released by today and from `since` on are listed: endoflife.date alerts on
     every cycle that its qiskit.md does not declare. Once a major reaches its end of life,
@@ -234,6 +234,8 @@ def build_support(
         first_minor = dict(minors).get((major, 0), {})
         if released((major, 0), first_minor):
             label = {"releaseLabel": f"v{major}"}
+            if summary := releases.get(str(major), {}).get("release_summary"):
+                label["link"] = summary
             # (major, -1) sorts the major right after its x.0
             cycles.append(((major, -1), entry(str(major), first_minor, until) | label))
 

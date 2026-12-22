@@ -116,5 +116,8 @@ release_summary = "https://www.ibm.com/quantum/blog/qiskit-1-0-release-summary"
 # Major series. A major is supported for 6 months (bugfix) and 12 months (security) after
 # the next major's x.0, and its last minor has the same dates. Set them here only to
 # override that rule: 1.x security fixes lasted until 1.4.6.
+["2"]
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-0-release-summary"
+
 ["1"]
 security_until = 2026-06-12
