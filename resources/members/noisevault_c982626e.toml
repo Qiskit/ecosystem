@@ -9,10 +9,30 @@ documentation = "https://github.com/dvgyl/noisevault/tree/main/docs"
 packages = ["https://pypi.org/project/noisevault"]
 uuid = "c982626e-988e-4c26-8ad1-d9ab86e0cf65"
 maturity = "experimental"
+status = "Early Project"
 
 [github]
+url = "https://github.com/dvgyl/noisevault"
 owner = "dvgyl"
 repo = "noisevault"
+stars = 1
+homepage = "https://dvgyl.github.io/noisevault/"
+license = "Apache-2.0"
+description = "Real device noise, pinned and portable. Load dated calibration profiles of real quantum computers into Qiskit, Cirq, PennyLane and ..."
+created_at = 2026-07-14
+last_commit = 2026-12-24
+last_activity = 2026-12-24
+topics = [
+  "calibration",
+  "cirq",
+  "noise-model",
+  "pennylane",
+  "qiskit",
+  "quantum-computing",
+  "quantum-error-correction",
+  "reproducibility",
+  "stim",
+]
 
 [badge]
 style = "flat"
@@ -20,3 +40,45 @@ style = "flat"
 [[pypi]]
 package_name = "noisevault"
 purl = "pkg:pypi/noisevault"
+version = "0.6.0"
+last_release_date = 2026-12-24
+license = "Apache-2.0"
+description = "Pins the calibrated noise of a real quantum device, on a date, as one small file, and turns it into a noise model for Qiskit, Cirq, PennyLane or Stim, with a report of what each simulator reproduced or approximated."
+url = "https://pypi.org/project/noisevault/"
+development_status = "4 - Beta"
+status = "active"
+maintainers = ["https://pypi.org/user/deyvium/"]
+last_month_downloads = 66
+last_180_days_downloads = 210
+
+[[pypi.requires]]
+specifier = ">=2.1"
+extra = "all"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[pypi.requires]]
+specifier = ">=2.1"
+extra = "dev"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[pypi.requires]]
+specifier = ">=2.1"
+extra = "ibm"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[pypi.requires]]
+specifier = ">=2.1"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
