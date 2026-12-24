@@ -1,5 +1,4 @@
 name = "QCC (Quantum Circuit Compiler)"
-url = "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler"
 submission_number = 1528
 description = "Pure-Rust OpenQASM 3 quantum compiler with Qiskit 2.x transpiler passes, calibration-aware routing, Heron RZZ, and QIR 2.0."
 contact_info = "ronankijitendra5@gmail.com"
@@ -28,3 +27,24 @@ packages = [
 ]
 uuid = "bf3d537d-0ece-4668-a39d-6dab8a8c0059"
 maturity = "production-ready"
+
+[github]
+owner = "000jitendra000"
+repo = "QCC_Quantum_Circuit_Compiler"
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "qcc-py"
+purl = "pkg:pypi/qcc-py"
+
+[[crates]]
+package_name = "qcc"
+purl = "pkg:cargo/qcc"
+url = "https://crates.io/crates/qcc"
+
+[[crates]]
+package_name = "qcc-ftqc"
+purl = "pkg:cargo/qcc-ftqc"
+url = "https://crates.io/crates/qcc-ftqc"
