@@ -23,8 +23,8 @@ description = "Thin and vendor agnostic layer to access, control and monitor und
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2025-08-05
-last_commit = 2026-12-21
-last_activity = 2026-12-20
+last_commit = 2026-12-22
+last_activity = 2026-12-22
 topics = [
   "c",
   "hpc",
@@ -45,15 +45,15 @@ style = "flat"
 [[pypi]]
 package_name = "qrmi"
 purl = "pkg:pypi/qrmi"
-version = "0.29.2"
-last_release_date = 2026-12-19
+version = "0.29.3"
+last_release_date = 2026-12-22
 license = "Apache-2.0"
 description = "Quantum Resource Management Interface(QRMI)"
 url = "https://pypi.org/project/qrmi/"
 status = "active"
 maintainers = ["https://pypi.org/user/ohtanim/"]
-last_month_downloads = 4781
-last_180_days_downloads = 17753
+last_month_downloads = 5107
+last_180_days_downloads = 18119
 
 [[cargo]]
 package_name = "alice-bob-felis"
@@ -97,7 +97,7 @@ path = "dependencies/pasqal_local_client"
 
 [[cargo]]
 package_name = "qrmi"
-version = "0.29.2"
+version = "0.29.3"
 license = "Apache-2.0"
 description = "Quantum Resource Management Interface(QRMI)"
 edition = "2021"

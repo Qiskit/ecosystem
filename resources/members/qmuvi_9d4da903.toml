@@ -12,6 +12,7 @@ documentation = "https://garymooney.github.io/qmuvi/"
 packages = ["https://pypi.org/project/qmuvi/"]
 uuid = "9d4da903-9823-4ae3-a80c-22821b62931e"
 maturity = "experimental"
+status = "Under revision"
 
 [github]
 url = "https://github.com/garymooney/qmuvi"
@@ -48,5 +49,10 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 77
-last_180_days_downloads = 171
+last_month_downloads = 79
+last_180_days_downloads = 165
+
+[[checks.G07]]
+since = 2026-12-24
+details = "Last commit was more than 12 months ago. This might be a sign of a project that is not actively maintained. Maybe `member.maturity` should be set as `as-is`"
+importance = "STRONG-RECOMMENDATION"

@@ -20,7 +20,6 @@ packages = [
 ]
 uuid = "221fc4a6-f622-4c36-a484-4ccb0c4f3713"
 maturity = "experimental"
-status = "Under revision"
 
 [github]
 url = "https://github.com/Raunakg2005/qscope"
@@ -59,8 +58,8 @@ url = "https://pypi.org/project/qscope/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/warlord9004/"]
-last_month_downloads = 144
-last_180_days_downloads = 144
+last_month_downloads = 147
+last_180_days_downloads = 147
 
 [[pypi.requires]]
 specifier = ">=1.0.0"

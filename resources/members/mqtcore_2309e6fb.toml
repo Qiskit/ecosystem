@@ -26,8 +26,8 @@ description = "MQT Core - Reusable C++20 and Python libraries for quantum comput
 total_dependent_repositories = 60
 total_dependent_packages = 12
 created_at = 2020-01-02
-last_commit = 2026-12-22
-last_activity = 2026-12-22
+last_commit = 2026-12-23
+last_activity = 2026-12-23
 topics = [
   "cpp20",
   "mlir",
@@ -45,16 +45,16 @@ style = "flat"
 [[pypi]]
 package_name = "mqt-core"
 purl = "pkg:pypi/mqt-core"
-version = "4.2.1"
-last_release_date = 2026-11-15
+version = "4.3.0"
+last_release_date = 2026-12-22
 license = "MIT"
 description = "The Backbone of the Munich Quantum Toolkit"
 url = "https://pypi.org/project/mqt-core/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
-last_month_downloads = 40112
-last_180_days_downloads = 154326
+last_month_downloads = 40759
+last_180_days_downloads = 154299
 
 [[pypi.requires]]
 specifier = "<3,>=2.5"

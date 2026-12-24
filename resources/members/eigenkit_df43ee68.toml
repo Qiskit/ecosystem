@@ -26,10 +26,10 @@ license = "Apache-2.0"
 description = "Open-source Python library for quantum computing. Build quantum algorithms once, run them on simulators such as Qiskit Aer, PennyLa..."
 estimated_contributors = 3
 total_dependent_repositories = 4
-total_dependent_packages = 1
+total_dependent_packages = 3
 created_at = 2026-10-06
-last_commit = 2026-12-16
-last_activity = 2026-12-16
+last_commit = 2026-12-23
+last_activity = 2026-12-23
 topics = [
   "amazon-braket",
   "cuda-quantum",
@@ -58,16 +58,16 @@ style = "flat"
 [[pypi]]
 package_name = "eigenkit"
 purl = "pkg:pypi/eigenkit"
-version = "1.4.0"
-last_release_date = 2026-12-02
+version = "1.5.0"
+last_release_date = 2026-12-23
 license = "Apache-2.0"
 description = "Open-source Python library for quantum computing. Build quantum algorithms once, run them on any simulator or quantum computer."
 url = "https://pypi.org/project/eigenkit/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/eigenorbit/"]
-last_month_downloads = 721
-last_180_days_downloads = 2108
+last_month_downloads = 709
+last_180_days_downloads = 2128
 
 [[pypi.requires]]
 specifier = "<3,>=1.4.1"
