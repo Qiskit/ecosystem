@@ -22,8 +22,8 @@ homepage = "https://cloud.ojanvu.com"
 license = "Apache-2.0"
 description = "Official Qiskit SDK v2.0+ BackendV2 provider for Ojanvu Planck 2 room-temperature optical quantum processors"
 created_at = 2026-12-17
-last_commit = 2026-12-19
-last_activity = 2026-12-19
+last_commit = 2026-12-23
+last_activity = 2026-12-23
 topics = [
   "ojanvu",
   "openqasm",
@@ -40,8 +40,8 @@ style = "flat"
 [[pypi]]
 package_name = "qiskit-ojanvu"
 purl = "pkg:pypi/qiskit-ojanvu"
-version = "0.2.0"
-last_release_date = 2026-12-19
+version = "0.3.0"
+last_release_date = 2026-12-23
 license = "Apache-2.0"
 description = "Official Qiskit BackendV2 provider for Ojanvu Planck 2 room-temperature optical quantum processors."
 url = "https://pypi.org/project/qiskit-ojanvu/"
@@ -53,5 +53,5 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 231
-last_180_days_downloads = 231
+last_month_downloads = 246
+last_180_days_downloads = 246
