@@ -1,0 +1,12 @@
+name = "NoiseVault"
+url = "https://github.com/dvgyl/noisevault"
+submission_number = 1525
+description = "Save dated device calibrations as portable files. Build Qiskit Aer noise models with a report of each approximation."
+labels = ["benchmarking", "quantum information"]
+interfaces = ["Command-line interface (CLI)", "Python"]
+website = "https://dvgyl.github.io/noisevault/"
+category = "Tooling"
+documentation = "https://github.com/dvgyl/noisevault/tree/main/docs"
+packages = ["https://pypi.org/project/noisevault"]
+uuid = "c982626e-988e-4c26-8ad1-d9ab86e0cf65"
+maturity = "experimental"
