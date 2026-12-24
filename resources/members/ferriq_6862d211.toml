@@ -156,3 +156,5 @@ since = 2026-12-24
 details = "The qiskit requirement in the ferriq release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
 subtest = "pypi:ferriq (extra qiskit)"
 importance = "RECOMMENDATION"
+xfailed = "waiting for https://github.com/glanzz/ferriq/commit/1d1e4b36e4b0a8178374283b49743f81695d9584 to be released"
+xfailed_until = 2027-02-01
