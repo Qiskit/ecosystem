@@ -11,10 +11,33 @@ packages = [
 ]
 uuid = "98fbcb61-867a-4a9c-9c98-db0ddd07f653"
 maturity = "experimental"
+status = "Very Early Project"
 
 [github]
+url = "https://github.com/jamwolf67/shogun-quantum-verifier"
 owner = "jamwolf67"
 repo = "shogun-quantum-verifier"
+stars = 0
+license = "Apache-2.0"
+description = "Independent equivalence checker for quantum circuits (OpenQASM 2/3) with counterexamples and an MCP server for AI agents. Built on ..."
+created_at = 2026-12-22
+last_commit = 2026-12-24
+last_activity = 2026-12-23
 
 [badge]
 style = "flat"
+
+[[python]]
+package_name = "shogun-quantum-verifier"
+version = "0.5.0"
+license = "Apache-2.0"
+description = "Independent equivalence checker for quantum circuits (OpenQASM 2/3), with counterexamples and an MCP server for AI agents. Built on Qiskit."
+requires_python = ">=3.10"
+requires_qiskit = ">=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
