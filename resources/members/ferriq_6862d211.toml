@@ -13,6 +13,7 @@ packages = [
 ]
 uuid = "6862d211-b348-4036-a568-2c3b0f14e3b6"
 maturity = "experimental"
+status = "Under revision"
 
 [github]
 url = "https://github.com/glanzz/ferriq"
@@ -149,3 +150,11 @@ rust_version = "1.75"
 edition = "2021"
 crate_type = ["rlib"]
 path = "ferriq-state"
+
+[[checks.Q03]]
+since = 2026-12-24
+details = "The qiskit requirement in the ferriq release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:ferriq (extra qiskit)"
+importance = "RECOMMENDATION"
+xfailed = "waiting for https://github.com/glanzz/ferriq/commit/1d1e4b36e4b0a8178374283b49743f81695d9584 to be released"
+xfailed_until = 2027-02-01

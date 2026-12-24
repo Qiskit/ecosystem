@@ -44,13 +44,6 @@ highest_supported_qiskit_version = "2.6.3"
 last_month_downloads = 47
 last_180_days_downloads = 385
 
-[[checks.G07]]
-xfailed = "The project is maintained, it is just having a slow moment"
-xfailed_until = 2027-04-30
-since = 2026-10-30
-details = "Last commit was more than 12 months ago. This might be a sign of a project that is not actively maintained. Maybe `member.maturity` should be set as `as-is`"
-importance = "STRONG-RECOMMENDATION"
-
 [[checks.P12]]
 since = 2026-10-30
 details = "The PyPI package mps-to-circuit does not have a declared license"
