@@ -1,5 +1,4 @@
 name = "SHŌGUN Quantum Verifier"
-url = "https://github.com/jamwolf67/shogun-quantum-verifier"
 submission_number = 1523
 description = "Independent equivalence checker for Qiskit/OpenQASM circuits, with counterexamples and an MCP server for AI agents."
 labels = ["circuit optimization"]
@@ -12,3 +11,10 @@ packages = [
 ]
 uuid = "98fbcb61-867a-4a9c-9c98-db0ddd07f653"
 maturity = "experimental"
+
+[github]
+owner = "jamwolf67"
+repo = "shogun-quantum-verifier"
+
+[badge]
+style = "flat"
