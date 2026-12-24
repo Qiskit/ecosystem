@@ -9,7 +9,6 @@ reference_paper = "https://doi.org/10.5281/zenodo.16926968"
 packages = []
 uuid = "077db58f-132a-4acf-8495-3fd6233e2660"
 maturity = "experimental"
-status = "Under revision"
 
 [github]
 url = "https://github.com/qiskit-community/qiskit-tnqs"
@@ -38,10 +37,3 @@ highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
 source = ["setup.py"]
 deferred = ["packages"]
-
-[[checks.S00]]
-since = 2026-10-30
-details = "member.python.qiskit-tnqs.license is not OSI-approved"
-discussion = "https://github.com/qiskit-community/qiskit-tnqs/issues/21"
-subtest = "python:qiskit-tnqs"
-importance = "IMPORTANT"
