@@ -14,7 +14,7 @@ maturity = "experimental"
 url = "https://github.com/unitaryfoundation/mitiq"
 owner = "unitaryfoundation"
 repo = "mitiq"
-stars = 452
+stars = 453
 homepage = "https://mitiq.readthedocs.io"
 license = "GPL-3.0-only"
 description = "A toolkit for applying error mitigation techniques on most quantum computers."
@@ -50,8 +50,8 @@ maintainers = [
   "https://pypi.org/user/misty.a.wahl/",
   "https://pypi.org/user/nathanshammah/",
 ]
-last_month_downloads = 3584
-last_180_days_downloads = 38690
+last_month_downloads = 3701
+last_180_days_downloads = 38414
 
 [[pypi.requires]]
 specifier = "<3.0.0,>=2.0.0"
