@@ -29,16 +29,26 @@ created_at = 2025-11-08
 last_commit = 2026-12-22
 last_activity = 2026-12-22
 topics = [
+  "benchmark",
+  "cargo",
+  "compiler",
+  "concurrency",
+  "crate",
+  "devtools",
+  "good-first-issue",
+  "help-wanted",
+  "open-source",
   "python",
   "qaoa",
   "qiskit",
   "quantum",
   "quantum-computing",
-  "quantum-simulator",
   "rust",
+  "rust-lang",
   "rust-library",
-  "state-vector",
-  "vqe",
+  "systems-programming",
+  "testing",
+  "tokio",
 ]
 
 [badge]
@@ -56,8 +66,8 @@ url = "https://pypi.org/project/ferriq/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/glanzz/"]
-last_month_downloads = 465
-last_180_days_downloads = 465
+last_month_downloads = 485
+last_180_days_downloads = 485
 
 [[pypi.requires]]
 specifier = ">=1.2"
@@ -152,9 +162,9 @@ crate_type = ["rlib"]
 path = "ferriq-state"
 
 [[checks.Q03]]
+xfailed = "waiting for https://github.com/glanzz/ferriq/commit/1d1e4b36e4b0a8178374283b49743f81695d9584 to be released"
+xfailed_until = 2027-02-01
 since = 2026-12-24
 details = "The qiskit requirement in the ferriq release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
 subtest = "pypi:ferriq (extra qiskit)"
 importance = "RECOMMENDATION"
-xfailed = "waiting for https://github.com/glanzz/ferriq/commit/1d1e4b36e4b0a8178374283b49743f81695d9584 to be released"
-xfailed_until = 2027-02-01
