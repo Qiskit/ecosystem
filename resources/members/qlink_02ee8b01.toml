@@ -1,0 +1,50 @@
+name = "qiskit-qlink"
+url = "https://github.com/JaviCKP/qiskit-qlink"
+submission_number = 1532
+description = "Discrete-event photonic quantum link and entanglement simulator with Qiskit 2.x BackendV2, BaseSamplerV2, and transpiler plugins."
+contact_info = "javigg2003@gmail.com"
+labels = ["physics", "provider", "quantum information", "research", "openqasm"]
+interfaces = ["Python", "Command-line interface (CLI)"]
+category = "Circuit simulator"
+documentation = "https://javickp.github.io/qiskit-qlink/"
+packages = ["https://github.com/JaviCKP/qiskit-qlink/blob/main/pyproject.toml"]
+uuid = "02ee8b01-2afd-4664-bbca-6f6dfad673be"
+maturity = "experimental"
+status = "Very Early Project"
+
+[github]
+url = "https://github.com/JaviCKP/qiskit-qlink"
+owner = "JaviCKP"
+repo = "qiskit-qlink"
+stars = 0
+homepage = "https://javickp.github.io/qiskit-qlink/"
+license = "Apache-2.0"
+description = "Discrete-event photonic quantum link and entanglement simulator with Qiskit 2.x BackendV2, BaseSamplerV2, and transpiler plugins."
+created_at = 2026-12-24
+last_commit = 2026-12-25
+last_activity = 2026-12-25
+topics = [
+  "entanglement",
+  "photonics",
+  "qiskit",
+  "quantum-networking",
+  "quantum-optics",
+  "quantum-simulation",
+]
+
+[badge]
+style = "flat"
+
+[[python]]
+package_name = "qiskit-qlink"
+license = "Apache-2.0"
+description = "Discrete-event photonic quantum link and entanglement simulator with Qiskit 2.x BackendV2, BaseSamplerV2, and transpiler plugins."
+requires_python = ">=3.12"
+requires_qiskit = "<3.0,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = ["version"]
