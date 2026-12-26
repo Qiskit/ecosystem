@@ -1,5 +1,4 @@
 name = "qiskit-qlink"
-url = "https://github.com/JaviCKP/qiskit-qlink"
 submission_number = 1532
 description = "Discrete-event photonic quantum link and entanglement simulator with Qiskit 2.x BackendV2, BaseSamplerV2, and transpiler plugins."
 contact_info = "javigg2003@gmail.com"
@@ -10,3 +9,10 @@ documentation = "https://javickp.github.io/qiskit-qlink/"
 packages = ["https://github.com/JaviCKP/qiskit-qlink/blob/main/pyproject.toml"]
 uuid = "02ee8b01-2afd-4664-bbca-6f6dfad673be"
 maturity = "experimental"
+
+[github]
+owner = "JaviCKP"
+repo = "qiskit-qlink"
+
+[badge]
+style = "flat"
