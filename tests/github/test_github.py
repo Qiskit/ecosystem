@@ -15,9 +15,22 @@
 from unittest import TestCase
 from unittest.mock import patch
 from datetime import date
-from ecosystem.github import GitHubData
+from ecosystem.github import GitHubData, is_bot, last_human_commit
 from ecosystem.request import URL
 from ecosystem.error_handling import EcosystemError
+
+_NO_TOKEN = patch("ecosystem.github.getenv", return_value=None)
+
+
+def setUpModule():  # pylint: disable=invalid-name
+    """With a GH_TOKEN, update_json also asks GraphQL for the branches, which the
+    side effects of these tests do not answer"""
+    _NO_TOKEN.start()
+
+
+def tearDownModule():  # pylint: disable=invalid-name
+    """Undo setUpModule"""
+    _NO_TOKEN.stop()
 
 
 class TestGitHubDataInit(TestCase):
@@ -159,7 +172,7 @@ class TestGitHubDataGetattr(TestCase):
         )
 
     def test_getattr_alias_last_commit(self):
-        """gh.last_commit resolves via alias pushed_at and returns a date"""
+        """With no branches fetched, gh.last_commit is pushed_at, as a date"""
         with patch("ecosystem.github.request_json") as mock_request:
             mock_request.side_effect = [
                 {"pushed_at": "2024-01-01T12:00:00", "_requested_at_": "2024-01-01"},
@@ -434,3 +447,121 @@ class TestGitHubDataRef(TestCase):
     def test_no_tree_is_the_default_branch(self):
         """A member that names no branch reads the default one, as before `ref` existed"""
         self.assertEqual((None, None), self.of(None))
+
+
+def commit(day, name="Banana Dev", email="dev@banana.example"):
+    """A `history` node of BRANCHES_QUERY"""
+    return {
+        "committedDate": f"{day}T12:00:00Z",
+        "author": {"name": name, "email": email},
+    }
+
+
+def branch(*commits):
+    """A `refs` node of BRANCHES_QUERY, newest commit first"""
+    return {"target": {"history": {"nodes": list(commits)}}}
+
+
+DEPENDABOT = {
+    "name": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+}
+
+
+class TestLastCommit(TestCase):
+    """`last_commit` is the newest commit not authored by a bot, on any branch"""
+
+    def test_is_bot(self):
+        """`[bot]` in the name or in the email is a bot, anything else is not"""
+        self.assertTrue(is_bot(DEPENDABOT))
+        self.assertTrue(is_bot({"name": "pre-commit", "email": "x[bot]@example"}))
+        self.assertFalse(is_bot({"name": "Banana Dev", "email": "dev@banana.example"}))
+        self.assertFalse(is_bot(None))
+
+    def test_bot_branches_do_not_count(self):
+        """A bot pushing to its own branch does not make the repository active"""
+        branches = [
+            branch(commit("2024-04-14")),
+            branch(commit("2025-12-15", **DEPENDABOT), commit("2024-04-14")),
+        ]
+        self.assertEqual(last_human_commit(branches), date(2024, 4, 14))
+
+    def test_a_branch_other_than_the_default_counts(self):
+        """Work on any branch is activity, not just on the default one"""
+        branches = [branch(commit("2024-04-14")), branch(commit("2026-11-01"))]
+        self.assertEqual(last_human_commit(branches), date(2026, 11, 1))
+
+    def test_a_branch_of_bot_commits_only(self):
+        """The human commit is older than the oldest bot commit read"""
+        branches = [
+            branch(
+                commit("2025-12-15", **DEPENDABOT), commit("2025-09-08", **DEPENDABOT)
+            )
+        ]
+        self.assertEqual(last_human_commit(branches), date(2025, 9, 8))
+
+    def test_no_commits(self):
+        """No branch, or branches with no history, is no date"""
+        self.assertIsNone(last_human_commit([]))
+        self.assertIsNone(last_human_commit([{"target": None}]))
+
+    @staticmethod
+    def fetched(*graphql_pages):
+        """A GitHubData fetched with a GH_TOKEN, with `graphql_pages` as the answers"""
+        gh = GitHubData(owner="Qiskit", repo="qiskit-banana-compiler")
+        with patch("ecosystem.github.getenv", return_value="token"), patch(
+            "ecosystem.github.request_json"
+        ) as mock_request:
+            mock_request.side_effect = [
+                {"pushed_at": "2025-12-15T18:09:13Z"},
+                {"data": []},
+                None,
+                {},
+                *graphql_pages,
+            ]
+            gh.update_json()
+        return gh
+
+    @staticmethod
+    def page(branches, cursor=None):
+        """A response to BRANCHES_QUERY; `cursor` means there is a next page"""
+        return {
+            "data": {
+                "repository": {
+                    "refs": {
+                        "pageInfo": {"hasNextPage": bool(cursor), "endCursor": cursor},
+                        "nodes": branches,
+                    }
+                }
+            }
+        }
+
+    def test_last_commit_is_read_from_the_branches(self):
+        """gh.last_commit ignores pushed_at once the branches are fetched"""
+        gh = self.fetched(
+            self.page(
+                [branch(commit("2025-12-15", **DEPENDABOT), commit("2024-04-14"))]
+            )
+        )
+        self.assertEqual(gh.last_commit, date(2024, 4, 14))
+        self.assertEqual(gh.to_dict()["last_commit"], date(2024, 4, 14))
+
+    def test_branches_are_paginated(self):
+        """Every page of branches is read"""
+        gh = self.fetched(
+            self.page([branch(commit("2024-04-14"))], cursor="next"),
+            self.page([branch(commit("2026-11-01"))]),
+        )
+        self.assertEqual(gh.last_commit, date(2026, 11, 1))
+
+    def test_graphql_failure_falls_back_to_pushed_at(self):
+        """A repository GraphQL does not find is read as before, from pushed_at"""
+        gh = self.fetched({"data": {"repository": None}})
+        self.assertEqual(gh.last_commit, date(2025, 12, 15))
+
+    def test_last_commit_from_kwargs(self):
+        """With nothing fetched, gh.last_commit is the stored value"""
+        gh = GitHubData(
+            owner="Qiskit", repo="qiskit-banana-compiler", last_commit=date(2024, 4, 14)
+        )
+        self.assertEqual(gh.last_commit, date(2024, 4, 14))
