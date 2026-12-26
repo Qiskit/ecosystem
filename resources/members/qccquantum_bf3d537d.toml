@@ -38,7 +38,7 @@ description = "Rust quantum circuit compiler: DAG IR, verified optimizer, basis 
 total_dependent_repositories = 3
 total_dependent_packages = 1
 created_at = 2026-11-01
-last_commit = 2026-12-24
+last_commit = 2026-12-25
 last_activity = 2026-12-24
 
 [badge]
@@ -47,13 +47,23 @@ style = "flat"
 [[pypi]]
 package_name = "qcc-py"
 purl = "pkg:pypi/qcc-py"
-version = "1.1.0"
-last_release_date = 2026-12-24
+version = "1.1.1"
+last_release_date = 2026-12-25
 license = "MIT"
 description = "In-process Python bindings and Qiskit 2.6 transpiler plugin for the Quantum Circuit Compiler (QCC)"
 url = "https://pypi.org/project/qcc-py/"
 status = "active"
 maintainers = ["https://pypi.org/user/Ronanki_Jitendra/"]
+last_month_downloads = 502
+last_180_days_downloads = 502
+
+[[pypi.requires]]
+specifier = "<3,>=2.0"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
 
 [[crates]]
 package_name = "qcc"
@@ -66,8 +76,8 @@ url = "https://crates.io/crates/qcc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 6
-last_90_days_downloads = 6
+total_downloads = 8
+last_90_days_downloads = 8
 
 [[crates]]
 package_name = "qcc-ftqc"
@@ -80,5 +90,5 @@ url = "https://crates.io/crates/qcc-ftqc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 2
-last_90_days_downloads = 2
+total_downloads = 3
+last_90_days_downloads = 3
