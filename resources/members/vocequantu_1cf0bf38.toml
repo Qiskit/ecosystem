@@ -1,0 +1,11 @@
+name = "VOCE Quantum"
+url = "https://github.com/voceassociation/github/tree/main/quantum-sdk"
+submission_number = 1508
+description = "Qiskit-based MaxCut application with QAOA circuits, exact classical baselines and cross-language numerical validation."
+contact_info = "contact@voce.life"
+labels = ["optimization", "circuit building", "demo"]
+interfaces = ["Python", "Command-line interface (CLI)"]
+category = "Application"
+packages = []
+uuid = "1cf0bf38-646f-40de-9d74-181e6263cc69"
+maturity = "experimental"
