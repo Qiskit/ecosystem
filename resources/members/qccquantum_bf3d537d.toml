@@ -18,12 +18,10 @@ interfaces = [
 ]
 website = "https://000jitendra000.github.io/QCC_Quantum_Circuit_Compiler"
 category = "Transpiler plugin"
-documentation = "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler"
 packages = [
   "https://pypi.org/project/qcc-py",
   "https://crates.io/crates/qcc",
   "https://crates.io/crates/qcc-ftqc",
-  "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler/blob/main/crates/qcc-python/pyproject.toml",
 ]
 uuid = "bf3d537d-0ece-4668-a39d-6dab8a8c0059"
 maturity = "production-ready"
