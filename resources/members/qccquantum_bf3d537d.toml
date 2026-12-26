@@ -1,0 +1,94 @@
+name = "QCC (Quantum Circuit Compiler)"
+url = "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler"
+submission_number = 1528
+description = "Pure-Rust OpenQASM 3 quantum compiler with Qiskit 2.x transpiler passes, calibration-aware routing, Heron RZZ, and QIR 2.0."
+contact_info = "ronankijitendra5@gmail.com"
+labels = [
+  "circuit optimization",
+  "error correction",
+  "unitary synthesis",
+  "openqasm",
+  "utility-scale",
+]
+interfaces = [
+  "Python",
+  "Rust",
+  "Web interface",
+  "C",
+  "Command-line interface (CLI)",
+]
+website = "https://000jitendra000.github.io/QCC_Quantum_Circuit_Compiler"
+category = "Transpiler plugin"
+packages = [
+  "https://pypi.org/project/qcc-py",
+  "https://crates.io/crates/qcc",
+  "https://crates.io/crates/qcc-ftqc",
+]
+uuid = "bf3d537d-0ece-4668-a39d-6dab8a8c0059"
+maturity = "production-ready"
+status = "Very Early Project"
+
+[github]
+url = "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler"
+owner = "000jitendra000"
+repo = "QCC_Quantum_Circuit_Compiler"
+stars = 0
+license = "MIT"
+description = "quantum-computing, rust, qiskit, openqasm, compiler, webassembly, qir"
+total_dependent_repositories = 3
+total_dependent_packages = 1
+created_at = 2026-11-01
+last_commit = 2026-12-25
+last_activity = 2026-12-24
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "qcc-py"
+purl = "pkg:pypi/qcc-py"
+version = "1.1.1"
+last_release_date = 2026-12-25
+license = "MIT"
+description = "In-process Python bindings and Qiskit 2.6 transpiler plugin for the Quantum Circuit Compiler (QCC)"
+url = "https://pypi.org/project/qcc-py/"
+status = "active"
+maintainers = ["https://pypi.org/user/Ronanki_Jitendra/"]
+last_month_downloads = 502
+last_180_days_downloads = 502
+
+[[pypi.requires]]
+specifier = "<3,>=2.0"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[crates]]
+package_name = "qcc"
+purl = "pkg:cargo/qcc"
+version = "1.1.0"
+last_release_date = 2026-12-24
+license = "MIT"
+description = "Quantum Circuit Compiler (QCC) — a Rust-first quantum circuit compiler and simulator"
+url = "https://crates.io/crates/qcc"
+maintainers = ["https://github.com/000jitendra000"]
+rust_version = "1.80"
+edition = "2021"
+total_downloads = 8
+last_90_days_downloads = 8
+
+[[crates]]
+package_name = "qcc-ftqc"
+purl = "pkg:cargo/qcc-ftqc"
+version = "1.1.0"
+last_release_date = 2026-12-24
+license = "MIT"
+description = "Isolated fault-tolerant quantum computing (FTQC) compilation and resource estimation crate for QCC"
+url = "https://crates.io/crates/qcc-ftqc"
+maintainers = ["https://github.com/000jitendra000"]
+rust_version = "1.80"
+edition = "2021"
+total_downloads = 3
+last_90_days_downloads = 3
