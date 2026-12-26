@@ -30,7 +30,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2018-12-17
 last_commit = 2026-11-24
-last_activity = 2026-12-23
+last_activity = 2026-12-24
 topics = ["gpu", "qiskit", "quantum-computing", "simulator"]
 
 [badge]
@@ -52,8 +52,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 603009
-last_180_days_downloads = 3490834
+last_month_downloads = 602905
+last_180_days_downloads = 3493105
 
 [[pypi]]
 package_name = "qiskit-aer-gpu"
@@ -70,8 +70,8 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 3867
-last_180_days_downloads = 17605
+last_month_downloads = 3487
+last_180_days_downloads = 17561
 
 [[pypi]]
 package_name = "qiskit-aer-gpu-cu11"
@@ -88,5 +88,5 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 2330
-last_180_days_downloads = 11180
+last_month_downloads = 2252
+last_180_days_downloads = 11254

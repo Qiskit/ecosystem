@@ -22,8 +22,8 @@ description = "Lightweight quantum circuit compiler — drop-in transpiler for Q
 total_dependent_repositories = 0
 total_dependent_packages = 0
 created_at = 2026-03-07
-last_commit = 2026-12-23
-last_activity = 2026-12-21
+last_commit = 2026-12-24
+last_activity = 2026-12-24
 
 [badge]
 url = "https://qisk.it/e-7fcadf8b"
@@ -32,16 +32,16 @@ style = "flat"
 [[pypi]]
 package_name = "arvak-lite"
 purl = "pkg:pypi/arvak-lite"
-version = "0.1.2"
-last_release_date = 2026-07-09
+version = "0.2.0"
+last_release_date = 2026-12-24
 license = "LGPL-3.0-or-later"
-description = "Lightweight quantum circuit compiler. Drop-in replacement for Qiskit transpile, Cirq optimize, and more. Powered by Arvak."
+description = "Lightweight quantum circuit compiler. Qiskit transpiler plugin and drop-in transpile function. Powered by Arvak."
 url = "https://pypi.org/project/arvak-lite/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/stabimoblism/"]
-last_month_downloads = 76
-last_180_days_downloads = 485
+last_month_downloads = 122
+last_180_days_downloads = 563
 
 [[pypi.requires]]
 specifier = ">=1.0.0"
