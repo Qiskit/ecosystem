@@ -19,7 +19,7 @@ status = "Under revision"
 url = "https://github.com/glanzz/ferriq"
 owner = "glanzz"
 repo = "ferriq"
-stars = 5
+stars = 6
 homepage = "https://glanzz.github.io/ferriq/"
 license = "Apache-2.0"
 description = "Exact state-vector quantum circuit simulator in Rust, with Python bindings"
@@ -27,7 +27,7 @@ total_dependent_repositories = 0
 total_dependent_packages = 6
 created_at = 2025-11-08
 last_commit = 2026-12-22
-last_activity = 2026-12-22
+last_activity = 2026-12-25
 topics = [
   "benchmark",
   "cargo",
@@ -66,8 +66,8 @@ url = "https://pypi.org/project/ferriq/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/glanzz/"]
-last_month_downloads = 485
-last_180_days_downloads = 485
+last_month_downloads = 493
+last_180_days_downloads = 493
 
 [[pypi.requires]]
 specifier = ">=1.2"
