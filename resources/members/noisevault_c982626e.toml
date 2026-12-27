@@ -21,8 +21,8 @@ homepage = "https://dvgyl.github.io/noisevault/"
 license = "Apache-2.0"
 description = "Real device noise, pinned and portable. Load dated calibration profiles of real quantum computers into Qiskit, Cirq, PennyLane and ..."
 created_at = 2026-07-14
-last_commit = 2026-12-24
-last_activity = 2026-12-24
+last_commit = 2026-12-26
+last_activity = 2026-12-26
 topics = [
   "calibration",
   "cirq",
@@ -50,8 +50,8 @@ url = "https://pypi.org/project/noisevault/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/deyvium/"]
-last_month_downloads = 143
-last_180_days_downloads = 293
+last_month_downloads = 148
+last_180_days_downloads = 302
 
 [[pypi.requires]]
 specifier = ">=2.1"

@@ -66,8 +66,8 @@ url = "https://pypi.org/project/ferriq/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/glanzz/"]
-last_month_downloads = 493
-last_180_days_downloads = 493
+last_month_downloads = 504
+last_180_days_downloads = 504
 
 [[pypi.requires]]
 specifier = ">=1.2"
@@ -88,8 +88,8 @@ url = "https://crates.io/crates/ferriq"
 maintainers = ["https://github.com/glanzz"]
 rust_version = "1.75"
 edition = "2021"
-total_downloads = 7
-last_90_days_downloads = 7
+total_downloads = 8
+last_90_days_downloads = 8
 
 [[cargo]]
 package_name = "ferriq-backend"
