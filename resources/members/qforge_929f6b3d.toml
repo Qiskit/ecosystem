@@ -1,5 +1,4 @@
 name = "QForge"
-url = "https://github.com/nazeeh111/QForge"
 submission_number = 1530
 description = "Compiler for signed fixed-point quantum arithmetic that emits checkable reversible add-oracles and OpenQASM 3."
 labels = ["openqasm", "high-level synthesis", "research"]
@@ -12,3 +11,10 @@ packages = [
 ]
 uuid = "929f6b3d-e8ef-4bab-aa15-aedb3ed70728"
 maturity = "experimental"
+
+[github]
+owner = "nazeeh111"
+repo = "QForge"
+
+[badge]
+style = "flat"
