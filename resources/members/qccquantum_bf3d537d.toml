@@ -38,8 +38,8 @@ description = "quantum-computing, rust, qiskit, openqasm, compiler, webassembly,
 total_dependent_repositories = 3
 total_dependent_packages = 1
 created_at = 2026-11-01
-last_commit = 2026-12-25
-last_activity = 2026-12-24
+last_commit = 2026-12-27
+last_activity = 2026-12-27
 
 [badge]
 url = "https://qisk.it/e-bf3d537d"
@@ -48,15 +48,15 @@ style = "flat"
 [[pypi]]
 package_name = "qcc-py"
 purl = "pkg:pypi/qcc-py"
-version = "1.1.1"
-last_release_date = 2026-12-25
+version = "1.5.0"
+last_release_date = 2026-12-27
 license = "MIT"
 description = "In-process Python bindings and Qiskit 2.6 transpiler plugin for the Quantum Circuit Compiler (QCC)"
 url = "https://pypi.org/project/qcc-py/"
 status = "active"
 maintainers = ["https://pypi.org/user/Ronanki_Jitendra/"]
-last_month_downloads = 502
-last_180_days_downloads = 502
+last_month_downloads = 525
+last_180_days_downloads = 525
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
@@ -69,27 +69,27 @@ highest_supported_qiskit_version = "2.6.3"
 [[crates]]
 package_name = "qcc"
 purl = "pkg:cargo/qcc"
-version = "1.1.0"
-last_release_date = 2026-12-24
+version = "1.5.0"
+last_release_date = 2026-12-27
 license = "MIT"
 description = "Quantum Circuit Compiler (QCC) — a Rust-first quantum circuit compiler and simulator"
 url = "https://crates.io/crates/qcc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 8
-last_90_days_downloads = 8
+total_downloads = 14
+last_90_days_downloads = 14
 
 [[crates]]
 package_name = "qcc-ftqc"
 purl = "pkg:cargo/qcc-ftqc"
-version = "1.1.0"
-last_release_date = 2026-12-24
+version = "1.5.0"
+last_release_date = 2026-12-27
 license = "MIT"
 description = "Isolated fault-tolerant quantum computing (FTQC) compilation and resource estimation crate for QCC"
 url = "https://crates.io/crates/qcc-ftqc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 3
-last_90_days_downloads = 3
+total_downloads = 4
+last_90_days_downloads = 4
