@@ -54,8 +54,8 @@ description = "Check script tools for Superstaq."
 url = "https://pypi.org/project/checks-superstaq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
-last_month_downloads = 4895
-last_180_days_downloads = 55187
+last_month_downloads = 4901
+last_180_days_downloads = 55113
 
 [[pypi]]
 package_name = "cirq-superstaq"
@@ -71,8 +71,8 @@ maintainers = [
   "https://pypi.org/user/richrines/",
   "https://pypi.org/user/vtomole/",
 ]
-last_month_downloads = 3573
-last_180_days_downloads = 40328
+last_month_downloads = 3553
+last_180_days_downloads = 40088
 
 [[pypi]]
 package_name = "general-superstaq"
@@ -85,7 +85,7 @@ url = "https://pypi.org/project/general-superstaq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
 last_month_downloads = 4076
-last_180_days_downloads = 42566
+last_180_days_downloads = 42316
 
 [[pypi]]
 package_name = "qiskit-superstaq"
@@ -101,8 +101,8 @@ maintainers = [
   "https://pypi.org/user/richrines/",
   "https://pypi.org/user/vtomole/",
 ]
-last_month_downloads = 3368
-last_180_days_downloads = 29548
+last_month_downloads = 3409
+last_180_days_downloads = 29489
 
 [[pypi.requires]]
 specifier = "<3,>=1.3.0"
@@ -130,8 +130,8 @@ description = "Supermarq is a scalable, application-centric quantum benchmarking
 url = "https://pypi.org/project/Supermarq/"
 status = "active"
 maintainers = ["https://pypi.org/user/vtomole/"]
-last_month_downloads = 1375
-last_180_days_downloads = 6832
+last_month_downloads = 1304
+last_180_days_downloads = 6815
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

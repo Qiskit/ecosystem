@@ -16,7 +16,7 @@ maturity = "experimental"
 url = "https://github.com/qiskit-community/qrmi"
 owner = "qiskit-community"
 repo = "qrmi"
-stars = 71
+stars = 72
 homepage = "https://qiskit-community.github.io/qrmi/"
 license = "Apache-2.0"
 description = "Thin and vendor agnostic layer to access, control and monitor underlying on-prem or cloud quantum computers"
@@ -52,8 +52,8 @@ description = "Quantum Resource Management Interface(QRMI)"
 url = "https://pypi.org/project/qrmi/"
 status = "active"
 maintainers = ["https://pypi.org/user/ohtanim/"]
-last_month_downloads = 4713
-last_180_days_downloads = 18446
+last_month_downloads = 4695
+last_180_days_downloads = 18472
 
 [[cargo]]
 package_name = "alice-bob-felis"
