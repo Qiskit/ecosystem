@@ -75,8 +75,20 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                     unit="stars",
                 )
             )
+            rows = self.metrics.files["github"].series(member_id)
+            charts.append(
+                MetricsChart(title="GitHub dependents", unit="dependents")
+                .add(rows, "dependent_repositories", "repositories")
+                .add(rows, "dependent_packages", "packages")
+            )
         for section, column, title, unit in (
-            ("pypi", "last_month_downloads", "PyPI downloads", "last 30 days"),
+            ("pypi", "last_month_downloads", "PyPI downloads, last month", "downloads"),
+            (
+                "pypi",
+                "last_180_days_downloads",
+                "PyPI downloads, last 180 days",
+                "downloads",
+            ),
             ("crates", "total_downloads", "crates.io downloads", "all time"),
             ("julia", "monthly_downloads", "Julia downloads", "last month"),
         ):

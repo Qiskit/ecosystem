@@ -44,17 +44,23 @@ class PypiPage(ProjectPage):
         return lines
 
     def charts(self):
-        """The time graph of this package, out of `metrics/pypi.csv`"""
-        chart = MetricsChart.from_metrics(
-            self.metrics,
-            "pypi",
-            "last_month_downloads",
-            self.project.name_id,
-            [self.package.package_name],
-            title="Downloads",
-            unit="last 30 days",
-        )
-        return [] if chart.is_empty else [chart]
+        """The time graphs of this package, out of `metrics/pypi.csv`"""
+        charts = [
+            MetricsChart.from_metrics(
+                self.metrics,
+                "pypi",
+                column,
+                self.project.name_id,
+                [self.package.package_name],
+                title=title,
+                unit="downloads",
+            )
+            for column, title in (
+                ("last_month_downloads", "Downloads, last month"),
+                ("last_180_days_downloads", "Downloads, last 180 days"),
+            )
+        ]
+        return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
         return (

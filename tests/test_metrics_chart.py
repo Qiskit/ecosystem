@@ -64,3 +64,8 @@ class TestMetricsChart(TestCase):
         lines = self.chart().lines()
         self.assertEqual(["```vegalite", "```", ""], [lines[0], lines[2], lines[3]])
         self.assertEqual(self.chart().points, json.loads(lines[1])["data"]["values"])
+
+    def test_a_line_along_zero_is_empty(self):
+        """A repository nobody depends on has no dependents chart"""
+        zeros = [{"date": f"2026-01-0{d}", "stars": "0"} for d in (1, 2, 3)]
+        self.assertTrue(MetricsChart("t", "u").add(zeros, "stars").is_empty)

@@ -62,11 +62,15 @@ class MetricsChart:
 
     @property
     def is_empty(self) -> bool:
-        """Too few points to draw a line through any series"""
+        """Too few points to draw a line through any series, or a line along zero.
+
+        Most repositories have no dependents at all, and a flat zero says nothing.
+        """
         counts = {}
         for point in self.points:
             counts[point.get("series")] = counts.get(point.get("series"), 0) + 1
-        return all(count < self.MIN_POINTS for count in counts.values())
+        too_few = all(count < self.MIN_POINTS for count in counts.values())
+        return too_few or not any(point["value"] for point in self.points)
 
     def spec(self) -> dict:
         """The Vega-Lite specification.

@@ -781,8 +781,23 @@ class TestTheOverTimeSection(ProjectPageTestCase):
         page = self.rendered(pypi=[banana_on_pypi()])
         self.assertLess(page.index("Packages"), page.index("Over time"))
         self.assertLess(page.index("Over time"), page.index("Qiskit requirements"))
-        self.assertIn('"text":"PyPI downloads"', page)
+        self.assertIn('"text":"PyPI downloads, last month"', page)
 
     def test_a_member_without_samples_has_no_section(self):
         """Most of the history is stars only, and a new member has none at all"""
         self.assertNotIn("Over time", self.rendered(pypi=[banana_on_pypi()]))
+
+    def test_the_dependents_are_a_line_each_kind(self):
+        """Repositories and packages, in one chart"""
+        for day, (repositories, packages) in ((1, (3, 1)), (2, (4, 1))):
+            github = GitHubData(
+                owner=OWNER,
+                repo=REPO,
+                total_dependent_repositories=repositories,
+                total_dependent_packages=packages,
+            )
+            self.sample(date(2026, 1, day), github=github)
+        page = self.rendered()
+        self.assertIn('"text":"GitHub dependents"', page)
+        self.assertIn('"series":"repositories"', page)
+        self.assertIn('"series":"packages"', page)
