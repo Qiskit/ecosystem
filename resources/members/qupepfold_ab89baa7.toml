@@ -17,12 +17,8 @@ maturity = "production-ready"
 url = "https://github.com/akshayuttarkarc/QuPepFold"
 owner = "akshayuttarkarc"
 repo = "QuPepFold"
-stars = 3
 license = "MIT"
 description = "QupepFold is a small, research-oriented toolkit that turns short amino-acid sequences into quantum bitstring encodings, optimizes t..."
-estimated_contributors = 2
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2025-05-13
 last_commit = 2026-10-06
 last_activity = 2026-11-15
@@ -47,8 +43,6 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 83
-last_180_days_downloads = 488
 
 [[checks.G14]]
 xfailed = "membership predates the checkup"

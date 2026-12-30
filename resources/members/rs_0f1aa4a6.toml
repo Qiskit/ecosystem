@@ -14,12 +14,8 @@ status = "Qiskit Project"
 url = "https://github.com/Qiskit/qiskit-rs"
 owner = "Qiskit"
 repo = "qiskit-rs"
-stars = 16
 license = "Apache-2.0"
 description = "Rust binding for Qiskit"
-estimated_contributors = 6
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2025-11-13
 last_commit = 2026-12-21
 last_activity = 2026-12-21
@@ -39,8 +35,6 @@ url = "https://crates.io/crates/qiskit-pyo3-ffi"
 maintainers = ["https://github.com/Cryoris", "https://github.com/qiskit"]
 rust_version = "1.85"
 edition = "2021"
-total_downloads = 21
-last_90_days_downloads = 21
 
 [[cargo]]
 package_name = "qiskit"

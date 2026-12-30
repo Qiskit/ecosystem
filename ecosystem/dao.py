@@ -28,6 +28,7 @@ from toml import TomlEncoder as TomlEncoderUpstream
 
 from ecosystem.error_handling import logger, EcosystemError
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
 
 
 class TomlEncoder(TomlEncoderUpstream):
@@ -156,6 +157,7 @@ class TomlStorage:
 
     def __init__(self, root_path: str):
         self.toml_dir = Path(root_path, "members")
+        self.metrics = MetricsStorage(root_path)
         self._data = None  # for use with context manager
         self.name_id = None  # for use with context manager (to write only one file)
 
@@ -179,7 +181,7 @@ class TomlStorage:
             )
         for path in self.toml_dir.glob(toml_patter):
             try:
-                repo = Member.from_dict(toml.load(path))
+                repo = Member.from_dict(self.metrics.inject(path.stem, toml.load(path)))
                 repo._filename = path.stem  # pylint: disable=protected-access
             except TypeError as exc:
                 raise EcosystemError(f"TOML empty? {path}") from exc
@@ -208,7 +210,8 @@ class TomlStorage:
         members = [data[self.name_id]] if self.name_id else list(data.values())
         for submission in members:
             with open(self._name_id_to_path(submission.name_id), "w") as file:
-                file.write(dumps(submission.to_dict()))
+                # the daily numbers live in `metrics/*.csv`, see `ecosystem.metrics`
+                file.write(dumps(MetricsStorage.strip(submission.to_dict())))
 
     def __enter__(self) -> dict:
         if self._data is None:

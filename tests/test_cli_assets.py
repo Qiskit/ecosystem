@@ -522,6 +522,10 @@ class TestCompileJson(UpdateStatusTestCase):
             owner="MockQiskit", repo="m", stars=0, archived=False
         )
         self.cli_members.dao.write(member)
+        # `stars` is a sample in `metrics/github.csv`, not a line of the member file
+        self.cli_members.dao.storage.metrics.record(
+            member.name_id, member, date.today()
+        )
         output = self.path / "ecosystem.json"
         self.cli_members.compile_json(str(output))
 

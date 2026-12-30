@@ -12,6 +12,7 @@
 
 """Tests for the CI commands, in ecosystem/cli/ci.py"""
 
+import csv
 import shutil
 import tempfile
 from contextlib import redirect_stdout
@@ -27,6 +28,16 @@ from ecosystem.cli import CliCI
 from ecosystem.dao import DAO
 from ecosystem.github import GitHubData
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
+
+
+def fetched_stars(stars):
+    """A stub for `Member.update_github` that finds that many stars"""
+
+    def update_github(member):
+        member.github._kwargs["stars"] = stars  # pylint: disable=protected-access
+
+    return update_github
 
 
 class CliCITestCase(TestCase):
@@ -296,6 +307,53 @@ class TestUpdateMemberData(CliCITestCase):
         )
         self.assertIn("ValueError: no such package", printed)
         fetches["update_julia"].assert_called_once_with()
+
+    def metrics(self, section="github") -> list[dict]:
+        """The rows of `metrics/<section>.csv`"""
+        path = self.path / "metrics" / f"{section}.csv"
+        if not path.exists():
+            return []
+        with open(path, newline="") as file:
+            return list(csv.DictReader(file))
+
+    def test_the_numbers_are_a_sample_in_the_metrics_not_the_member_file(self):
+        """`stars` is today's row in `github.csv`, and no longer a line in the TOML"""
+        member = self.add_member()
+        self.update(update_github=fetched_stars(42))
+        self.assertNotIn("stars", self.stored_file(member))
+        [row] = self.metrics()
+        self.assertEqual(MetricsStorage.today().isoformat(), row["date"])
+        self.assertEqual(member.name_id, row["member"])
+        self.assertEqual("42", row["stars"])
+        self.assertEqual("0", row["days_since_last_commit"])
+        [stored] = self.dao.get_all()
+        self.assertEqual(42, stored.github.stars)
+
+    def test_a_section_that_failed_to_fetch_has_no_sample(self):
+        """Yesterday's value under today's date would be a sample nobody took"""
+        self.add_member()
+        self.update(update_github=fetched_stars(42))
+        self.update(
+            update_github=lambda _: (_ for _ in ()).throw(ValueError("rate limited"))
+        )
+        self.assertEqual(1, len(self.metrics()))
+
+    def test_a_rerun_on_the_same_day_keeps_one_sample(self):
+        """The workflow can be dispatched by hand after the scheduled run"""
+        self.add_member()
+        self.update(update_github=fetched_stars(42))
+        self.update(update_github=fetched_stars(43))
+        [row] = self.metrics()
+        self.assertEqual("43", row["stars"])
+
+    def test_a_pull_request_leaves_the_metrics_to_the_daily_run(self):
+        """`member_validations.yml` passes `--record_metrics=False`"""
+        self.add_member()
+        with patch.multiple(
+            Member, **{f"update_{section}": DEFAULT for section in self.FETCHES}
+        ):
+            self.run_command(CliCI.update_member_data, record_metrics=False)
+        self.assertFalse((self.path / "metrics").exists())
 
     def test_only_the_member_asked_for_is_fetched(self):
         """The submission workflow updates the one member its PR adds"""

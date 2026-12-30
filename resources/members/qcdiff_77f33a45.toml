@@ -19,7 +19,6 @@ status = "Very Early Project"
 url = "https://github.com/navneet83/qcdiff"
 owner = "navneet83"
 repo = "qcdiff"
-stars = 1
 license = "Apache-2.0"
 description = "Semantic diff for OpenQASM 3 quantum circuits. See what changed between two QASM files, gate by gate, in CI or code review."
 created_at = 2026-10-10
@@ -55,8 +54,6 @@ url = "https://pypi.org/project/qcdiff/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/navneet.bits/"]
-last_month_downloads = 51
-last_180_days_downloads = 621
 
 [[crates]]
 package_name = "qcdiff"
@@ -68,8 +65,6 @@ description = "Command-line semantic diff for OpenQASM 3 quantum circuits: compa
 url = "https://crates.io/crates/qcdiff"
 maintainers = ["https://github.com/navneet83"]
 edition = "2021"
-total_downloads = 35
-last_90_days_downloads = 35
 
 [[crates]]
 package_name = "qcdiff-core"
@@ -81,5 +76,3 @@ description = "Semantic diff for OpenQASM 3 quantum circuits: parse, normalize, 
 url = "https://crates.io/crates/qcdiff-core"
 maintainers = ["https://github.com/navneet83"]
 edition = "2021"
-total_downloads = 41
-last_90_days_downloads = 41

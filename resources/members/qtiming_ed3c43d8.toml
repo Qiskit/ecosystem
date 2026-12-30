@@ -19,7 +19,6 @@ status = "Very Early Project"
 url = "https://github.com/PratulDeshpande/qtiming"
 owner = "PratulDeshpande"
 repo = "qtiming"
-stars = 0
 homepage = "https://pratuldeshpande.github.io/qtiming/"
 license = "Apache-2.0"
 description = "Static timing checker for dynamic quantum circuits: PROVED / REFUTED / UNKNOWN against a hardware timing contract"
@@ -49,8 +48,6 @@ url = "https://pypi.org/project/qtiming/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/PratulDeshpande/"]
-last_month_downloads = 47
-last_180_days_downloads = 175
 
 [[pypi.requires]]
 specifier = "<2.7,>=2.3"

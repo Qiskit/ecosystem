@@ -20,13 +20,9 @@ status = "Alumni"
 url = "https://github.com/qognitive/fast-pauli"
 owner = "qognitive"
 repo = "fast-pauli"
-stars = 15
 homepage = "https://qognitive-fast-pauli.readthedocs-hosted.com/en/latest/"
 license = "BSD-2-Clause"
 description = "Python/C++ library for optimized operations on Pauli matrices and Pauli strings"
-estimated_contributors = 4
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2024-06-06
 last_commit = 2025-04-09
 last_activity = 2026-10-22
@@ -53,8 +49,6 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 439
-last_180_days_downloads = 1566
 
 [[checks.G07]]
 since = 2026-09-17
