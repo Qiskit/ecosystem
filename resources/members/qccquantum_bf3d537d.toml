@@ -64,8 +64,8 @@ description = "In-process Python bindings and Qiskit 2.6 transpiler plugin for t
 url = "https://pypi.org/project/qcc-py/"
 status = "active"
 maintainers = ["https://pypi.org/user/Ronanki_Jitendra/"]
-last_month_downloads = 776
-last_180_days_downloads = 776
+last_month_downloads = 833
+last_180_days_downloads = 833
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
@@ -86,8 +86,8 @@ url = "https://crates.io/crates/qcc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 14
-last_90_days_downloads = 14
+total_downloads = 15
+last_90_days_downloads = 15
 
 [[crates]]
 package_name = "qcc-ftqc"
