@@ -14,11 +14,8 @@ status = "Under revision"
 url = "https://github.com/qiskit-community/mps-to-circuit"
 owner = "qiskit-community"
 repo = "mps-to-circuit"
-stars = 17
 license = "Apache-2.0"
 description = "Convert a matrix product state of arbitrary bond dimension to a Qiskit circuit."
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2024-08-09
 last_commit = 2026-12-21
 last_activity = 2026-12-21
@@ -41,8 +38,6 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 51
-last_180_days_downloads = 360
 
 [[checks.P12]]
 since = 2026-10-30

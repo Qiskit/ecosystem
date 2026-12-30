@@ -39,5 +39,6 @@ jobs:
         git config --local user.email "qiskit-bot@users.noreply.github.com"
         git config --local user.name "qiskit-bot"
         git pull
+        git add resources/metrics
         git commit -am "Member data update for $(date -Iseconds)" --allow-empty
         git push

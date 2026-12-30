@@ -1,0 +1,306 @@
+# This code is part of Qiskit.
+#
+# (C) Copyright IBM 2026.
+#
+# This code is licensed under the Apache License, Version 2.0. You may
+# obtain a copy of this license in the LICENSE.txt file in the root directory
+# of this source tree or at https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Any modifications or derivative works of this code must retain this
+# copyright notice, and modified files need to carry a notice indicating
+# that they have been altered from the originals.
+
+"""The member numbers that change every day, as a time series.
+
+One CSV per source in `resources/metrics/`, one row per sample. The member files keep
+what describes a project; a count on a given day is a sample, so it is appended here
+rather than overwriting yesterday's value in the TOML.
+
+The TOML loses these fields on write (`MetricsStorage.strip`) and gets the latest sample
+back on read (`MetricsStorage.inject`), so everything that reads a member sees the same
+attributes as before.
+"""
+
+import csv
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Column:
+    """A CSV column: either a section `field`, or the days since the date field `since`"""
+
+    name: str
+    field: str | None = None
+    since: str | None = None
+
+    def value(self, section, on: date) -> int | None:
+        """This column of a section, an object or a TOML dict, on the date `on`"""
+        if self.since:
+            since = self._as_date(self.read(section, self.since))
+            return (on - since).days if since else None
+        return self._as_int(self.read(section, self.field))
+
+    @staticmethod
+    def read(section, name):
+        """A field of a section, whether it is an object or a TOML dict"""
+        if isinstance(section, dict):
+            return section.get(name)
+        return getattr(section, name, None)
+
+    @staticmethod
+    def _as_date(value) -> date | None:
+        if value is None or value == "":
+            return None
+        if isinstance(value, datetime):
+            return value.date()
+        if isinstance(value, date):
+            return value
+        return date.fromisoformat(str(value)[:10])
+
+    @staticmethod
+    def _as_int(value) -> int | None:
+        if value is None or value == "":
+            return None
+        return int(value)
+
+
+@dataclass(frozen=True)
+class Source:
+    """A member section whose numbers go to `<section>.csv`"""
+
+    section: str
+    columns: tuple[Column, ...]
+    per_package: bool = True
+
+    @property
+    def key_columns(self) -> tuple[str, ...]:
+        """The columns that identify a sample"""
+        return ("date", "member", "package") if self.per_package else ("date", "member")
+
+    @property
+    def header(self) -> list[str]:
+        """The CSV header"""
+        return [*self.key_columns, *(c.name for c in self.columns)]
+
+    @property
+    def fields(self) -> list[str]:
+        """The section fields that live in the CSV, not in the TOML"""
+        return [c.field for c in self.columns if c.field]
+
+    def sections(self, member) -> list[tuple[str | None, object]]:
+        """The (package, section) pairs of a member, an object or a TOML dict"""
+        value = Column.read(member, self.section)
+        if not value:
+            return []
+        if not self.per_package:
+            return [(None, value)]
+        return [
+            (Column.read(section, "package_name"), section)
+            for section in value
+            if Column.read(section, "package_name")
+        ]
+
+    def sample(self, section, on: date) -> dict:
+        """{column: value}: one section on the date `on`"""
+        return {column.name: column.value(section, on) for column in self.columns}
+
+    def rows(self, member_id: str, member, on: date) -> list[dict]:
+        """The CSV rows of a member on the date `on`.
+
+        A row with no value at all is dropped: it says nothing a missing row would not.
+        """
+        rows = []
+        for package, section in self.sections(member):
+            values = self.sample(section, on)
+            if all(v is None for v in values.values()):
+                continue
+            row = {"date": on.isoformat(), "member": member_id}
+            if self.per_package:
+                row["package"] = package
+            rows.append(row | values)
+        return rows
+
+    def strip(self, member_dict: dict):
+        """Removes, in place, the fields of this source from a TOML dict"""
+        for _, section in self.sections(member_dict):
+            if isinstance(section, dict):
+                for field in self.fields:
+                    section.pop(field, None)
+
+    def key(self, row: dict) -> tuple:
+        """What identifies a row: two rows with the same key are the same sample"""
+        return tuple(row.get(k) or "" for k in self.key_columns)
+
+    def newest(self, rows: list[dict]) -> dict:
+        """{(member, package): {field: value}}: the fields of the newest row of each.
+
+        Newest by date, and by position within a date, so a re-run on the same day wins.
+        An empty cell is a field the member does not have, as a missing key in the TOML.
+        """
+        newest = {}
+        for position, row in enumerate(rows):
+            ident = (row["member"], row.get("package") or None)
+            order = (row["date"], position)
+            if order >= newest.get(ident, (("", -1), None))[0]:
+                newest[ident] = (order, row)
+        return {
+            ident: {
+                c.field: int(row[c.name])
+                for c in self.columns
+                if c.field and row.get(c.name) not in (None, "")
+            }
+            for ident, (_, row) in newest.items()
+        }
+
+
+SOURCES = (
+    Source(
+        "github",
+        (
+            Column("stars", "stars"),
+            Column("dependent_repositories", "total_dependent_repositories"),
+            Column("dependent_packages", "total_dependent_packages"),
+            Column("contributors", "estimated_contributors"),
+            Column("days_since_last_commit", since="last_commit"),
+        ),
+        per_package=False,
+    ),
+    Source(
+        "pypi",
+        (
+            Column("last_month_downloads", "last_month_downloads"),
+            Column("last_180_days_downloads", "last_180_days_downloads"),
+            Column("days_since_last_release", since="last_release_date"),
+        ),
+    ),
+    Source(
+        "crates",
+        (
+            Column("total_downloads", "total_downloads"),
+            Column("last_90_days_downloads", "last_90_days_downloads"),
+            Column("days_since_last_release", since="last_release_date"),
+        ),
+    ),
+    Source(
+        "julia",
+        (
+            Column("total_downloads", "total_downloads"),
+            Column("monthly_downloads", "monthly_downloads"),
+            Column("estimated_unique_users", "estimated_unique_users"),
+            Column("days_since_last_release", since="release_date"),
+        ),
+    ),
+)
+
+
+class MetricsFile:
+    """The CSV of one source: read once per change on disk, appended to, compacted"""
+
+    def __init__(self, source: Source, path: Path):
+        self.source = source
+        self.path = path
+        self._stamp = None
+        self._rows = []
+        self._latest = {}
+
+    def read(self) -> list[dict]:
+        """All the rows, as strings, in file order"""
+        if not self.path.exists():
+            return []
+        stat = self.path.stat()
+        stamp = (stat.st_mtime_ns, stat.st_size)
+        if stamp != self._stamp:
+            with open(self.path, newline="") as file:
+                self._rows = list(csv.DictReader(file))
+            self._latest = self.source.newest(self._rows)
+            self._stamp = stamp
+        return self._rows
+
+    def latest(self) -> dict:
+        """{(member, package): {field: value}}, see `Source.newest`"""
+        self.read()
+        return self._latest if self.path.exists() else {}
+
+    def inject(self, member_id: str, member_dict: dict):
+        """Adds, in place, the latest sample of a member to its TOML dict.
+
+        A value the TOML still carries wins: it is a file not migrated yet.
+        """
+        pairs = self.source.sections(member_dict)
+        if not pairs:
+            return
+        latest = self.latest()
+        for package, section in pairs:
+            for field, value in latest.get((member_id, package), {}).items():
+                section.setdefault(field, value)
+
+    def append(self, rows: list[dict]):
+        """Appends rows, writing the header on a new file"""
+        if not rows:
+            return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        new = not self.path.exists() or self.path.stat().st_size == 0
+        with open(self.path, "a", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=self.source.header)
+            if new:
+                writer.writeheader()
+            writer.writerows(rows)
+
+    def compact(self):
+        """Rewrites the file with one row per sample key, the last written, sorted"""
+        if not self.path.exists():
+            return
+        deduplicated = {self.source.key(row): row for row in self.read()}
+        with open(self.path, "w", newline="") as file:
+            writer = csv.DictWriter(
+                file, fieldnames=self.source.header, extrasaction="ignore"
+            )
+            writer.writeheader()
+            writer.writerows(deduplicated[k] for k in sorted(deduplicated))
+
+
+class MetricsStorage:
+    """The `resources/metrics/<section>.csv` files, one `MetricsFile` per source"""
+
+    def __init__(self, root_path):
+        self.metrics_dir = Path(root_path, "metrics")
+        self.files = {
+            source.section: MetricsFile(
+                source, self.metrics_dir / f"{source.section}.csv"
+            )
+            for source in SOURCES
+        }
+
+    @staticmethod
+    def today() -> date:
+        """The sample date, in UTC like the daily run"""
+        return datetime.now(timezone.utc).date()
+
+    @staticmethod
+    def strip(member_dict: dict) -> dict:
+        """Removes, in place, the fields that live in the CSVs from a TOML dict"""
+        for source in SOURCES:
+            source.strip(member_dict)
+        return member_dict
+
+    def inject(self, member_id: str, member_dict: dict) -> dict:
+        """Adds, in place, the latest samples to a member dict read from TOML"""
+        for metrics_file in self.files.values():
+            metrics_file.inject(member_id, member_dict)
+        return member_dict
+
+    def record(self, member_id: str, member, on: date, sections=None):
+        """Appends the samples of a member, an object or a TOML dict, on the date `on`.
+
+        `sections` narrows it to those that were fetched; None is all of them.
+        """
+        for section, metrics_file in self.files.items():
+            if sections is None or section in sections:
+                metrics_file.append(metrics_file.source.rows(member_id, member, on))
+
+    def compact(self):
+        """Compacts every file, see `MetricsFile.compact`"""
+        for metrics_file in self.files.values():
+            metrics_file.compact()

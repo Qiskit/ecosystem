@@ -26,7 +26,6 @@ status = "Early Project"
 url = "https://github.com/qiskit-community/qcsc-prefect"
 owner = "qiskit-community"
 repo = "qcsc-prefect"
-stars = 7
 homepage = "https://qiskit-community.github.io/qcsc-prefect"
 license = "Apache-2.0"
 description = "A modular workspace for portable HPC workflow orchestration with Prefect."
@@ -51,8 +50,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 85
-last_180_days_downloads = 749
 
 [[pypi]]
 package_name = "qcsc-prefect-adapters"
@@ -67,8 +64,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 77
-last_180_days_downloads = 946
 
 [[pypi]]
 package_name = "qcsc-prefect-blocks"
@@ -83,8 +78,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 73
-last_180_days_downloads = 919
 
 [[pypi]]
 package_name = "qcsc-prefect-core"
@@ -99,8 +92,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 82
-last_180_days_downloads = 989
 
 [[pypi]]
 package_name = "qcsc-prefect-dice"
@@ -115,8 +106,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 76
-last_180_days_downloads = 697
 
 [[pypi]]
 package_name = "qcsc-prefect-executor"
@@ -131,8 +120,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 73
-last_180_days_downloads = 924
 
 [[pypi]]
 package_name = "qcsc-prefect-fulqrum"
@@ -147,8 +134,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 34
-last_180_days_downloads = 207
 
 [[pypi]]
 package_name = "qcsc-prefect-qiskit"
@@ -163,8 +148,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 71
-last_180_days_downloads = 750
 
 [[pypi]]
 package_name = "qcsc-prefect-sbd"
@@ -179,8 +162,6 @@ maintainers = [
   "https://pypi.org/org/qiskit/",
   "https://pypi.org/user/hitomitak/",
 ]
-last_month_downloads = 31
-last_180_days_downloads = 184
 
 [[python]]
 package_name = "qcsc-prefect"

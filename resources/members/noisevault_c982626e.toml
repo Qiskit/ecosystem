@@ -16,7 +16,6 @@ status = "Early Project"
 url = "https://github.com/dvgyl/noisevault"
 owner = "dvgyl"
 repo = "noisevault"
-stars = 1
 homepage = "https://dvgyl.github.io/noisevault/"
 license = "Apache-2.0"
 description = "Real device noise, pinned and portable. Load dated calibration profiles of real quantum computers into Qiskit, Cirq, PennyLane and ..."
@@ -50,8 +49,6 @@ url = "https://pypi.org/project/noisevault/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/deyvium/"]
-last_month_downloads = 160
-last_180_days_downloads = 317
 
 [[pypi.requires]]
 specifier = ">=2.1"
