@@ -1,0 +1,13 @@
+name = "QCLang"
+url = "https://github.com/Asmodeus14/qclang"
+submission_number = 1540
+description = "Quantum language that checks function promises by exact simulation at compile time. Writes OpenQASM 3 that Qiskit 2 loads."
+contact_info = "singhabhay3145@gmail.com"
+labels = ["openqasm"]
+interfaces = ["Command-line interface (CLI)", "Web interface"]
+website = "https://asmodeus14.github.io/qclang/"
+category = "Tooling"
+documentation = "https://asmodeus14.github.io/qclang/docs/"
+packages = ["https://pypi.org/project/qclang"]
+uuid = "cd0ec95d-5b66-4757-8f0f-8d877d30609b"
+maturity = "experimental"
