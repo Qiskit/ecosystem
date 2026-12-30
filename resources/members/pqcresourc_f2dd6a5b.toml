@@ -1,5 +1,4 @@
 name = "Qiskit PQC Resource"
-url = "https://github.com/satvikjoshi139-lab/qiskit-pqc-resource"
 submission_number = 1536
 description = "Estimates fault-tolerant resources for post-quantum cryptography primitives (ML-KEM/ML-DSA NTT, Keccak) and builds toy-scale circuits"
 contact_info = "satvikjoshi139@gmail.com"
@@ -9,3 +8,14 @@ category = "Tooling"
 packages = ["https://pypi.org/project/qiskit-pqc-resource/"]
 uuid = "f2dd6a5b-b961-473c-82fe-f7ada9005347"
 maturity = "experimental"
+
+[github]
+owner = "satvikjoshi139-lab"
+repo = "qiskit-pqc-resource"
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-pqc-resource"
+purl = "pkg:pypi/qiskit-pqc-resource"
