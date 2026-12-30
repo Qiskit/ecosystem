@@ -16,9 +16,11 @@ import json
 import tomllib
 import os
 import re
+import sys
 from typing import Optional
 from pathlib import Path
 from jsonpath import findall, query
+from jsonschema.validators import validator_for
 from slugify import slugify
 
 from ecosystem.check import ChecksToml, parse_exclusions
@@ -881,6 +883,22 @@ class CliMembers:  # pylint: disable=too-many-public-methods
         Path(output_file).write_text(
             json.dumps(data, default=str, separators=(",", ":"), indent=4)
         )
+
+    def validate_json(self, json_file: str):
+        """Validate a file from compile_json against resources/ecosystem-schema.json.
+        Logs every violation, not only the first one, and exits with 1 if there is any
+        """
+        schema = json.loads(
+            Path(self.resources_dir, "ecosystem-schema.json").read_text()
+        )
+        data = json.loads(Path(json_file).read_text())
+        errors = sorted(
+            validator_for(schema)(schema).iter_errors(data), key=lambda e: e.json_path
+        )
+        for error in errors:
+            self.logger.error("%s: %s", error.json_path, error.message)
+        if errors:
+            sys.exit(1)
 
     @staticmethod
     def load_classifications_toml(filename, label_data_to_export):

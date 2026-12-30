@@ -449,6 +449,10 @@ class TestCompileJson(UpdateStatusTestCase):
             Path(self.current_dir, "..", "resources", "classifications.toml"),
             self.path / "classifications.toml",
         )
+        shutil.copy(
+            Path(self.current_dir, "..", "resources", "ecosystem-schema.json"),
+            self.path / "ecosystem-schema.json",
+        )
 
     def compile_json(self, **kwargs):
         """The exported feed, with one member in it"""
@@ -532,6 +536,30 @@ class TestCompileJson(UpdateStatusTestCase):
         github = json.loads(output.read_text())["members"][0]["github"]
         self.assertEqual(0, github["stars"])
         self.assertIs(False, github["archived"])
+
+    def test_the_compiled_feed_follows_the_schema(self):
+        """What `tox -e website` checks before the feed is deployed.
+        The schema requires a category and a badge, which every real member has"""
+        self.add_member(months_old=1, category="Tooling", badge=BadgeData(style="flat"))
+        output = self.path / "ecosystem.json"
+        self.cli_members.compile_json(str(output))
+        self.cli_members.validate_json(str(output))
+
+    def test_a_feed_that_breaks_the_schema_fails(self):
+        """Every violation is logged, and the exit code stops the deploy"""
+        feed = self.compile_json(
+            months_old=1, category="Tooling", badge=BadgeData(style="flat")
+        )
+        feed["members"][0]["name"] = 42
+        feed["members"][0]["uuid"] = None
+        output = self.path / "ecosystem.json"
+        output.write_text(json.dumps(feed))
+
+        with self.assertLogs("ecosystem", level="ERROR") as logs:
+            with self.assertRaises(SystemExit) as exit_:
+                self.cli_members.validate_json(str(output))
+        self.assertEqual(1, exit_.exception.code)
+        self.assertEqual(2, len(logs.records))
 
     def test_ibm_maintained_is_stated_either_way(self):
         """The one field with no unknown state, so absence would be a worse answer than false"""
