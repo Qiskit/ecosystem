@@ -22,7 +22,6 @@ status = "Under revision"
 url = "https://github.com/RexRowan/Qiskit-Graph-Walks"
 owner = "RexRowan"
 repo = "Qiskit-Graph-Walks"
-stars = 0
 license = "Apache-2.0"
 description = "Quantum walk algorithms for graph problems, built on Qiskit."
 created_at = 2026-08-12
@@ -50,8 +49,6 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 26
-last_180_days_downloads = 213
 
 [[checks.G12]]
 since = 2026-11-14

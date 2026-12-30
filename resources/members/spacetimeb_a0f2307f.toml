@@ -16,7 +16,6 @@ status = "Unmaintained"
 url = "https://github.com/RexRowan/Spacetime-Bridge"
 owner = "RexRowan"
 repo = "Spacetime-Bridge"
-stars = 0
 license = "Apache-2.0"
 description = "Outcome-code and spacetime-code construction for Qiskit Clifford circuits"
 created_at = 2026-08-29
@@ -42,8 +41,6 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 31
-last_180_days_downloads = 206
 
 [[checks.G08]]
 since = 2026-09-24

@@ -16,12 +16,8 @@ status = "Alumni"
 url = "https://github.com/qiskit-community/qiskit-quantinuum-provider"
 owner = "qiskit-community"
 repo = "qiskit-quantinuum-provider"
-stars = 26
 license = "Apache-2.0"
 description = "Qiskit provider for Quantinuum backends."
-estimated_contributors = 6
-total_dependent_repositories = 0
-total_dependent_packages = 0
 archived = true
 last_commit = 2025-03-13
 last_activity = 2026-04-11
@@ -40,8 +36,6 @@ description = "Qiskit provider for accessing the quantum devices at Quantinuum"
 url = "https://pypi.org/project/qiskit-quantinuum-provider/"
 status = "active"
 maintainers = ["https://pypi.org/user/ctheroux/"]
-last_month_downloads = 79
-last_180_days_downloads = 246
 
 [[checks.G05]]
 since = 2026-09-24

@@ -28,6 +28,46 @@ from .request import (
     URL,
 )
 
+BRANCHES_QUERY = """
+query($owner: String!, $repo: String!, $after: String) {
+  repository(owner: $owner, name: $repo) {
+    refs(refPrefix: "refs/heads/", first: 100, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        target {
+          ... on Commit {
+            history(first: 20) { nodes { committedDate author { name email } } }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def is_bot(author):
+    """Whether a commit author is a bot, which GitHub writes as `name[bot]`"""
+    return any("[bot]" in ((author or {}).get(k) or "") for k in ("name", "email"))
+
+
+def last_human_commit(branches):
+    """The date of the newest commit not authored by a bot, on any branch.
+
+    `branches` is the list of `refs` nodes `BRANCHES_QUERY` returns. Only the last 20
+    commits of each branch are read: on a branch with 20 bot commits in a row, the oldest
+    of them stands in for the human one, which is older still. None if there are none.
+    """
+    dates = []
+    for branch in branches:
+        commits = ((branch.get("target") or {}).get("history") or {}).get("nodes") or []
+        human = [c for c in commits if not is_bot(c.get("author"))]
+        if human:
+            dates.extend(parse_date(c["committedDate"]) for c in human)
+        elif commits:
+            dates.append(min(parse_date(c["committedDate"]) for c in commits))
+    return max(dates, default=None)
+
 
 class GitHubData(JsonSerializable):
     """
@@ -56,7 +96,6 @@ class GitHubData(JsonSerializable):
     ]
     aliases = {
         "stars": "stargazers_count",
-        "last_commit": "pushed_at",
         "url": "html_url",
     }
     json_types = {
@@ -92,6 +131,7 @@ class GitHubData(JsonSerializable):
         self._json_package_ids = None
         self._json_dependants = None
         self._json_contributors_sidebar = None
+        self._json_branches = None
 
     def to_dict(self, keys=None) -> dict:
         return super().to_dict(keys=keys or GitHubData.dict_keys)
@@ -174,6 +214,7 @@ class GitHubData(JsonSerializable):
           - github.com/{self.owner}/{self.repo}/network/dependents
           - github.com/{self.owner}/{self.repo}
           - api.github.com/networks/{self.owner}/{self.repo}/events
+          - api.github.com/graphql, for the branches (only with a GH_TOKEN)
 
         """
         gh_token = getenv("GH_TOKEN")
@@ -206,6 +247,36 @@ class GitHubData(JsonSerializable):
                 )
             except EcosystemError:
                 logger.warning("json_dependants could not be updated")
+        if gh_token:
+            self._json_branches = self._fetch_branches(gh_token)
+
+    def _fetch_branches(self, gh_token):
+        """The `refs` nodes of every branch, or None if GraphQL fails"""
+        branches, after = [], None
+        while True:
+            try:
+                response = request_json(
+                    "api.github.com/graphql",
+                    post={
+                        "query": BRANCHES_QUERY,
+                        "variables": {
+                            "owner": self.owner,
+                            "repo": self.repo,
+                            "after": after,
+                        },
+                    },
+                    token=gh_token,
+                )
+                refs = response["data"]["repository"]["refs"]
+            except (EcosystemError, KeyError, TypeError):
+                logger.warning(
+                    "branches of %s/%s could not be fetched", self.owner, self.repo
+                )
+                return None
+            branches.extend(refs["nodes"])
+            if not refs["pageInfo"]["hasNextPage"]:
+                return branches
+            after = refs["pageInfo"]["endCursor"]
 
     def __getattr__(self, item):
         if self._json_repo:
@@ -278,6 +349,27 @@ class GitHubData(JsonSerializable):
         if self.dependants():
             return sum(r.get("packages", 0) for r in self.dependants().values())
         return self._kwargs.get("total_dependent_packages")
+
+    @property
+    def last_commit(self):
+        """The newest commit not authored by a bot, on any branch.
+
+        `pushed_at` is not that: a push to any branch moves it, so a bot bumping its
+        own branches keeps a dormant repository looking alive. It is still what is used
+        when the branches could not be fetched.
+        """
+        if self._json_branches:
+            found = last_human_commit(self._json_branches)
+            if found:
+                return found
+        if self._json_repo:
+            return self.pushed_at  # through __getattr__, a date by json_types
+        if "last_commit" in self._kwargs:
+            return parse_date(self._kwargs["last_commit"])
+        # like any other missing field, which [G07] and [G16] rely on
+        raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute 'last_commit'"
+        )
 
     @property
     def last_activity(self):

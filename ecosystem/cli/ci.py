@@ -21,6 +21,7 @@ from slugify import slugify
 
 from ecosystem.check import checker_nodeid, parse_exclusions
 from ecosystem.dao import DAO
+from ecosystem.metrics import MetricsStorage
 from ecosystem.submission_parser import parse_submission_issue
 from ecosystem.error_handling import set_actions_output
 from ecosystem.validation import validate_member
@@ -144,9 +145,16 @@ class CliCI:
 
     @staticmethod
     def update_member_data(
-        member_id: str | None = None, resources_dir: str | None = None
+        member_id: str | None = None,
+        resources_dir: str | None = None,
+        record_metrics: bool = True,
     ) -> None:
-        """Update all the member dynamic data"""
+        """Update all the member dynamic data
+
+        Args:
+            record_metrics: append today's numbers to `metrics/*.csv`. A pull request
+             leaves them to the daily run, which is the one writer of those files.
+        """
         env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
         resources_dir = Path(
             resources_dir or env_resources_dir or (Path.cwd() / "resources")
@@ -162,22 +170,31 @@ class CliCI:
             "badge",
         ]
         dao = DAO(path=resources_dir)
+        metrics = MetricsStorage(resources_dir)
+        sample_date = MetricsStorage.today()
         for member in dao.get_all(member_id):
             print(f"\n::group:: {member.name}️ ({member.name_id})")
             if member.is_alumni:
                 print("member.is_alumni, so skip")
                 print("::endgroup::")
                 continue
+            fetched = set()
             for update_method_str in to_update:
                 print(f"Updating {update_method_str}️")
                 update_method = getattr(member, f"update_{update_method_str}")
                 try:
                     update_method()
                     dao.update(member.name_id, member=member)
+                    fetched.add(update_method_str)
                 except Exception as e:
                     print(
                         f"\n::warning file={resources_dir}/members/{member.name_id}.toml::Error "
                         f"updating {member.name_id} when {update_method_str}️ - {e}"
                     )
                     print(traceback.format_exc())
+            if record_metrics:
+                # a section that failed to fetch has no sample today, not yesterday's
+                metrics.record(member.name_id, member, sample_date, sections=fetched)
             print("::endgroup::")
+        if record_metrics:
+            metrics.compact()

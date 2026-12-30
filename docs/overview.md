@@ -26,6 +26,7 @@ The goal of the Ecosystem is to recognize, support and accelerate development of
 - [Architecture](#architecture)
   - [Storage](#storage)
   - [Webpage](#webpage)
+  - [Calendar](#calendar)
 
 ## Background
 
@@ -277,3 +278,59 @@ Besides the pages, the command generates:
 - `website/b/`, the [shields.io](https://shields.io) endpoints behind the [badges](badges.md),
 - `website/index.html`, an HTML file that redirects to the ecosystem page. This is needed because we
   used to host the ecosystem page on GitHub pages, so it overwrites the index that ProperDocs generates.
+
+### Calendar
+
+The Qiskit SDK release schedule lives in
+[`resources/releases.toml`](https://github.com/Qiskit/ecosystem/blob/main/resources/releases.toml),
+with one entry per minor release, newest first:
+
+```toml
+["2.7"]
+stable = 2027-02-18
+rc = 2027-02-04
+freeze = 2027-01-21
+milestone = "https://github.com/Qiskit/qiskit/milestone/95"
+project_board = "https://github.com/orgs/Qiskit/projects/70"
+release_summary = "https://www.ibm.com/quantum/blog/qiskit-2-7-release-summary"
+```
+
+The dates come from the [Qiskit milestones](https://github.com/Qiskit/qiskit/milestones).
+Once a version is out, `stable` and `rc` are the PyPI upload dates (UTC) of `x.y.0` and
+`x.y.0rc1`; `freeze` and the dates of unreleased versions stay the planned ones. Patch releases
+are not listed. An entry for a major, such as `["1"]`, is only needed to override the rules below.
+
+`tox -e website` turns that file into two outputs:
+
+- `website/qiskit.ics` (`python manager.py calendar`), the feed behind the [calendar](calendar.md)
+  page and [qisk.it/release-ical](https://qisk.it/release-ical). It has the feature freeze, release
+  candidate and stable release of each minor, and the end of bugfix support and end of life of
+  each major. The links of an entry go in its event description.
+- `website/calendar/support.json` (`python manager.py support`), read by
+  [endoflife.date/qiskit](https://endoflife.date/qiskit) to keep its support dates up to date.
+
+Support dates follow the [versioning policy](https://qisk.it/semver):
+
+- a minor gets bugfix and security support until the next minor of its major is released;
+- a major gets bugfix support for 6 months and security support for 12 months after the next
+  major's `x.0`. Until the next major is in `releases.toml`, its end dates are unknown;
+- the last minor of a major is its LTS, and has the support dates of the major;
+- `bugfix_until` and `security_until`, set on a minor or on a major entry, override the rules.
+  For example, `["1"]` sets the actual end of 1.x support: bugfixes until 1.4.5, security fixes
+  until 1.4.6.
+
+`support.json` only lists cycles that are already released, because endoflife.date raises an
+alert for every cycle that its product page does not declare. Once a major reaches its end of
+life, its minors are dropped and only the major (labelled `v1`, `v2`...) stays. The link of each
+cycle is its `release_summary`, or the one of its `x.0` for a major.
+
+To keep both up to date:
+
+1. When a release gets a milestone, add its entry with the planned dates.
+2. When it is out, replace `stable` and `rc` with the PyPI dates, and add `release_summary` once
+   the blog post is published.
+3. endoflife.date does not add new cycles by itself: the first release of a minor (or a major)
+   still needs its `releaseCycle` declared in
+   [`products/qiskit.md`](https://github.com/endoflife-date/endoflife.date/blob/master/products/qiskit.md).
+   Everything else (dates, LTS, label, link, and the latest patch from PyPI) is filled in by their
+   bot.

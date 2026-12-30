@@ -16,13 +16,9 @@ status = "Alumni"
 url = "https://github.com/iqm-finland/qiskit-on-iqm"
 owner = "iqm-finland"
 repo = "qiskit-on-iqm"
-stars = 30
 homepage = "https://iqm-finland.github.io/qiskit-on-iqm/"
 license = "Apache-2.0"
 description = "Qiskit adapter for IQM's quantum computers"
-estimated_contributors = 20
-total_dependent_repositories = 0
-total_dependent_packages = 0
 archived = true
 last_commit = 2025-09-16
 last_activity = 2026-04-16
@@ -47,8 +43,6 @@ compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = false
 highest_supported_qiskit_release_date = 2024-10-03
 highest_supported_qiskit_version = "1.2.4"
-last_month_downloads = 717
-last_180_days_downloads = 18017
 
 [[checks.016]]
 since = 2026-11-11
