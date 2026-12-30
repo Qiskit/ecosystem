@@ -9,10 +9,16 @@ category = "Tooling"
 packages = ["https://pypi.org/project/qiskit-pqc-resource/"]
 uuid = "f2dd6a5b-b961-473c-82fe-f7ada9005347"
 maturity = "experimental"
+status = "Very Early Project"
 
 [github]
+url = "https://github.com/satvikjoshi139-lab/qiskit-pqc-resource"
 owner = "satvikjoshi139-lab"
 repo = "qiskit-pqc-resource"
+license = "Apache-2.0"
+created_at = 2026-12-29
+last_commit = 2026-12-30
+last_activity = 2026-12-29
 
 [badge]
 style = "flat"
@@ -20,3 +26,16 @@ style = "flat"
 [[pypi]]
 package_name = "qiskit-pqc-resource"
 purl = "pkg:pypi/qiskit-pqc-resource"
+version = "0.2.0"
+last_release_date = 2026-12-29
+license = "Apache-2.0"
+description = "Framework-agnostic quantum resource estimation and Qiskit adapter for ML-KEM/ML-DSA NTT and modular arithmetic (Montgomery/Barrett)."
+url = "https://pypi.org/project/qiskit-pqc-resource/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = ["https://pypi.org/user/Satvik_quantum/"]
+requires_qiskit = ">=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
