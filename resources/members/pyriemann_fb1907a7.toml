@@ -17,16 +17,12 @@ maturity = "production-ready"
 url = "https://github.com/pyRiemann/pyRiemann-qiskit"
 owner = "pyRiemann"
 repo = "pyRiemann-qiskit"
-stars = 30
 homepage = "https://pyriemann-qiskit.readthedocs.io/"
 license = "BSD-3-Clause"
 description = "A library for machine learning and quantum programming based on pyRiemann and Qiskit projects"
-estimated_contributors = 12
-total_dependent_repositories = 3
-total_dependent_packages = 0
 created_at = 2021-09-24
 last_commit = 2026-12-19
-last_activity = 2026-12-19
+last_activity = 2026-12-28
 topics = [
   "brain-computer-interface",
   "covariance-matrix",
@@ -57,5 +53,3 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-06-14
 highest_supported_qiskit_version = "2.4.2"
-last_month_downloads = 73
-last_180_days_downloads = 452

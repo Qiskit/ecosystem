@@ -83,9 +83,6 @@
         "repo": {
           "type": "string"
         },
-        "stars": {
-          "type": "integer"
-        },
         "homepage": {
           "type": "string"
         },
@@ -94,12 +91,6 @@
         },
         "description": {
           "type": "string"
-        },
-        "total_dependent_repositories": {
-          "type": "integer"
-        },
-        "total_dependent_packages": {
-          "type": "integer"
         },
         "created_at": {
           "type": "string",
@@ -240,12 +231,6 @@
           "highest_supported_qiskit_version": {
             "type": "string"
           },
-          "last_month_downloads": {
-            "type": "integer"
-          },
-          "last_180_days_downloads": {
-            "type": "integer"
-          },
           "license": {
             "type": "string"
           },
@@ -355,12 +340,6 @@
           },
           "edition": {
             "type": "string"
-          },
-          "total_downloads": {
-            "type": "integer"
-          },
-          "last_90_days_downloads": {
-            "type": "integer"
           }
         },
         "required": [
@@ -422,15 +401,6 @@
           },
           "uuid": {
             "type": "string"
-          },
-          "estimated_unique_users": {
-            "type": "integer"
-          },
-          "monthly_downloads": {
-            "type": "integer"
-          },
-          "total_downloads": {
-            "type": "integer"
           }
         },
         "additionalProperties": false,

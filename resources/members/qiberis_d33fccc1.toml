@@ -15,7 +15,6 @@ status = "Under revision"
 url = "https://github.com/RexRowan/Qiberis"
 owner = "RexRowan"
 repo = "Qiberis"
-stars = 0
 homepage = "https://qiskit.github.io/ecosystem/p/d33fccc1/"
 license = "MIT"
 description = "A backend-agnostic quantum circuit API: write once, run on Qiskit, Cirq, and PennyLane simulators."
@@ -38,8 +37,6 @@ description = "A backend-agnostic quantum circuit API: write once, run on Qiskit
 url = "https://pypi.org/project/Qiberis/"
 status = "active"
 maintainers = ["https://pypi.org/user/MeanMachineRex/"]
-last_month_downloads = 22
-last_180_days_downloads = 219
 
 [[pypi.requires]]
 specifier = ">=2.0"

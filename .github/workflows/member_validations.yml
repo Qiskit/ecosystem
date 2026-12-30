@@ -66,7 +66,7 @@ jobs:
           fi
       - name: Fetch data
         if: github.event.pull_request.draft == false
-        run: python manager.py ci update_member_data ${{ steps.get-id.outputs.id }}
+        run: python manager.py ci update_member_data ${{ steps.get-id.outputs.id }} --record_metrics=False
       - name: Data validatation
         run: python manager.py ci validate_member ${{ steps.get-id.outputs.id }} -e "recommendation, legacy, best_practice"
       - name: Update status

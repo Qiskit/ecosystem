@@ -17,7 +17,6 @@ status = "Very Early Project"
 url = "https://github.com/Znepro/znepro-python"
 owner = "Znepro"
 repo = "znepro-python"
-stars = 4
 homepage = "https://www.znepro.com"
 license = "Apache-2.0"
 description = "Python/Rust client for the ZNEPro quantum error mitigation API: one hardware run per job, adapters for Qiskit/IBM, Braket, Cirq, CU..."
@@ -54,8 +53,6 @@ url = "https://pypi.org/project/znepro/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/user/znepro/"]
-last_month_downloads = 3976
-last_180_days_downloads = 3976
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"

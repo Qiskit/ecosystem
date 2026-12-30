@@ -15,7 +15,6 @@ status = "Under revision"
 url = "https://github.com/RexRowan/Qiskit-SQD-Dashboard"
 owner = "RexRowan"
 repo = "Qiskit-SQD-Dashboard"
-stars = 0
 homepage = "https://qiskit.github.io/ecosystem/p/7b1e622a/"
 license = "MIT"
 description = "Live convergence diagnostics for qiskit-addon-sqd's self-consistent configuration recovery loop, rendered as an in-notebook Plotly ..."
@@ -39,8 +38,6 @@ url = "https://pypi.org/project/qiskit-sqd-dashboard/"
 development_status = "3 - Alpha"
 status = "active"
 maintainers = ["https://pypi.org/user/MeanMachineRex/"]
-last_month_downloads = 23
-last_180_days_downloads = 240
 
 [[checks.G12]]
 since = 2026-11-11

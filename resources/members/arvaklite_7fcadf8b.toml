@@ -16,11 +16,8 @@ status = "Early Project"
 url = "https://github.com/hiq-lab/arvak-lite"
 owner = "hiq-lab"
 repo = "arvak-lite"
-stars = 1
 license = "LGPL-3.0-only"
 description = "Lightweight quantum circuit compiler — drop-in transpiler for Qiskit, Cirq, Pulser, PennyLane. Powered by Arvak."
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2026-03-07
 last_commit = 2026-12-24
 last_activity = 2026-12-24
@@ -40,8 +37,6 @@ url = "https://pypi.org/project/arvak-lite/"
 development_status = "4 - Beta"
 status = "active"
 maintainers = ["https://pypi.org/user/stabimoblism/"]
-last_month_downloads = 132
-last_180_days_downloads = 577
 
 [[pypi.requires]]
 specifier = ">=1.0.0"
