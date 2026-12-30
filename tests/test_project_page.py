@@ -12,7 +12,10 @@
 
 """Tests for the project pages in docs/p/, and the cards they are built from."""
 
-from datetime import timedelta
+import shutil
+import tempfile
+from datetime import date, timedelta
+from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -25,6 +28,7 @@ from ecosystem.docs.project_page import ProjectPage
 from ecosystem.github import GitHubData
 from ecosystem.julia import JuliaData
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
 from ecosystem.python import PythonData
 from ecosystem.pypi import PyPIData
 from ecosystem.qiskit_requirement import QiskitRequirement
@@ -57,8 +61,16 @@ class ProjectPageTestCase(TestCase):
     """A page rendered from a stored member, the way the documentation build does.
 
     Everything these build carries stored values only, so nothing here reaches the
-    network and nothing is written to disk.
+    network. The metrics are an empty temporary directory, not `resources/metrics/`, so a
+    test that wants a time graph writes the samples it needs.
     """
+
+    def setUp(self) -> None:
+        self.metrics_dir = Path(tempfile.mkdtemp())
+        patcher = patch.object(ProjectPage, "metrics", MetricsStorage(self.metrics_dir))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.addCleanup(shutil.rmtree, self.metrics_dir)
 
     @staticmethod
     def project(**kwargs):
@@ -738,3 +750,39 @@ class TestTheBadgeSection(ProjectPageTestCase):
             "[![Qiskit Ecosystem](https://bit.ly/banana)](https://qisk.it/e)", section
         )
         self.assertIn("**Style** `flat`", section)
+
+
+class TestTheOverTimeSection(ProjectPageTestCase):
+    """The time graphs, out of `resources/metrics/*.csv`"""
+
+    def sample(self, on, **kwargs):
+        """Records the member as it is in `kwargs` on the date `on`"""
+        project = self.project(**kwargs)
+        ProjectPage.metrics.record(project.name_id, project, on)
+
+    def test_two_samples_are_a_chart(self):
+        """One sample is a dot, not a trend, so it takes two"""
+        self.sample(
+            date(2026, 1, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=1)
+        )
+        self.assertNotIn("Over time", self.rendered())
+        self.sample(
+            date(2026, 2, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=2)
+        )
+        page = self.rendered()
+        self.assertIn("### :material-chart-line: Over time", page)
+        self.assertIn('"text":"GitHub stars"', page)
+
+    def test_the_section_comes_after_the_packages(self):
+        """The tables say today's numbers, the charts how they got there"""
+        for day, downloads in ((1, 10), (2, 20)):
+            package = PyPIData(package_name="banana", last_month_downloads=downloads)
+            self.sample(date(2026, 1, day), pypi=[package])
+        page = self.rendered(pypi=[banana_on_pypi()])
+        self.assertLess(page.index("Packages"), page.index("Over time"))
+        self.assertLess(page.index("Over time"), page.index("Qiskit requirements"))
+        self.assertIn('"text":"PyPI downloads"', page)
+
+    def test_a_member_without_samples_has_no_section(self):
+        """Most of the history is stars only, and a new member has none at all"""
+        self.assertNotIn("Over time", self.rendered(pypi=[banana_on_pypi()]))

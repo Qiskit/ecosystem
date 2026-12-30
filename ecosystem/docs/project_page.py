@@ -14,6 +14,9 @@
 Pages inhttps://qiskit.github.io/ecosystem/p/<short uuid>
 """
 
+import os
+from pathlib import Path
+
 import mkdocs_gen_files
 
 from ecosystem.classifications import ClassificationsToml
@@ -25,12 +28,17 @@ from ecosystem.docs.card import (
     pip_install_target,
 )
 from ecosystem.docs.checkup_page import CheckupAssets
+from ecosystem.docs.metrics_chart import MetricsChart
+from ecosystem.metrics import MetricsStorage
 
 
-class ProjectPage:  # pylint: disable=redefined-outer-name
+class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-methods
     """represents a markdown file in docs/p/"""
 
     classifications = ClassificationsToml()
+    metrics = MetricsStorage(
+        os.getenv("ECOSYSTEM_RESOURCES_DIR") or Path.cwd() / "resources"
+    )
 
     def __init__(self, project, filename):
         """each of the files in docs/p/*.md"""
@@ -47,8 +55,56 @@ class ProjectPage:  # pylint: disable=redefined-outer-name
         lines += self.badge()
         lines += self.checkups()
         lines += self.packages()
+        lines += self.over_time()
         lines += self.qiskit_requirements()
         return lines
+
+    def charts(self) -> list[MetricsChart]:
+        """The time graphs of the project: its repository, then each registry"""
+        member_id = self.project.name_id
+        charts = []
+        if self.project.github:
+            charts.append(
+                MetricsChart.from_metrics(
+                    self.metrics,
+                    "github",
+                    "stars",
+                    member_id,
+                    [None],
+                    title="GitHub stars",
+                    unit="stars",
+                )
+            )
+        for section, column, title, unit in (
+            ("pypi", "last_month_downloads", "PyPI downloads", "last 30 days"),
+            ("crates", "total_downloads", "crates.io downloads", "all time"),
+            ("julia", "monthly_downloads", "Julia downloads", "last month"),
+        ):
+            packages = [p.package_name for p in getattr(self.project, section) or []]
+            if packages:
+                charts.append(
+                    MetricsChart.from_metrics(
+                        self.metrics,
+                        section,
+                        column,
+                        member_id,
+                        packages,
+                        title=title,
+                        unit=unit,
+                    )
+                )
+        return [chart for chart in charts if not chart.is_empty]
+
+    def over_time(self):
+        """Over time section: the charts, side by side"""
+        charts = self.charts()
+        if not charts:
+            return []
+        lines = ["\n---\n### :material-chart-line: Over time\n"]
+        lines += ['<div class="grid" markdown>', ""]
+        for chart in charts:
+            lines += chart.lines()
+        return lines + ["</div>", ""]
 
     def general_summary(self):
         """Summary section"""

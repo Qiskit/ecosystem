@@ -13,6 +13,7 @@
 
 """Pages in https://qiskit.github.io/ecosystem/pypi/<package-name>"""
 
+from ecosystem.docs.metrics_chart import MetricsChart
 from ecosystem.docs import command_block
 from ecosystem.docs.card import (
     ProjectSummaryCard,
@@ -37,9 +38,23 @@ class PypiPage(ProjectPage):
         lines += self.title(self.package.package_name) + [""]
         lines += self.description() + [""]
         lines += self.general_summary()
+        lines += self.over_time()
         lines += qiskit_compatibility(self.package, heading=True)
         # lines += self.checkups()
         return lines
+
+    def charts(self):
+        """The time graph of this package, out of `metrics/pypi.csv`"""
+        chart = MetricsChart.from_metrics(
+            self.metrics,
+            "pypi",
+            "last_month_downloads",
+            self.project.name_id,
+            [self.package.package_name],
+            title="Downloads",
+            unit="last 30 days",
+        )
+        return [] if chart.is_empty else [chart]
 
     def general_summary(self):
         return (

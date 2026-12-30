@@ -204,6 +204,7 @@ class MetricsFile:
         self._stamp = None
         self._rows = []
         self._latest = {}
+        self._series = {}
 
     def read(self) -> list[dict]:
         """All the rows, as strings, in file order"""
@@ -215,8 +216,21 @@ class MetricsFile:
             with open(self.path, newline="") as file:
                 self._rows = list(csv.DictReader(file))
             self._latest = self.source.newest(self._rows)
+            self._series = {}
+            for row in self._rows:
+                ident = (row["member"], row.get("package") or None)
+                self._series.setdefault(ident, []).append(row)
+            for rows in self._series.values():
+                rows.sort(key=lambda row: row["date"])
             self._stamp = stamp
         return self._rows
+
+    def series(self, member_id: str, package: str | None = None) -> list[dict]:
+        """The rows of one member, or of one of its packages, oldest first"""
+        self.read()
+        if not self.path.exists():
+            return []
+        return self._series.get((member_id, package), [])
 
     def latest(self) -> dict:
         """{(member, package): {field: value}}, see `Source.newest`"""
