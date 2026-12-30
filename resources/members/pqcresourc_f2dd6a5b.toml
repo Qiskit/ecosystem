@@ -1,13 +1,11 @@
-name = "qiskit-pqc-resource"
+name = "Qiskit PQC Resource"
 url = "https://github.com/satvikjoshi139-lab/qiskit-pqc-resource"
 submission_number = 1536
-description = "Symbolic PQC resource estimation + Qiskit NTT adapter for ML-KEM/ML-DSA."
+description = "Estimates fault-tolerant resources for post-quantum cryptography primitives (ML-KEM/ML-DSA NTT, Keccak) and builds toy-scale circuits"
 contact_info = "satvikjoshi139@gmail.com"
-labels = ["benchmarking", "research", "circuit building"]
+labels = ["circuit building"]
 interfaces = ["Python"]
 category = "Tooling"
-reference_paper = "https://doi.org/10.5281/zenodo.25756634"
-documentation = "https://github.com/satvikjoshi139-lab/qiskit-pqc-resource"
-packages = []
+packages = ["https://pypi.org/project/qiskit-pqc-resource/"]
 uuid = "f2dd6a5b-b961-473c-82fe-f7ada9005347"
 maturity = "experimental"
