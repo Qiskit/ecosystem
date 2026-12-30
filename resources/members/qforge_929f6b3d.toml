@@ -1,4 +1,5 @@
 name = "QForge"
+url = "https://github.com/nazeeh111/QForge"
 submission_number = 1530
 description = "Compiler for signed fixed-point quantum arithmetic that emits checkable reversible add-oracles and OpenQASM 3."
 labels = ["openqasm", "high-level synthesis", "research"]
@@ -17,7 +18,6 @@ status = "Very Early Project"
 url = "https://github.com/nazeeh111/QForge"
 owner = "nazeeh111"
 repo = "QForge"
-stars = 2
 homepage = "https://nazeeh111.github.io/papers/qforge/"
 license = "MIT"
 description = "Compile fixed-point nonlinear functions to reversible quantum circuits with checkable error bounds and resource reports."
