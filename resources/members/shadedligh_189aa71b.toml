@@ -16,13 +16,9 @@ status = "Alumni"
 url = "https://github.com/Qiskit/qiskit-slc"
 owner = "Qiskit"
 repo = "qiskit-slc"
-stars = 8
 homepage = "https://quantum.cloud.ibm.com/docs/en/addons/qiskit-addon-slc"
 license = "Apache-2.0"
 description = "Reducing PEC sampling overhead with shaded lightcones"
-estimated_contributors = 9
-total_dependent_repositories = 2
-total_dependent_packages = 2
 archived = true
 created_at = 2025-10-06
 last_commit = 2026-12-15
@@ -51,8 +47,6 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
-last_month_downloads = 1845
-last_180_days_downloads = 15772
 
 [[checks.G05]]
 since = 2026-12-17

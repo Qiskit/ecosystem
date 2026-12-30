@@ -32,11 +32,8 @@ status = "Very Early Project"
 url = "https://github.com/000jitendra000/QCC_Quantum_Circuit_Compiler"
 owner = "000jitendra000"
 repo = "QCC_Quantum_Circuit_Compiler"
-stars = 0
 license = "MIT"
 description = "https://000jitendra000.github.io/QCC_Quantum_Circuit_Compiler"
-total_dependent_repositories = 3
-total_dependent_packages = 1
 created_at = 2026-11-01
 last_commit = 2026-12-27
 last_activity = 2026-12-28
@@ -64,8 +61,6 @@ description = "In-process Python bindings and Qiskit 2.6 transpiler plugin for t
 url = "https://pypi.org/project/qcc-py/"
 status = "active"
 maintainers = ["https://pypi.org/user/Ronanki_Jitendra/"]
-last_month_downloads = 833
-last_180_days_downloads = 833
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
@@ -86,8 +81,6 @@ url = "https://crates.io/crates/qcc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 15
-last_90_days_downloads = 15
 
 [[crates]]
 package_name = "qcc-ftqc"
@@ -100,5 +93,3 @@ url = "https://crates.io/crates/qcc-ftqc"
 maintainers = ["https://github.com/000jitendra000"]
 rust_version = "1.80"
 edition = "2021"
-total_downloads = 4
-last_90_days_downloads = 4

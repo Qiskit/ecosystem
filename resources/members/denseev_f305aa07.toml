@@ -18,12 +18,8 @@ status = "Alumni"
 url = "https://github.com/atlytle/dense-ev"
 owner = "atlytle"
 repo = "dense-ev"
-stars = 12
 license = "Apache-2.0"
 description = "Expectation value measurements in Qiskit using optimal dense grouping. Dense-ev provides an improvement of ~2^m over naive grouping..."
-estimated_contributors = 2
-total_dependent_repositories = 0
-total_dependent_packages = 0
 created_at = 2023-05-18
 last_commit = 2024-05-30
 last_activity = 2026-07-02
@@ -46,8 +42,6 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = false
 highest_supported_qiskit_release_date = 2023-03-21
 highest_supported_qiskit_version = "0.42.1"
-last_month_downloads = 69
-last_180_days_downloads = 232
 
 [[checks.G07]]
 since = 2026-09-24
