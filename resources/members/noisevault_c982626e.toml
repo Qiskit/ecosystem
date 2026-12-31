@@ -81,3 +81,35 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/dvgyl/noisevault/commit/4125b4e48876c01a35f345098eba3d8ed642163a), waiting for a release with the fix"
+xfailed_until = 2027-02-28
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra all) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra all)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/dvgyl/noisevault/commit/4125b4e48876c01a35f345098eba3d8ed642163a), waiting for a release with the fix"
+xfailed_until = 2027-02-28
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra dev) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra dev)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/dvgyl/noisevault/commit/4125b4e48876c01a35f345098eba3d8ed642163a), waiting for a release with the fix"
+xfailed_until = 2027-02-28
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra ibm) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra ibm)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/dvgyl/noisevault/commit/4125b4e48876c01a35f345098eba3d8ed642163a), waiting for a release with the fix"
+xfailed_until = 2027-02-28
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra qiskit)"
+importance = "RECOMMENDATION"

@@ -40,3 +40,16 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
+
+[[checks.G15]]
+since = 2026-12-31
+details = "The GitHub repository has no description, the one line that introduces the project on its repository page and in every GitHub listing it appears in"
+importance = "NICE-TO-HAVE"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/satvikjoshi139-lab/qiskit-pqc-resource/commit/fced44bd1da4b7a6f94c59c2f8f1067345efca3d), waiting for a release with the fix"
+xfailed_until = 2027-02-28
+since = 2026-12-31
+details = "The qiskit requirement in the qiskit-pqc-resource release on PyPI allows a not-yet-released major version of Qiskit"
+subtest = "pypi:qiskit-pqc-resource"
+importance = "RECOMMENDATION"
