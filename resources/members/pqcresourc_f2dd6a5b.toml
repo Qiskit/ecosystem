@@ -9,7 +9,7 @@ category = "Tooling"
 packages = ["https://pypi.org/project/qiskit-pqc-resource/"]
 uuid = "f2dd6a5b-b961-473c-82fe-f7ada9005347"
 maturity = "experimental"
-status = "Under revision"
+status = "Very Early Project"
 
 [github]
 url = "https://github.com/satvikjoshi139-lab/qiskit-pqc-resource"
@@ -47,6 +47,8 @@ details = "The GitHub repository has no description, the one line that introduce
 importance = "NICE-TO-HAVE"
 
 [[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/satvikjoshi139-lab/qiskit-pqc-resource/commit/fced44bd1da4b7a6f94c59c2f8f1067345efca3d), waiting for a release with the fix"
+xfailed_until = 2027-02-28
 since = 2026-12-31
 details = "The qiskit requirement in the qiskit-pqc-resource release on PyPI allows a not-yet-released major version of Qiskit"
 subtest = "pypi:qiskit-pqc-resource"

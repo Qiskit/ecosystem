@@ -14,8 +14,7 @@ packages = [
   "https://pypi.org/project/qiskit-algorithms/",
 ]
 uuid = "39fba621-edbb-485b-a723-8a0760ab4b85"
-maturity = "production-ready"
-status = "Under revision"
+maturity = "bugfixing only"
 
 [github]
 url = "https://github.com/qiskit-community/qiskit-algorithms"
@@ -50,6 +49,8 @@ highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
 
 [[checks.Q03]]
+xfailed = "PR 279 merged, waiting for release"
+xfailed_until = 2027-03-01
 since = 2026-07-09
 details = "The qiskit requirement in the qiskit-algorithms release on PyPI allows a not-yet-released major version of Qiskit"
 discussion = "https://github.com/qiskit-community/qiskit-algorithms/pull/279"
