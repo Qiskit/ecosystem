@@ -144,31 +144,45 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
         return [chart for chart in charts if not chart.is_empty]
 
     def dependents_chart(self) -> MonthlyChange:
-        """What the GitHub dependents grew each month, repositories and packages stacked.
-
-        A current count like the stars, so bars too. The subtitle names the two totals
-        apart: a sum of repositories and packages is no number anybody reads.
-        """
+        """What the GitHub dependents grew each month, repositories and packages stacked"""
         github = self.metrics.files["github"]
-        rows = github.series(self.project.name_id)
-        chart = (
-            MonthlyChange(
-                title="New GitHub dependents per month",
-                unit="new dependents",
-                sampled=github.months,
-            )
-            .add(rows, "dependent_repositories", "repositories")
-            .add(rows, "dependent_packages", "packages")
+        return MonthlyChange.stacked(
+            github,
+            github.series(self.project.name_id),
+            {
+                "dependent_repositories": "repositories",
+                "dependent_packages": "packages",
+            },
+            title="New GitHub dependents per month",
+            unit="new dependents",
         )
-        latest = {
-            column: next((int(r[column]) for r in reversed(rows) if r.get(column)), 0)
-            for column in ("dependent_repositories", "dependent_packages")
-        }
-        chart.subtitle = (
-            f"{latest['dependent_repositories']:,} repositories and "
-            f"{latest['dependent_packages']:,} packages in total"
+
+    #: deps.dev's page of a package, by registry section
+    DEPS_DEV = {"pypi": "https://deps.dev/pypi/", "crates": "https://deps.dev/cargo/"}
+
+    def deps_dev_chart(self, section: str, package: str) -> MonthlyChange:
+        """What deps.dev's dependents of a package grew each month, direct and indirect"""
+        dependents = self.metrics.dependents[section]
+        return MonthlyChange.stacked(
+            dependents,
+            dependents.series(self.project.name_id, package),
+            {"direct": "direct", "indirect": "indirect"},
+            title="New dependent packages per month",
+            unit="new dependents",
         )
-        return chart
+
+    def deps_dev_lines(self, section: str, package: str) -> list[str]:
+        """The latest deps.dev counts of a package, as a card line, or nothing"""
+        rows = self.metrics.dependents[section].series(self.project.name_id, package)
+        if not rows:
+            return []
+        last = rows[-1]
+        return [
+            f":material-graph-outline: **Dependents** {int(last['direct']):,} direct, "
+            f"{int(last['indirect']):,} indirect "
+            f"([deps.dev]({self.DEPS_DEV[section]}{package}))",
+            "",
+        ]
 
     def over_time(self):
         """Over time section: the charts, side by side"""

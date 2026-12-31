@@ -1,0 +1,335 @@
+dependent,version,qiskit_version,path
+benchq,0.6.0,0.44.3,orquestra-qiskit 0.13.0 (==0.13.0) > qiskit 0.44.3 (~=0.44.2)
+benchq,0.6.0,0.44.3,orquestra-qiskit 0.13.0 (==0.13.0) > qiskit-ibm-provider 0.7.3 (~=0.7.0) > qiskit 0.44.3 (>=0.44.1)
+cch-algorithms,0.0.1,2.6.3,"qiskit-aer 0.18.4 > qiskit 2.6.3 (<3,>=1.1.0)"
+cch-algorithms,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 > qiskit 2.6.3 (<3,>=2.3.0)"
+cch-algorithms,0.0.1,2.6.3,qiskit-machine-learning 0.9.1 > qiskit 2.6.3 (>=2.0)
+cch-algorithms,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+cch-algorithms,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+ctqkit,1.0.0b1,2.4.2,"isqmap 0.4.0 (>=0.4,<0.5) > qiskit 2.4.2"
+ctqkit,1.0.0b1,2.4.2,"qiskit-aer 0.14.2 (>=0.14.2,<0.15.0) > qiskit 2.4.2 (>=0.45.2)"
+deepquantum-operator,0.4.0,2.6.3,deepquantum 4.5.0 (==4.5.0) > qiskit 2.6.3
+deltasimulator,0.4.1,0.23.4,deltalanguage 0.4.4 (==0.4.4) > qiskit 0.23.4 (==0.23.4)
+devqubit-qiskit-runtime,0.1.0,2.6.3,"devqubit-qiskit 0.1.12 (<0.2.0,>=0.1.0) > qiskit 2.6.3 (<3,>=2.2)"
+devqubit-qiskit-runtime,0.1.0,2.6.3,"qiskit-ibm-runtime 0.44.1 (<0.45,>=0.44) > qiskit 2.6.3 (>=1.4.1)"
+devqubit-qiskit-runtime,0.1.0,2.6.3,"devqubit-qiskit 0.1.12 (<0.2.0,>=0.1.0) > qiskit-aer 0.17.2 (<0.18,>=0.17) > qiskit 2.6.3 (>=1.1.0)"
+devqubit-qiskit-runtime,0.1.0,2.6.3,"devqubit-qiskit 0.1.12 (<0.2.0,>=0.1.0) > qiskit-qasm3-import 0.6.0 (<0.7,>=0.6) > qiskit 2.6.3 (>=0.37.0)"
+expres,0.2.0,2.6.3,asdf-qiskit 0.1.1 (~=0.1) > qiskit 2.6.3 (>=2.0.0)
+ezqgd,1.0.0,0.38.0,isqmap 0.4.0 > qiskit 0.38.0
+ezqgd,1.0.0,0.38.0,sabremapper 0.1.0 > qiskit 0.38.0 (==0.38.0)
+fiqci-ems,0.1.1,2.1.2,"iqm-client 33.0.5 (==33.0.5) > qiskit 2.1.2 (<2.2,>=1.0)"
+fiqci-ems,0.1.1,2.1.2,"iqm-client 33.0.5 (==33.0.5) > qiskit-aer 0.17.2 (<0.18,>=0.13.1) > qiskit 2.1.2 (>=1.1.0)"
+fo-synth-benchmarks,1.0.0,2.6.3,fo-synth-qiskit 1.0.1 > qiskit 2.6.3 (>=2.0)
+fo-synth-benchmarks,1.0.0,2.6.3,"qiskit-aer 0.18.4 > qiskit 2.6.3 (<3,>=1.1.0)"
+fo-synth-benchmarks,1.0.0,2.6.3,fo-synth-qiskit 1.0.1 > qiskit-qasm3-import 0.6.0 > qiskit 2.6.3 (>=0.37.0)
+hivqe-qiskit-function-utils,0.1.0,2.6.3,"qiskit-ibm-catalog 0.23.0 > qiskit-serverless 0.39.0 (~=0.39.0) > qiskit 2.6.3 (<3,>=2.6.3)"
+hivqe-qiskit-function-utils,0.1.0,2.6.3,"qiskit-ibm-catalog 0.23.0 > qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+hivqe-qiskit-function-utils,0.1.0,2.6.3,"qiskit-ibm-catalog 0.23.0 > qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+hivqe-qiskit-function-utils,0.1.0,2.6.3,"qiskit-ibm-catalog 0.23.0 > qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+hivqe-qiskit-function-utils,0.1.0,2.6.3,qiskit-ibm-catalog 0.23.0 > qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+iqm-qecs,0.1.0,2.1.2,"iqm-client 37.1.1 (>=37.1.0,<38.0.0) > qiskit 2.1.2 (<2.2,>=1.0)"
+iqm-qecs,0.1.0,2.1.2,"iqm-client 37.1.1 (>=37.1.0,<38.0.0) > qiskit-aer 0.17.2 (<0.18,>=0.13.1) > qiskit 2.1.2 (>=1.1.0)"
+iqm-qecs,0.1.0,2.1.2,"iqm-exa-core 21.0.1 (>=21.0.0,<22.0.0) > iqm-client 37.1.1 (>=37.1.1,<38.0.0) > qiskit 2.1.2 (<2.2,>=1.0)"
+iqm-qecs,0.1.0,2.1.2,"iqm-exa-core 21.0.1 (>=21.0.0,<22.0.0) > iqm-client 37.1.1 (>=37.1.1,<38.0.0) > qiskit-aer 0.17.2 (<0.18,>=0.13.1) > qiskit 2.1.2 (>=1.1.0)"
+isqopen,1.0.0,0.38.0,ezqpy 1.0.0 > isqmap 0.4.0 > qiskit 0.38.0
+isqopen,1.0.0,0.38.0,ezqpy 1.0.0 > sabremapper 0.1.0 > qiskit 0.38.0 (==0.38.0)
+kipu-quantum-hub-mcp,0.1.1,2.2.2,planqk-quantum 3.1.2 (>=2.22.0) > qiskit 2.2.2 (==2.2.2)
+kipu-quantum-hub-mcp,0.1.1,2.2.2,planqk-quantum 3.1.2 (>=2.22.0) > qiskit-braket-provider 0.10.0 (==0.10.0) > qiskit 2.2.2 (>=0.34.2)
+kipu-quantum-hub-mcp,0.1.1,2.2.2,planqk-quantum 3.1.2 (>=2.22.0) > qiskit-ibm-runtime 0.44.0 (==0.44.0) > qiskit 2.2.2 (>=1.4.1)
+kipu-quantum-hub-mcp,0.1.1,2.2.2,planqk-quantum 3.1.2 (>=2.22.0) > qiskit-ionq 1.0.2 (==1.0.2) > qiskit 2.2.2 (>=2.0.0)
+kipu-quantum-hub-mcp,0.1.1,2.2.2,planqk-quantum 3.1.2 (>=2.22.0) > qiskit-braket-provider 0.10.0 (==0.10.0) > qiskit-ionq 1.0.2 (>=0.5.2) > qiskit 2.2.2 (>=2.0.0)
+localqpu,0.1.0,2.6.3,"qiskit-aer 0.18.4 (>=0.17) > qiskit 2.6.3 (<3,>=1.1.0)"
+localqpu,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.50) > qiskit 2.6.3 (<3,>=2.3.0)"
+localqpu,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.50) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+localqpu,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.50) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+localqpu,0.1.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.50) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+luna-bench,0.1.0,2.6.3,luna-model 0.7.5 (>=0.6.0) > qiskit 2.6.3 (>=2.5.2)
+luna-bench,0.1.0,2.6.3,luna-model 0.7.5 (>=0.6.0) > qiskit-addon-opt-mapper 0.1.0 (>=0.1.0) > qiskit 2.6.3 (<3)
+luna-bench,0.1.0,2.6.3,"luna-quantum 1.3.2 (>=1.2.1) > luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit 2.6.3 (>=2.5.2)"
+luna-bench,0.1.0,2.6.3,"luna-quantum 1.3.2 (>=1.2.1) > luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit-addon-opt-mapper 0.1.0 (>=0.1.0) > qiskit 2.6.3 (<3)"
+luna-quantum,1.3.2,2.6.3,"luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit 2.6.3 (>=2.5.2)"
+luna-quantum,1.3.2,2.6.3,"luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit-addon-opt-mapper 0.1.0 (>=0.1.0) > qiskit 2.6.3 (<3)"
+luna-usecases,0.1.0,2.6.3,luna-model 0.7.5 (>=0.6.0) > qiskit 2.6.3 (>=2.5.2)
+luna-usecases,0.1.0,2.6.3,luna-model 0.7.5 (>=0.6.0) > qiskit-addon-opt-mapper 0.1.0 (>=0.1.0) > qiskit 2.6.3 (<3)
+luna-usecases,0.1.0,2.6.3,"luna-quantum 1.3.2 (>=1.2.0) > luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit 2.6.3 (>=2.5.2)"
+luna-usecases,0.1.0,2.6.3,luna-usecase-template 0.1.1 (>=0.1.0) > luna-model 0.7.5 (>=0.5.3) > qiskit 2.6.3 (>=2.5.2)
+luna-usecases,0.1.0,2.6.3,"luna-quantum 1.3.2 (>=1.2.0) > luna-model 0.7.5 (<0.8.0,>=0.7.0) > qiskit-addon-opt-mapper 0.1.0 (>=0.1.0) > qiskit 2.6.3 (<3)"
+mqss-benchmarking-framework,1.0.0,1.3.3,"mqss-pennylane-adapter 1.1.2 (==1.1.2) > qiskit 1.3.3 (<1.4.0,>=1.2.4)"
+mqss-benchmarking-framework,1.0.0,1.3.3,mqss-qiskit 0.2.2 (>=0.2.0) > qiskit 1.3.3 (>=0.45)
+mqss-benchmarking-framework,1.0.0,1.3.3,mqt-bench 2.1.0 (>=2.0.0) > qiskit 1.3.3 (>=1.3.2)
+mqss-benchmarking-framework,1.0.0,1.3.3,"qiskit-aer 0.18.4 (>=0.13.3) > qiskit 1.3.3 (<3,>=1.1.0)"
+mqss-benchmarking-framework,1.0.0,1.3.3,qiskit-experiments 0.14.2 (>=0.5.0) > qiskit 1.3.3 (>=1.3)
+mqt-qecc,1.2.0,2.6.3,"qiskit-aer 0.18.4 (>=0.11) > qiskit 2.6.3 (<3,>=1.1.0)"
+myqrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+myqrmi,0.13.2,2.6.3,"qiskit-pasqal-provider 0.5.0 (>=0.1.1) > qiskit 2.6.3 (<3,>=1.0)"
+myqrmi,0.13.2,2.6.3,qiskit-qasm3-import 0.6.0 > qiskit 2.6.3 (>=0.37.0)
+myqrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+myqrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+nbed,0.0.10,2.6.3,"qiskit-nature 0.8.0 (<1.0.0,>=0.7.0) > qiskit 2.6.3 (<3.0,>=1.4)"
+nbed,0.0.10,2.6.3,"qiskit-nature 0.8.0 (<1.0.0,>=0.7.0) > qiskit-algorithms 0.4.0 (>=0.4.0) > qiskit 2.6.3 (>=1.0)"
+ommx-qiskit-opt-mapper-adapter,0.1.0,2.6.3,"qiskit-addon-opt-mapper 0.1.0 (<0.2.0,>=0.1.0) > qiskit 2.6.3 (<3)"
+openqaoa-azure,0.2.5,0.46.3,"openqaoa-qiskit 0.2.5 (==0.2.5) > qiskit 0.46.3 (<1.0,>=0.36.1)"
+openqaoa-azure,0.2.5,0.46.3,qiskit-ionq 0.6.1 > qiskit 0.46.3 (<2.0.0)
+openqaoa-azure,0.2.5,0.46.3,qiskit-qir 0.2.0 > qiskit 0.46.3 (>=0.34.2)
+openqaoa-azure,0.2.5,0.46.3,openqaoa-qiskit 0.2.5 (==0.2.5) > qiskit-aer 0.14.2 > qiskit 0.46.3 (>=0.45.2)
+openqaoa-azure,0.2.5,0.46.3,openqaoa-qiskit 0.2.5 (==0.2.5) > qiskit-ibm-provider 0.11.0 > qiskit 0.46.3 (>=0.45.0)
+openquantum-sdk-qrisp,0.5.0,2.5.2,openquantum-sdk-qiskit 1.1.3 (>=1.0.0) > qiskit 2.5.2 (>=2.0.0)
+openquantum-sdk-qrisp,0.5.0,2.5.2,"qrisp 0.9.10 (>=0.9) > qiskit 2.5.2 (<2.6,>=0.44.0)"
+parityos-qrisp,0.1.0,2.5.2,"qrisp 0.9.10 (~=0.9.7) > qiskit 2.5.2 (<2.6,>=0.44.0)"
+pennylane-quantuminspire,0.10.0,2.1.2,"pennylane-qiskit 0.43.0 (>=0.43.0,<0.44.0) > qiskit 2.1.2 (<2.2,>=2.0)"
+pennylane-quantuminspire,0.10.0,2.1.2,"qiskit-quantuminspire 0.15.0 (>=0.15.0,<0.16.0) > qiskit 2.1.2 (>=2.0.0,<2.2.0)"
+pennylane-quantuminspire,0.10.0,2.1.2,"pennylane-qiskit 0.43.0 (>=0.43.0,<0.44.0) > qiskit-aer 0.17.2 (~=0.17.1) > qiskit 2.1.2 (>=1.1.0)"
+pennylane-quantuminspire,0.10.0,2.1.2,"pennylane-qiskit 0.43.0 (>=0.43.0,<0.44.0) > qiskit-ibm-runtime 0.41.1 (~=0.41.1) > qiskit 2.1.2 (>=1.4.1)"
+pennylane-scaleway,0.3.0,2.6.3,qiskit-scaleway 0.3.13 > qiskit 2.6.3 (~=2.1)
+pennylane-scaleway,0.3.0,2.6.3,"qiskit-scaleway 0.3.13 > qiskit-aer 0.18.4 (~=0.17) > qiskit 2.6.3 (<3,>=1.1.0)"
+portfoliocraft,0.1.2,2.6.3,qiskit-optimization 0.6.1 (==0.6.1) > qiskit 2.6.3 (>=0.44)
+portfoliocraft,0.1.2,2.6.3,qiskit-optimization 0.6.1 (==0.6.1) > qiskit-algorithms 0.4.0 (>=0.2.0) > qiskit 2.6.3 (>=1.0)
+pychorq,0.1.0,2.6.3,"qiskit-aer 0.18.4 (>=0.17.2) > qiskit 2.6.3 (<3,>=1.1.0)"
+pyezq,1.0.0,0.38.0,isqmap 0.4.0 > qiskit 0.38.0
+pyezq,1.0.0,0.38.0,sabremapper 0.1.0 > qiskit 0.38.0 (==0.38.0)
+pytest-quantum,0.5.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.45.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+pytest-quantum,0.5.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.45.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+pytest-quantum,0.5.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.45.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+pytest-quantum,0.5.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.45.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+pytest-quantum,0.5.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.45.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+pytket-aqt,0.37.0,2.6.3,"qiskit-aqt-provider 2.0.3 (>=1.10.0) > qiskit 2.6.3 (>=2.3,<3)"
+pytket-aqt,0.37.0,2.6.3,"qiskit-aqt-provider 2.0.3 (>=1.10.0) > qiskit-aer 0.18.4 (>=0.17) > qiskit 2.6.3 (<3,>=1.1.0)"
+pytket-azure,0.1.0,1.4.6,"pytket-qiskit 0.66.0 (>=0.54.1) > qiskit 1.4.6 (<2,>=1.4.2)"
+pytket-azure,0.1.0,1.4.6,"qiskit-qir 0.5.0 (>=0.5.0) > qiskit 1.4.6 (<2.0,>=1.0.0)"
+pytket-azure,0.1.0,1.4.6,"pytket-qiskit 0.66.0 (>=0.54.1) > qiskit-aer 0.18.4 (>=0.15.1) > qiskit 1.4.6 (<3,>=1.1.0)"
+pytket-azure,0.1.0,1.4.6,pytket-qiskit 0.66.0 (>=0.54.1) > qiskit-ibm-runtime 0.44.1 (>=0.37.0) > qiskit 1.4.6 (>=1.4.1)
+pytket-pennylane,0.20.0,2.6.3,pytket-qiskit 0.79.0 (>=0.62.0) > qiskit 2.6.3 (>=2.3)
+pytket-pennylane,0.20.0,2.6.3,"pytket-qiskit 0.79.0 (>=0.62.0) > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+pytket-pennylane,0.20.0,2.6.3,"pytket-qiskit 0.79.0 (>=0.62.0) > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+pytket-pennylane,0.20.0,2.6.3,"pytket-qiskit 0.79.0 (>=0.62.0) > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+pytket-pennylane,0.20.0,2.6.3,pytket-qiskit 0.79.0 (>=0.62.0) > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qat-rpc,1.0.0,2.6.3,"qat-compiler 3.6.0 (>=3.0.0,<4.0.0) > qiskit 2.6.3 (>=1.4.2,<3.0.0)"
+qat-rpc,1.0.0,2.6.3,"qat-compiler 3.6.0 (>=3.0.0,<4.0.0) > qiskit-aer 0.17.2 (>=0.17.1,<0.18.0) > qiskit 2.6.3 (>=1.1.0)"
+qat-rpc,1.0.0,2.6.3,"qat-compiler 3.6.0 (>=3.0.0,<4.0.0) > qiskit-experiments 0.11.0 (>=0.11.0,<0.12.0) > qiskit 2.6.3 (>=0.45)"
+qat-rpc,1.0.0,2.6.3,"qat-compiler 3.6.0 (>=3.0.0,<4.0.0) > qiskit-experiments 0.11.0 (>=0.11.0,<0.12.0) > qiskit-ibm-experiment 0.4.8 (>=0.4.6) > qiskit 2.6.3 (>=0.32)"
+qat-rpc,1.0.0,2.6.3,"qat-compiler 3.6.0 (>=3.0.0,<4.0.0) > qiskit-experiments 0.11.0 (>=0.11.0,<0.12.0) > qiskit-ibm-runtime 0.52.1 (>=0.29.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qbridge-agent,0.5.1,2.2.3,"qbridge 0.5.1 (>=0.5.1) > qokit 0.1.4 (<0.2,>=0.1.4) > qiskit 2.2.3 (==2.2.3)"
+qbridge-agent,0.5.1,2.2.3,"qbridge 0.5.1 (>=0.5.1) > qokit 0.1.4 (<0.2,>=0.1.4) > pytket-qiskit 0.74.0 (==0.74.0) > qiskit 2.2.3 (>=2.2.3)"
+qbridge-agent,0.5.1,2.2.3,"qbridge 0.5.1 (>=0.5.1) > qokit 0.1.4 (<0.2,>=0.1.4) > pytket-qiskit 0.74.0 (==0.74.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.2.3 (<3,>=1.1.0)"
+qbridge-agent,0.5.1,2.2.3,"qbridge 0.5.1 (>=0.5.1) > qokit 0.1.4 (<0.2,>=0.1.4) > pytket-qiskit 0.74.0 (==0.74.0) > qiskit-ibm-runtime 0.47.0 (>=0.42.0) > qiskit 2.2.3 (>=2.2.0)"
+qbridge-agent,0.5.1,2.2.3,"qbridge 0.5.1 (>=0.5.1) > qokit 0.1.4 (<0.2,>=0.1.4) > pytket-qiskit 0.74.0 (==0.74.0) > qiskit-ibm-runtime 0.47.0 (>=0.42.0) > ibm-quantum-schemas 0.10.20260723 (<1,>=0.7.20260419) > qiskit 2.2.3 (<3.0.0,>=2.2.0)"
+qc4c,0.2.2,2.6.3,"qiskit-aer 0.18.4 (<0.19,>=0.17) > qiskit 2.6.3 (<3,>=1.1.0)"
+qc4c,0.2.2,2.6.3,"qiskit-algorithms 0.4.0 (<0.5,>=0.4) > qiskit 2.6.3 (>=1.0)"
+qc4c,0.2.2,2.6.3,"qiskit-ibm-runtime 0.49.1 (<0.50,>=0.49) > qiskit 2.6.3 (>=2.3.0)"
+qc4c,0.2.2,2.6.3,"qiskit-nature 0.8.0 (<0.9,>=0.8) > qiskit 2.6.3 (<3.0,>=1.4)"
+qc4c,0.2.2,2.6.3,"qiskit-ibm-runtime 0.49.1 (<0.50,>=0.49) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.10.20260723) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qcentroid-runtime-qiskit,0.1.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.23,<1.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qcentroid-runtime-qiskit,0.1.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.23,<1.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qcentroid-runtime-qiskit,0.1.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.23,<1.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qcentroid-runtime-qiskit,0.1.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.23,<1.0) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)"
+qcentroid-runtime-qiskit,0.1.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.23,<1.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+qciconnect,0.10.0,2.6.3,qciconnect-alf 0.7.0 (>=0.3.0) > qiskit 2.6.3 (>=2.1.0)
+qciconnect,0.10.0,2.6.3,qciconnect-applib 0.7.0 (>=0.3.1) > qiskit 2.6.3 (>=2.1.0)
+qciconnect,0.10.0,2.6.3,qciconnect-alf 0.7.0 (>=0.3.0) > qiskit-qasm3-import 0.6.0 (>=0.6.0) > qiskit 2.6.3 (>=0.37.0)
+qciconnect,0.10.0,2.6.3,qciconnect-applib 0.7.0 (>=0.3.1) > qciconnect-alf 0.7.0 (~=0.7.0) > qiskit 2.6.3 (>=2.1.0)
+qciconnect,0.10.0,2.6.3,qciconnect-applib 0.7.0 (>=0.3.1) > qiskit-qasm3-import 0.6.0 (>=0.6.0) > qiskit 2.6.3 (>=0.37.0)
+qciconnect-mcp,0.2.0,2.6.3,qciconnect-alf 0.7.0 (~=0.7.0) > qiskit 2.6.3 (>=2.1.0)
+qciconnect-mcp,0.2.0,2.6.3,qciconnect-alf 0.7.0 (~=0.7.0) > qiskit-qasm3-import 0.6.0 (>=0.6.0) > qiskit 2.6.3 (>=0.37.0)
+qcsc-prefect-dice,0.1.0,2.6.3,"qiskit-addon-sqd 0.11.0 (==0.11.0) > qiskit 2.6.3 (<3,>=1.2)"
+qcsc-prefect-fulqrum,0.3.1,2.6.3,"qiskit-addon-sqd 0.14.2 (>=0.14.0) > qiskit 2.6.3 (<3,>=2.0)"
+qcsc-prefect-qiskit,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.46) > qiskit 2.6.3 (<3,>=2.3.0)"
+qcsc-prefect-qiskit,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.46) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qcsc-prefect-qiskit,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.46) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qcsc-prefect-qiskit,0.1.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.46) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qcsc-prefect-qiskit,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.46) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+qctrl-fire-opal-riken-commons,0.0.0,2.6.3,"qiskit-ibm-runtime 0.40.1 (>=0.40.0,<0.41.0) > qiskit 2.6.3 (>=1.4.1)"
+qcw-openqasm2,0.1.0,0.39.5,qcw-qiskit 0.1.0 > qiskit 0.39.5 (<0.40)
+qermit,0.8.3,2.1.1,"pytket-qiskit 0.71.1 (>=0.66,<0.72) > qiskit 2.1.1 (==2.1.1)"
+qermit,0.8.3,2.1.1,"pytket-qiskit 0.71.1 (>=0.66,<0.72) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.1.1 (<3,>=1.1.0)"
+qermit,0.8.3,2.1.1,"pytket-qiskit 0.71.1 (>=0.66,<0.72) > qiskit-ibm-runtime 0.41.1 (==0.41.1) > qiskit 2.1.1 (>=1.4.1)"
+qframe,0.0.1,2.6.3,"qrisp 0.7.13 (<0.8,>=0.7.11) > qiskit 2.6.3 (>=0.44.0)"
+qibo-cloud-backends,0.0.1,2.6.3,qiskit-ibm-provider 0.11.0 (>=0.8.0) > qiskit 2.6.3 (>=0.45.0)
+qibo-cloud-backends,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.17) > qiskit 2.6.3 (<3,>=2.3.0)"
+qibo-cloud-backends,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.17) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qibo-cloud-backends,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.17) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qibo-cloud-backends,0.0.1,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.17) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-addon-pna,0.2.1,2.6.3,"qiskit-pna 0.3.0 (>=0.3.0) > qiskit 2.6.3 (<3,>=2.2)"
+qiskit-addon-pna,0.2.1,2.6.3,"qiskit-pna 0.3.0 (>=0.3.0) > pauli-prop 0.2.1 (>=0.1) > qiskit 2.6.3 (>=2.1.2,<3)"
+qiskit-addon-pna,0.2.1,2.6.3,"qiskit-pna 0.3.0 (>=0.3.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+qiskit-addon-pna,0.2.1,2.6.3,qiskit-pna 0.3.0 (>=0.3.0) > samplomatic 0.21.0 (>=0.16) > qiskit 2.6.3 (>=2.3.0)
+qiskit-addon-pna,0.2.1,2.6.3,"qiskit-pna 0.3.0 (>=0.3.0) > pauli-prop 0.2.1 (>=0.1) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+qiskit-alt,0.1.1,2.6.3,"qiskit-nature 0.8.0 (~=0.2) > qiskit 2.6.3 (<3.0,>=1.4)"
+qiskit-alt,0.1.1,2.6.3,qiskit-nature 0.8.0 (~=0.2) > qiskit-algorithms 0.4.0 (>=0.4.0) > qiskit 2.6.3 (>=1.0)
+qiskit-aqt-provider-internal,0.12.0,2.6.3,"qiskit-aer 0.18.4 (>=0.11) > qiskit 2.6.3 (<3,>=1.1.0)"
+qiskit-aqt-provider-rc,0.13.0,2.6.3,"qiskit-aer 0.18.4 (>=0.11) > qiskit 2.6.3 (<3,>=1.1.0)"
+qiskit-code-assistant-jupyterlab,0.10.0,2.6.3,"qiskit-ibm-runtime 0.52.1 > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-code-assistant-jupyterlab,0.10.0,2.6.3,"qiskit-ibm-runtime 0.52.1 > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qiskit-code-assistant-jupyterlab,0.10.0,2.6.3,"qiskit-ibm-runtime 0.52.1 > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-code-assistant-jupyterlab,0.10.0,2.6.3,qiskit-ibm-runtime 0.52.1 > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-code-assistant-jupyterlab,0.10.0,2.6.3,"qiskit-ibm-runtime 0.52.1 > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+qiskit-cold-atom,0.0.1,2.6.3,"qiskit-aer 0.18.4 (>=0.8.0) > qiskit 2.6.3 (<3,>=1.1.0)"
+qiskit-cold-atom,0.0.1,2.6.3,"qiskit-nature 0.8.0 (>=0.1.3) > qiskit 2.6.3 (<3.0,>=1.4)"
+qiskit-cold-atom,0.0.1,2.6.3,qiskit-nature 0.8.0 (>=0.1.3) > qiskit-algorithms 0.4.0 (>=0.4.0) > qiskit 2.6.3 (>=1.0)
+qiskit-emulator-helper,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.20.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-emulator-helper,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.20.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qiskit-emulator-helper,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.20.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-emulator-helper,0.1.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.20.0) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-emulator-helper,0.1.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.20.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+qiskit-ibm-catalog,0.23.0,2.6.3,"qiskit-serverless 0.39.0 (~=0.39.0) > qiskit 2.6.3 (<3,>=2.6.3)"
+qiskit-ibm-catalog,0.23.0,2.6.3,"qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-ibm-catalog,0.23.0,2.6.3,"qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qiskit-ibm-catalog,0.23.0,2.6.3,"qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-ibm-catalog,0.23.0,2.6.3,qiskit-serverless 0.39.0 (~=0.39.0) > qiskit-ibm-runtime 0.52.1 (~=0.52.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-ibm-runtime-mcp-server,0.6.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-ibm-runtime-mcp-server,0.6.0,2.6.3,qiskit-mcp-server 0.3.0 > qiskit 2.6.3 (>=1.3.0)
+qiskit-ibm-runtime-mcp-server,0.6.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qiskit-ibm-runtime-mcp-server,0.6.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-ibm-runtime-mcp-server,0.6.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.40.0) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-ibm-transpiler-mcp-server,0.4.0,2.6.3,"qiskit-ibm-transpiler 0.19.0 (>=0.15.0) > qiskit 2.6.3 (>=1.4.2,<3.0.0)"
+qiskit-ibm-transpiler-mcp-server,0.4.0,2.6.3,qiskit-mcp-server 0.3.0 > qiskit 2.6.3 (>=1.3.0)
+qiskit-ibm-transpiler-mcp-server,0.4.0,2.6.3,"qiskit-ibm-transpiler 0.19.0 (>=0.15.0) > qiskit-gym 0.4.2 (~=0.4.0) > qiskit 2.6.3 (>=2.1,<3)"
+qiskit-ibm-transpiler-mcp-server,0.4.0,2.6.3,qiskit-ibm-transpiler 0.19.0 (>=0.15.0) > qiskit-qasm3-import 0.6.0 (~=0.4) > qiskit 2.6.3 (>=0.37.0)
+qiskit-ibm-transpiler-mcp-server,0.4.0,2.6.3,qiskit-mcp-server 0.3.0 > qiskit-qasm3-import 0.6.0 (>=0.5.0) > qiskit 2.6.3 (>=0.37.0)
+qiskit-mcp-servers,0.1.0,2.6.3,"qiskit-ibm-runtime-mcp-server 0.6.0 (>=0.1.1) > qiskit-ibm-runtime 0.52.1 (>=0.40.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-mcp-servers,0.1.0,2.6.3,qiskit-ibm-runtime-mcp-server 0.6.0 (>=0.1.1) > qiskit-mcp-server 0.3.0 > qiskit 2.6.3 (>=1.3.0)
+qiskit-mcp-servers,0.1.0,2.6.3,"qiskit-ibm-runtime-mcp-server 0.6.0 (>=0.1.1) > qiskit-ibm-runtime 0.52.1 (>=0.40.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qiskit-mcp-servers,0.1.0,2.6.3,"qiskit-ibm-runtime-mcp-server 0.6.0 (>=0.1.1) > qiskit-ibm-runtime 0.52.1 (>=0.40.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qiskit-mcp-servers,0.1.0,2.6.3,qiskit-ibm-runtime-mcp-server 0.6.0 (>=0.1.1) > qiskit-ibm-runtime 0.52.1 (>=0.40.0) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qiskit-nature-pyscf,0.1.0,2.6.3,"qiskit-nature 0.8.0 (>=0.5.*) > qiskit 2.6.3 (<3.0,>=1.4)"
+qiskit-nature-pyscf,0.1.0,2.6.3,qiskit-nature 0.8.0 (>=0.5.*) > qiskit-algorithms 0.4.0 (>=0.4.0) > qiskit 2.6.3 (>=1.0)
+qiskit-qutrit-calibration,0.1.0,1.3.0,"qiskit-ibm-provider 0.8.0 (>=0.8.0,<0.9.0) > qiskit 1.3.0 (>=0.45.0)"
+qiskit-qutrit-calibration,0.1.0,1.3.0,"qiskit-experiments 0.5.4 (>=0.5.4,<0.6.0) > qiskit-dynamics 0.6.0 (>=0.3.0) > qiskit 1.3.0 (<=1.3)"
+qiskit-qutrit-calibration,0.1.0,1.3.0,"qiskit-experiments 0.5.4 (>=0.5.4,<0.6.0) > qiskit-ibm-experiment 0.4.8 (>=0.2.5) > qiskit 1.3.0 (>=0.32)"
+qiskit-sqd-dashboard,0.1.0,2.6.3,"qiskit-addon-sqd 0.14.2 (>=0.5) > qiskit 2.6.3 (<3,>=2.0)"
+qiu-qiskit-aer-encore,0.1.0,2.6.3,"qiskit-aer 0.18.4 (>=0.17.2) > qiskit 2.6.3 (<3,>=1.1.0)"
+qnnlib,0.1.4,2.4.2,pennylane-qiskit 0.37.0 > qiskit 2.4.2 (>=0.32)
+qnnlib,0.1.4,2.4.2,qiskit-ibm-provider 0.11.0 (==0.11.0) > qiskit 2.4.2 (>=0.45.0)
+qnnlib,0.1.4,2.4.2,"pennylane-qiskit 0.37.0 > qiskit-aer 0.18.4 > qiskit 2.4.2 (<3,>=1.1.0)"
+qnnlib,0.1.4,2.4.2,pennylane-qiskit 0.37.0 > qiskit-ibm-provider 0.11.0 > qiskit 2.4.2 (>=0.45.0)
+qnnlib,0.1.4,2.4.2,"pennylane-qiskit 0.37.0 > qiskit-ibm-runtime 0.52.1 > qiskit 2.4.2 (<3,>=2.3.0)"
+qpharos,1.0.0,2.6.3,bioql 7.0.1 (>=6.0.0) > qiskit 2.6.3 (>=1.3.0)
+qpharos,1.0.0,2.6.3,"bioql 7.0.1 (>=6.0.0) > qiskit-aer 0.18.4 (>=0.15.0) > qiskit 2.6.3 (<3,>=1.1.0)"
+qpharos,1.0.0,2.6.3,"bioql 7.0.1 (>=6.0.0) > qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qpharos,1.0.0,2.6.3,"bioql 7.0.1 (>=6.0.0) > qiskit-ibm-runtime 0.52.1 (>=0.30.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qpharos,1.0.0,2.6.3,"bioql 7.0.1 (>=6.0.0) > qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qprotsim,0.7.0,2.6.3,"pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+qprotsim,0.7.0,2.6.3,pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+qprotsim,0.7.0,2.6.3,pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+qrisp-cudaq,0.1.0,2.5.2,"qrisp 0.9.10 (>=0.9.10) > qiskit 2.5.2 (<2.6,>=0.44.0)"
+qrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+qrmi,0.13.2,2.6.3,"qiskit-pasqal-provider 0.5.0 (>=0.1.1) > qiskit 2.6.3 (<3,>=1.0)"
+qrmi,0.13.2,2.6.3,qiskit-qasm3-import 0.6.0 > qiskit 2.6.3 (>=0.37.0)
+qrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qrmi,0.13.2,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.30.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+quantum-linear-solvers,0.1.1,2.4.2,"qiskit-aer 0.18.4 > qiskit 2.4.2 (<3,>=1.1.0)"
+quantum-serverless,0.0.4,2.4.2,"qiskit-aer 0.18.4 (>=0.11.2) > qiskit 2.4.2 (<3,>=1.1.0)"
+quantum-serverless,0.0.4,2.4.2,qiskit-ibm-runtime 0.45.1 (>=0.8.0) > qiskit 2.4.2 (>=2.0.0)
+quantum-serverless,0.0.4,2.4.2,qiskit-nature 0.7.2 (>=0.5.2) > qiskit 2.4.2 (>=0.44)
+quantum-serverless,0.0.4,2.4.2,qiskit-nature 0.7.2 (>=0.5.2) > qiskit-algorithms 0.4.0 (>=0.2.1) > qiskit 2.4.2 (>=1.0)
+quapp-dwave-ocean,0.0.1,2.6.3,quapp-common 0.0.13 (==0.0.13) > qiskit 2.6.3
+quapp-hpc,0.0.1,2.6.3,quapp-common 0.0.13 (==0.0.13) > qiskit 2.6.3
+quapp-pennylane,0.0.5.dev3,2.4.2,quapp-common 0.0.13.dev5 (==0.0.13.dev5) > qiskit 2.4.2
+quapp-perceval,0.0.1,2.6.3,quapp-common 0.0.13 (==0.0.13) > qiskit 2.6.3
+quapp-pyquil,0.0.4,2.4.2,quapp-common 0.0.13 (==0.0.13) > qiskit 2.4.2
+quapp-qibo,0.0.1,2.6.3,quapp-common 0.0.13 (==0.0.13) > qiskit 2.6.3
+quapp-qsharp,0.0.1,2.4.2,quapp-common 0.0.13 (==0.0.13) > qiskit 2.4.2
+quapp-qulacs,0.0.1,2.6.3,quapp-common 0.0.13 (==0.0.13) > qiskit 2.6.3
+quark-plugin-bp,0.1.0,2.6.3,"qiskit-optimization 0.7.0 (>=0.6.1) > qiskit 2.6.3 (<3,>=1.1)"
+quask,1.0.2,2.6.3,"pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+quask,1.0.2,2.6.3,pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+quask,1.0.2,2.6.3,pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+qutop,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40) > qiskit 2.6.3 (<3,>=2.3.0)"
+qutop,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+qutop,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+qutop,0.0.1,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.40) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+qutop,0.0.1,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.40) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+runningman,2.3.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.22) > qiskit 2.6.3 (<3,>=2.3.0)"
+runningman,2.3.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.22) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+runningman,2.3.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.22) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+runningman,2.3.0,2.6.3,qiskit-ibm-runtime 0.52.1 (>=0.22) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+runningman,2.3.0,2.6.3,"qiskit-ibm-runtime 0.52.1 (>=0.22) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit-qasm3-import 0.6.0 (<1.0.0,>=0.6.0) > qiskit 2.6.3 (>=0.37.0)"
+scpn-quantum-engine,0.3.0,2.6.3,"scpn-quantum-control 1.4.0 (>=1.3.0) > qiskit 2.6.3 (<3.0,>=2.2)"
+scpn-quantum-engine,0.3.0,2.6.3,"scpn-quantum-control 1.4.0 (>=1.3.0) > qiskit-aer 0.18.4 (<1.0,>=0.15) > qiskit 2.6.3 (<3,>=1.1.0)"
+scpn-quantum-engine,0.3.0,2.6.3,"scpn-quantum-control 1.4.0 (>=1.3.0) > qiskit-qasm3-import 0.6.0 (<1.0,>=0.6) > qiskit 2.6.3 (>=0.37.0)"
+spinachlang,0.2.3,2.6.3,pytket-qiskit 0.71.0 (==0.71.0) > qiskit 2.6.3 (>=2.1.1)
+spinachlang,0.2.3,2.6.3,pytket-pennylane 0.20.0 (==0.20.0) > pytket-qiskit 0.71.0 (>=0.62.0) > qiskit 2.6.3 (>=2.1.1)
+spinachlang,0.2.3,2.6.3,"pytket-qiskit 0.71.0 (==0.71.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+spinachlang,0.2.3,2.6.3,pytket-qiskit 0.71.0 (==0.71.0) > qiskit-ibm-runtime 0.48.1 (>=0.40.1) > qiskit 2.6.3 (>=2.3.0)
+spinachlang,0.2.3,2.6.3,"pytket-pennylane 0.20.0 (==0.20.0) > pytket-qiskit 0.71.0 (>=0.62.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+spinachlangapi,0.1.0,2.6.3,spinachlang 0.2.3 (==0.2.3) > pytket-qiskit 0.71.0 (==0.71.0) > qiskit 2.6.3 (>=2.1.1)
+spinachlangapi,0.1.0,2.6.3,spinachlang 0.2.3 (==0.2.3) > pytket-pennylane 0.20.0 (==0.20.0) > pytket-qiskit 0.71.0 (>=0.62.0) > qiskit 2.6.3 (>=2.1.1)
+spinachlangapi,0.1.0,2.6.3,"spinachlang 0.2.3 (==0.2.3) > pytket-qiskit 0.71.0 (==0.71.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+spinachlangapi,0.1.0,2.6.3,spinachlang 0.2.3 (==0.2.3) > pytket-qiskit 0.71.0 (==0.71.0) > qiskit-ibm-runtime 0.48.1 (>=0.40.1) > qiskit 2.6.3 (>=2.3.0)
+spinachlangapi,0.1.0,2.6.3,"spinachlang 0.2.3 (==0.2.3) > pytket-pennylane 0.20.0 (==0.20.0) > pytket-qiskit 0.71.0 (>=0.62.0) > qiskit-aer 0.18.4 (>=0.17.1) > qiskit 2.6.3 (<3,>=1.1.0)"
+sqil-core,1.0.0,2.6.3,"laboneq-applications 2.16.0 (>=2.4.0,<3.0.0) > qiskit 2.6.3 (>=2.0.0)"
+sqil-core,1.0.0,2.6.3,"laboneq-applications 2.16.0 (>=2.4.0,<3.0.0) > qiskit-experiments 0.14.2 (>=0.10.0) > qiskit 2.6.3 (>=1.3)"
+sqil-core,1.0.0,2.6.3,"laboneq-applications 2.16.0 (>=2.4.0,<3.0.0) > qiskit-experiments 0.14.2 (>=0.10.0) > qiskit-ibm-runtime 0.52.1 (>=0.34.0) > qiskit 2.6.3 (<3,>=2.3.0)"
+sqil-core,1.0.0,2.6.3,"laboneq-applications 2.16.0 (>=2.4.0,<3.0.0) > qiskit-experiments 0.14.2 (>=0.10.0) > qiskit-ibm-runtime 0.52.1 (>=0.34.0) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+sqil-core,1.0.0,2.6.3,"laboneq-applications 2.16.0 (>=2.4.0,<3.0.0) > qiskit-experiments 0.14.2 (>=0.10.0) > qiskit-ibm-runtime 0.52.1 (>=0.34.0) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+strangeworks-qiskit-runtime,0.1.10,2.6.3,"qiskit-ibm-runtime 0.20.0 (>=0.20.0,<0.21.0) > qiskit 2.6.3 (>=0.45.0)"
+tencirchem-ng,2024.10.0,2.6.3,tensorcircuit-ng 1.11.0 > qiskit 2.6.3
+tkr-aer-worker,0.1.0,2.6.3,pytket-qiskit 0.79.0 > qiskit 2.6.3 (>=2.3)
+tkr-aer-worker,0.1.0,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-aer-worker,0.1.0,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+tkr-aer-worker,0.1.0,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-aer-worker,0.1.0,2.6.3,pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+tkr-aer-worker-impl,0.2.1,2.6.3,pytket-qiskit 0.79.0 > qiskit 2.6.3 (>=2.3)
+tkr-aer-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-aer-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+tkr-aer-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-aer-worker-impl,0.2.1,2.6.3,pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+tkr-ibmq-worker,0.1.1,2.6.3,pytket-qiskit 0.79.0 > qiskit 2.6.3 (>=2.3)
+tkr-ibmq-worker,0.1.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-ibmq-worker,0.1.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+tkr-ibmq-worker,0.1.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-ibmq-worker,0.1.1,2.6.3,pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+tkr-ibmq-worker-impl,0.2.1,2.6.3,pytket-qiskit 0.79.0 > qiskit 2.6.3 (>=2.3)
+tkr-ibmq-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-ibmq-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+tkr-ibmq-worker-impl,0.2.1,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-ibmq-worker-impl,0.2.1,2.6.3,pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+tkr-pytket-worker,0.1.4,2.6.3,pytket-qiskit 0.79.0 > qiskit 2.6.3 (>=2.3)
+tkr-pytket-worker,0.1.4,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-pytket-worker,0.1.4,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > ibm-quantum-schemas 0.13.20261016 (<1,>=0.13.20261016) > qiskit 2.6.3 (<3.0.0,>=2.3.0)"
+tkr-pytket-worker,0.1.4,2.6.3,"pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > qiskit-mitigation 0.1.1 (==0.1.1) > qiskit 2.6.3 (<3,>=2.3.0)"
+tkr-pytket-worker,0.1.4,2.6.3,pytket-qiskit 0.79.0 > qiskit-ibm-runtime 0.52.1 (>=0.43.1) > samplomatic 0.21.0 (>=0.21.0) > qiskit 2.6.3 (>=2.3.0)
+tno-quantum-devices,1.0.1,2.6.3,"pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-devices,1.0.1,2.6.3,pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-devices,1.0.1,2.6.3,pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml,1.1.0,2.6.3,"tno-quantum-ml-classifiers 1.0.0 (~=1.0) > tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml,1.1.0,2.6.3,"tno-quantum-ml-clustering 1.0.0 (~=1.0) > tno-quantum-ml-clustering-bkmeans 2.0.3 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml,1.1.0,2.6.3,"tno-quantum-ml-clustering 1.0.0 (~=1.0) > tno-quantum-ml-clustering-kmedoids 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml,1.1.0,2.6.3,"tno-quantum-ml-classifiers 1.0.0 (~=1.0) > tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml,1.1.0,2.6.3,tno-quantum-ml-classifiers 1.0.0 (~=1.0) > tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-classifiers,1.0.0,2.6.3,"tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-classifiers,1.0.0,2.6.3,"tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-classifiers,1.0.0,2.6.3,tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-classifiers,1.0.0,2.6.3,tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml-classifiers,1.0.0,2.6.3,tno-quantum-ml-classifiers-svm 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-classifiers-svm,2.0.2,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-classifiers-svm,2.0.2,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-classifiers-svm,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-classifiers-svm,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml-classifiers-svm,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-classifiers-vc,1.0.1,2.6.3,pennylane-qiskit 0.24.0 (~=0.24.0) > qiskit 2.6.3 (>=0.32)
+tno-quantum-ml-clustering,1.0.0,2.6.3,"tno-quantum-ml-clustering-bkmeans 2.0.3 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering,1.0.0,2.6.3,"tno-quantum-ml-clustering-kmedoids 2.0.2 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering,1.0.0,2.6.3,"tno-quantum-ml-clustering-bkmeans 2.0.3 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering,1.0.0,2.6.3,tno-quantum-ml-clustering-bkmeans 2.0.3 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-clustering,1.0.0,2.6.3,tno-quantum-ml-clustering-bkmeans 2.0.3 (~=2.0) > tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml-clustering-bkmeans,2.0.3,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering-bkmeans,2.0.3,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering-bkmeans,2.0.3,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-clustering-bkmeans,2.0.3,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml-clustering-bkmeans,2.0.3,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-clustering-kmedoids,2.0.2,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering-kmedoids,2.0.2,2.6.3,"tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-ml-clustering-kmedoids,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-ml-clustering-kmedoids,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-ml-clustering-kmedoids,2.0.2,2.6.3,tno-quantum-optimization-qubo 1.0.4 > tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-optimization-qubo,1.0.4,2.6.3,"tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-optimization-qubo,1.0.4,2.6.3,"tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-optimization-qubo,1.0.4,2.6.3,tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-optimization-qubo,1.0.4,2.6.3,tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-optimization-qubo,1.0.4,2.6.3,tno-quantum-optimization-qubo-postprocessors 1.0.5 (~=1.0) > tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-optimization-qubo-postprocessors,1.0.5,2.6.3,"tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-optimization-qubo-postprocessors,1.0.5,2.6.3,tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-optimization-qubo-postprocessors,1.0.5,2.6.3,tno-quantum-optimization-qubo-solvers 2.0.3 (~=2.0) > tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)
+tno-quantum-optimization-qubo-solvers,2.0.3,2.6.3,"tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit 2.6.3 (<2.7,>=2.0.0)"
+tno-quantum-optimization-qubo-solvers,2.0.3,2.6.3,tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-aer 0.17.2 (~=0.17.2) > qiskit 2.6.3 (>=1.1.0)
+tno-quantum-optimization-qubo-solvers,2.0.3,2.6.3,tno-quantum-devices 1.0.1 (~=1.0) > pennylane-qiskit 0.45.1 > qiskit-ibm-runtime 0.45.1 (~=0.45.0) > qiskit 2.6.3 (>=2.0.0)

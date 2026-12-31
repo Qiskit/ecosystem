@@ -44,7 +44,7 @@ class PypiPage(ProjectPage):
         return lines
 
     def charts(self):
-        """The time graphs of this package, out of `metrics/pypi.csv`"""
+        """The time graphs of this package, out of `metrics/pypi*.csv`"""
         charts = [
             MetricsChart.from_metrics(
                 self.metrics,
@@ -60,9 +60,9 @@ class PypiPage(ProjectPage):
                 ("last_180_days_downloads", "Downloads, last 180 days"),
             )
         ]
-        if self.project.github:
-            # GitHub counts dependents per repository, so this is the project's
-            charts.append(self.dependents_chart())
+        # deps.dev counts this package's dependents; GitHub's are the repository's, on
+        # the project page
+        charts.append(self.deps_dev_chart("pypi", self.package.package_name))
         return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
@@ -97,6 +97,7 @@ class PypiPage(ProjectPage):
         """Python pacakge"""
         card = PypiPackageCard.from_pypi_data(self.package)
         card.title = None
+        card.body_lines += self.deps_dev_lines("pypi", self.package.package_name)
         return card.generate()
 
     def project_card(self):

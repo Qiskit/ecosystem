@@ -195,6 +195,14 @@ SOURCES = (
 )
 
 
+#: deps.dev's dependents of each package, a sample a week (`ecosystem.deps_dev`). No member
+#: section has them, so they never reach the TOML; Qiskit is the row with no member
+DEPENDENTS = {
+    section: Source(f"{section}_dependents", (Column("direct"), Column("indirect")))
+    for section in ("pypi", "crates")
+}
+
+
 class MetricsFile:
     """The CSV of one source: read once per change on disk, appended to, compacted"""
 
@@ -226,6 +234,11 @@ class MetricsFile:
             self._months = {row["date"][:7] for row in self._rows}
             self._stamp = stamp
         return self._rows
+
+    def last_sampled(self) -> date | None:
+        """The newest date in the file"""
+        dates = [row["date"] for row in self.read()]
+        return date.fromisoformat(max(dates)) if dates else None
 
     @property
     def months(self) -> set[str]:
@@ -361,8 +374,39 @@ class ReleasesFile:
                     writer.writerow([*key, version, day])
 
 
+class IndirectDependentsFile:
+    """`qiskit_indirect_dependents.csv`: who reaches Qiskit through other packages, how.
+
+    A row per path, the shortest first, rewritten every week: it is a list of today's
+    graphs, not a series.
+    """
+
+    HEADER = ["dependent", "version", "qiskit_version", "path"]
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    def read(self) -> list[dict]:
+        """The rows, in file order"""
+        if not self.path.exists():
+            return []
+        with open(self.path, newline="") as file:
+            return list(csv.DictReader(file))
+
+    def write(self, rows: list[dict]):
+        """Replaces the file, sorted by dependent and keeping each one's path order"""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        order = {id(row): position for position, row in enumerate(rows)}
+        with open(self.path, "w", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=self.HEADER)
+            writer.writeheader()
+            writer.writerows(
+                sorted(rows, key=lambda r: (r["dependent"].lower(), order[id(r)]))
+            )
+
+
 class MetricsStorage:
-    """The `resources/metrics/` files: a `MetricsFile` per source, and the releases"""
+    """The `resources/metrics/` files: the samples, the releases and the dependents"""
 
     def __init__(self, root_path):
         self.metrics_dir = Path(root_path, "metrics")
@@ -373,6 +417,13 @@ class MetricsStorage:
             for source in SOURCES
         }
         self.releases = ReleasesFile(self.metrics_dir / "releases.csv")
+        self.dependents = {
+            section: MetricsFile(source, self.metrics_dir / f"{source.section}.csv")
+            for section, source in DEPENDENTS.items()
+        }
+        self.qiskit_indirect_dependents = IndirectDependentsFile(
+            self.metrics_dir / "qiskit_indirect_dependents.csv"
+        )
 
     @staticmethod
     def today() -> date:
@@ -407,5 +458,5 @@ class MetricsStorage:
 
     def compact(self):
         """Compacts every file, see `MetricsFile.compact`"""
-        for metrics_file in self.files.values():
+        for metrics_file in [*self.files.values(), *self.dependents.values()]:
             metrics_file.compact()

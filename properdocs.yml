@@ -83,6 +83,7 @@ nav:
     - pip-installable repo: pip-source/
     - in crates.io: crates/
     - cargo-installable repo: cargo-source/
+    - Qiskit dependents: qiskit-dependents.md
   - Check ups: checkups.md
   - Classifications: classifications.md
   - Badges: badges.md

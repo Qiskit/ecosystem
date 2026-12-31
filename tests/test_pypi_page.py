@@ -14,7 +14,6 @@
 
 import shutil
 import tempfile
-from datetime import date
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
@@ -193,15 +192,34 @@ class TestThePypiPage(PypiPageTestCase):
 class TestTheOverTimeSection(PypiPageTestCase):
     """The time graphs of a package page"""
 
-    def test_the_repository_dependents_are_charted_too(self):
-        """GitHub counts them per repository, so the package page shows the project's"""
-        page = self.page()
-        for month, repositories in ((1, 3), (2, 4), (3, 6)):
-            github = GitHubData(
-                owner=OWNER, repo=REPO, total_dependent_repositories=repositories
-            )
-            member = Member(name="Banana", uuid=UUID, github=github)
-            ProjectPage.metrics.record(
-                page.project.name_id, member, date(2026, month, 1)
-            )
-        self.assertIn('"text":"New GitHub dependents per month"', self.rendered())
+    def sample_dependents(self, month, direct, indirect):
+        """deps.dev's counts of the package, as `ci update_dependents` appends them"""
+        ProjectPage.metrics.dependents["pypi"].append(
+            [
+                {
+                    "date": f"2026-{month:02d}-01",
+                    "member": self.page().project.name_id,
+                    "package": "banana",
+                    "direct": direct,
+                    "indirect": indirect,
+                }
+            ]
+        )
+
+    def test_the_package_dependents_are_bars_of_both_kinds(self):
+        """deps.dev counts them per package; GitHub's are the project page's"""
+        for month, direct, indirect in ((1, 3, 1), (2, 4, 1), (3, 6, 2)):
+            self.sample_dependents(month, direct, indirect)
+        page = self.rendered()
+        self.assertIn('"text":"New dependent packages per month"', page)
+        self.assertIn('"subtitle":"6 direct and 2 indirect in total"', page)
+        self.assertNotIn("New GitHub dependents per month", page)
+
+    def test_the_card_says_the_latest_counts(self):
+        """Before there are months enough for a bar"""
+        self.sample_dependents(1, 1234, 56)
+        self.assertIn(
+            "**Dependents** 1,234 direct, 56 indirect "
+            "([deps.dev](https://deps.dev/pypi/banana))",
+            self.rendered(),
+        )

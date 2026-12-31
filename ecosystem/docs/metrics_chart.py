@@ -239,6 +239,22 @@ class MonthlyChange(MetricsChart):
             metrics, section, column, member_id, packages, **kwargs
         )
 
+    @classmethod
+    def stacked(cls, metrics_file, rows: list[dict], kinds: dict, **kwargs):
+        """A running total of several kinds, {column: name}, stacked in each bar.
+
+        The subtitle names the totals apart: a sum of repositories and packages, or of
+        direct and indirect dependents, is no number anybody reads.
+        """
+        chart = cls(sampled=metrics_file.months, **kwargs)
+        totals = []
+        for column, name in kinds.items():
+            chart.add(rows, column, name)
+            last = next((int(r[column]) for r in reversed(rows) if r.get(column)), 0)
+            totals.append(f"{last:,} {name}")
+        chart.subtitle = " and ".join(totals) + " in total"
+        return chart
+
     def subtitles(self) -> list[str]:
         """The running total is the subtitle: one number, not a second axis"""
         if self.subtitle or not self.total:

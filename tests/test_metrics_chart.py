@@ -14,6 +14,7 @@
 
 import json
 from unittest import TestCase
+from unittest.mock import Mock
 
 from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
 
@@ -117,6 +118,21 @@ class TestMonthlyChange(TestCase):
     def test_the_total_is_the_subtitle(self):
         """The running total is one number, not a second axis"""
         self.assertEqual(16, self.chart({"2026-01"}).total)
+
+    def test_stacked_kinds_are_totalled_apart(self):
+        """A sum of direct and indirect dependents is no number anybody reads"""
+        rows = [
+            {"date": "2026-01-01", "direct": "3", "indirect": "1"},
+            {"date": "2026-02-01", "direct": "5", "indirect": "2"},
+        ]
+        sampled = Mock(months={"2026-01", "2026-02"})
+        kinds = {"direct": "direct", "indirect": "indirect"}
+        chart = MonthlyChange.stacked(sampled, rows, kinds, title="t", unit="u")
+        self.assertEqual(["5 direct and 2 indirect in total"], chart.subtitles())
+        self.assertEqual(
+            [("direct", 2), ("indirect", 1)],
+            [(p["series"], p["value"]) for p in chart.points],
+        )
 
     def test_bars_by_month(self):
         """A bar per month, on a month axis"""

@@ -21,7 +21,10 @@ from slugify import slugify
 
 from ecosystem.check import checker_nodeid, parse_exclusions
 from ecosystem.dao import DAO
+from ecosystem.deps_dev import DepsDevPackage
+from ecosystem.error_handling import EcosystemError
 from ecosystem.metrics import MetricsStorage
+from ecosystem.qiskit_requirement import QiskitReleases
 from ecosystem.submission_parser import parse_submission_issue
 from ecosystem.error_handling import set_actions_output
 from ecosystem.validation import validate_member
@@ -142,6 +145,80 @@ class CliCI:
                     print("::endgroup::")
             if exit_failed:
                 sys.exit(report.exitcode)
+
+    @staticmethod
+    def update_dependents(
+        resources_dir: str | None = None, every_days: int = 7
+    ) -> None:
+        """Samples deps.dev's dependents of every package, and Qiskit's indirect ones.
+
+        Weekly: a package costs a request per version. A package that could not be
+        fetched gets no row, and Qiskit's paths stay as they were if any failed.
+
+        Args:
+            every_days: do nothing when the newest sample is younger than this, so the
+             daily workflow runs it once a week. 0 always runs.
+        """
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
+        metrics = MetricsStorage(resources_dir)
+        today = MetricsStorage.today()
+        last = metrics.dependents["pypi"].last_sampled()
+        if last and (today - last).days < every_days:
+            print(f"dependents sampled on {last}, next one after {every_days} days")
+            return
+
+        def sample(member_id, section, name):
+            try:
+                counts = DepsDevPackage(section, name).counts()
+            except EcosystemError as error:
+                print(f"::warning::dependents of {name} ({section}): {error}")
+                return
+            metrics.dependents[section].append(
+                [
+                    {
+                        "date": today.isoformat(),
+                        "member": member_id,
+                        "package": name,
+                        "direct": counts.direct,
+                        "indirect": counts.indirect,
+                    }
+                ]
+            )
+
+        for member in DAO(path=resources_dir).get_all():
+            if member.is_alumni:
+                continue
+            for section in metrics.dependents:
+                for package in getattr(member, section, None) or []:
+                    sample(member.name_id, section, package.package_name)
+        sample(QiskitReleases.MEMBER, "pypi", QiskitReleases.PACKAGE)
+        metrics.compact()
+        CliCI._qiskit_indirect_dependents(metrics)
+
+    @staticmethod
+    def _qiskit_indirect_dependents(metrics: MetricsStorage):
+        """Rewrites `qiskit_indirect_dependents.csv`, or leaves it if anything failed"""
+        qiskit = DepsDevPackage("pypi", QiskitReleases.PACKAGE)
+        rows = []
+        try:
+            for name, version in sorted(qiskit.indirect_dependents().items()):
+                qiskit_version, paths = qiskit.paths_from(name, version)
+                rows += [
+                    {
+                        "dependent": name,
+                        "version": version,
+                        "qiskit_version": qiskit_version,
+                        "path": str(path),
+                    }
+                    for path in paths
+                ]
+        except EcosystemError as error:
+            print(f"::warning::Qiskit's indirect dependents stay as they were: {error}")
+            return
+        metrics.qiskit_indirect_dependents.write(rows)
 
     @staticmethod
     def update_member_data(

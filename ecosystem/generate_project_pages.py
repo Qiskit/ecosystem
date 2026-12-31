@@ -30,6 +30,7 @@ from ecosystem.docs.crates_page import CratesPage
 from ecosystem.docs.pip_source_page import PipSourcePage
 from ecosystem.docs.project_page import ProjectPage
 from ecosystem.docs.pypi_page import PypiPage
+from ecosystem.docs.qiskit_dependents_page import QiskitDependentsPage
 
 project_nav = mkdocs_gen_files.Nav()
 pypi_nav = mkdocs_gen_files.Nav()
@@ -51,6 +52,7 @@ PROJECT_FIELDS = [
 ]
 PACKAGE_FIELDS = ["name", "status", "maturity"]
 
+pypi_nav_names = []
 active_projects = []
 active_pypi = []
 active_pip_source = []
@@ -76,6 +78,7 @@ for project in CliMembers().dao.get_all(sort_key=lambda x: x.name_id):
             pypi_page = PypiPage(package, project, f"pypi/{package.package_name}.md")
             pypi_page.write_page()
             pypi_nav[package.package_name] = f"{package.package_name}.md"
+            pypi_nav_names.append(package.package_name)
             if not project.is_alumni:
                 active_pypi.append(
                     {
@@ -119,6 +122,8 @@ for project in CliMembers().dao.get_all(sort_key=lambda x: x.name_id):
                         "maturity": project.maturity,
                     }
                 )
+
+QiskitDependentsPage(ProjectPage.metrics, set(pypi_nav_names)).write_page()
 
 with mkdocs_gen_files.open("p/SUMMARY.md", "w") as nav_file:
     nav_file.writelines(project_nav.build_literate_nav())
