@@ -246,7 +246,15 @@ class GitHubData(JsonSerializable):
                     parser=parse_github_dependants,
                 )
             except EcosystemError:
-                logger.warning("json_dependants could not be updated")
+                # a sum without this package is a smaller number, not an unknown one
+                logger.warning(
+                    "dependents of %s/%s (%s) could not be fetched, the stored totals stay",
+                    self.owner,
+                    self.repo,
+                    package,
+                )
+                self._json_dependants = {}
+                break
         if gh_token:
             self._json_branches = self._fetch_branches(gh_token)
 
@@ -336,19 +344,25 @@ class GitHubData(JsonSerializable):
             return self.contributors_sidebar_data()["estimated_contributors"]
         return self._kwargs.get("estimated_contributors")
 
+    def _total_dependents(self, kind: str):
+        """The sum over the packages, or the stored total when a package has no count.
+
+        A count the page did not give is unknown, not zero.
+        """
+        dependants = self.dependants()
+        if dependants and all(kind in counts for counts in dependants.values()):
+            return sum(counts[kind] for counts in dependants.values())
+        return self._kwargs.get(f"total_dependent_{kind}")
+
     @property
     def total_dependent_repositories(self):
         """Sum of repository dependants"""
-        if self.dependants():
-            return sum(r.get("repositories", 0) for r in self.dependants().values())
-        return self._kwargs.get("total_dependent_repositories")
+        return self._total_dependents("repositories")
 
     @property
     def total_dependent_packages(self):
         """Sum of package dependants"""
-        if self.dependants():
-            return sum(r.get("packages", 0) for r in self.dependants().values())
-        return self._kwargs.get("total_dependent_packages")
+        return self._total_dependents("packages")
 
     @property
     def last_commit(self):

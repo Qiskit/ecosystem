@@ -409,7 +409,7 @@ def parse_github_dependants(html_text):
         ret["repositories"] = rep_stat
 
     pkg_raw_texts = soup.find_all(text=re.compile(r"( Packages| Package)\s*$"))
-    if len(rep_raw_texts) != 1:
+    if not pkg_raw_texts:
         raise EcosystemError("BeautifulSoup had problems finding the package DOM node")
     pkg_stat = raw_texts_to_int(pkg_raw_texts[0])
     if pkg_stat is not None:

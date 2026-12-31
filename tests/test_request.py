@@ -543,6 +543,11 @@ class TestParseGithubDependants(TestCase):
         with self.assertRaises(EcosystemError):
             parse_github_dependants(self.counters(packages=["56 Packages"]))
 
+    def test_no_packages_counter(self):
+        """Tests that a missing packages counter is an error, not an IndexError"""
+        with self.assertRaises(EcosystemError):
+            parse_github_dependants(self.counters(["1 Repository"]))
+
     def test_duplicated_repositories_counter(self):
         """Tests that two repositories counters are an error"""
         html = self.counters(["1 Repository", "2 Repositories"], ["56 Packages"])
