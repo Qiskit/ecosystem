@@ -42,4 +42,5 @@ highest_supported_qiskit_version = "LATEST"
 since = 2026-11-11
 details = "The qiskit requirement in the mapomatic release on PyPI allows a not-yet-released major version of Qiskit"
 subtest = "pypi:mapomatic"
+discussion = "https://github.com/qiskit-community/mapomatic/issues/82"
 importance = "RECOMMENDATION"
