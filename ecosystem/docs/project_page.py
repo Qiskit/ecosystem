@@ -108,12 +108,7 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                     unit="new stars",
                 )
             )
-            rows = self.metrics.files["github"].series(member_id)
-            charts.append(
-                MetricsChart(title="GitHub dependents", unit="dependents")
-                .add(rows, "dependent_repositories", "repositories")
-                .add(rows, "dependent_packages", "packages")
-            )
+            charts.append(self.dependents_chart())
         for chart_class, section, column, title, unit in self.REGISTRY_CHARTS:
             packages = [p.package_name for p in getattr(self.project, section) or []]
             if packages:
@@ -129,6 +124,33 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                     )
                 )
         return [chart for chart in charts if not chart.is_empty]
+
+    def dependents_chart(self) -> MonthlyChange:
+        """What the GitHub dependents grew each month, repositories and packages stacked.
+
+        A current count like the stars, so bars too. The subtitle names the two totals
+        apart: a sum of repositories and packages is no number anybody reads.
+        """
+        github = self.metrics.files["github"]
+        rows = github.series(self.project.name_id)
+        chart = (
+            MonthlyChange(
+                title="New GitHub dependents per month",
+                unit="new dependents",
+                sampled=github.months,
+            )
+            .add(rows, "dependent_repositories", "repositories")
+            .add(rows, "dependent_packages", "packages")
+        )
+        latest = {
+            column: next((int(r[column]) for r in reversed(rows) if r.get(column)), 0)
+            for column in ("dependent_repositories", "dependent_packages")
+        }
+        chart.subtitle = (
+            f"{latest['dependent_repositories']:,} repositories and "
+            f"{latest['dependent_packages']:,} packages in total"
+        )
+        return chart
 
     def over_time(self):
         """Over time section: the charts, side by side"""

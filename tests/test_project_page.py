@@ -788,17 +788,18 @@ class TestTheOverTimeSection(ProjectPageTestCase):
         """Most of the history is stars only, and a new member has none at all"""
         self.assertNotIn("Over time", self.rendered(pypi=[banana_on_pypi()]))
 
-    def test_the_dependents_are_a_line_each_kind(self):
-        """Repositories and packages, in one chart"""
-        for day, (repositories, packages) in ((1, (3, 1)), (2, (4, 1))):
+    def test_the_dependents_are_bars_of_both_kinds(self):
+        """Repositories and packages stacked, each total named in the subtitle"""
+        for month, (repositories, packages) in ((1, (3, 1)), (2, (4, 1)), (3, (6, 2))):
             github = GitHubData(
                 owner=OWNER,
                 repo=REPO,
                 total_dependent_repositories=repositories,
                 total_dependent_packages=packages,
             )
-            self.sample(date(2026, 1, day), github=github)
+            self.sample(date(2026, month, 1), github=github)
         page = self.rendered()
-        self.assertIn('"text":"GitHub dependents"', page)
+        self.assertIn('"text":"New GitHub dependents per month"', page)
+        self.assertIn('"subtitle":"6 repositories and 2 packages in total"', page)
         self.assertIn('"series":"repositories"', page)
         self.assertIn('"series":"packages"', page)

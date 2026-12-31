@@ -60,6 +60,9 @@ class PypiPage(ProjectPage):
                 ("last_180_days_downloads", "Downloads, last 180 days"),
             )
         ]
+        if self.project.github:
+            # GitHub counts dependents per repository, so this is the project's
+            charts.append(self.dependents_chart())
         return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
