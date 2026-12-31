@@ -16,6 +16,7 @@ import shutil
 import tempfile
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import TestCase
 
 from ecosystem.dao import DAO
@@ -72,11 +73,11 @@ class TestRows(TestCase):
         )
 
     def test_a_package_is_a_row_of_its_own(self):
-        """Keyed by its name, with the days since its release"""
+        """Keyed by its name"""
         [row] = PYPI.rows("banana_1", member_dict(), DAY)
         self.assertEqual("banana", row["package"])
         self.assertEqual(1000, row["last_month_downloads"])
-        self.assertEqual(28, row["days_since_last_release"])
+        self.assertNotIn("days_since_last_release", row)
 
     def test_a_section_with_nothing_to_sample_has_no_row(self):
         """A row of empty cells says nothing a missing row would not"""
@@ -151,6 +152,24 @@ class TestStorage(TestCase):
         self.assertFalse(self.storage.files["github"].path.exists())
         self.assertTrue(self.storage.files["pypi"].path.exists())
 
+    def test_an_old_header_is_rewritten_before_appending(self):
+        """A column removed since: the new rows would land under the wrong names"""
+        pypi = self.path / "metrics" / "pypi.csv"
+        pypi.parent.mkdir()
+        pypi.write_text(
+            "date,member,package,last_month_downloads,last_180_days_downloads,"
+            "days_since_last_release\n2026-12-01,banana_1,banana,1,2,3\n"
+        )
+        self.storage.record("banana_1", member_dict(), DAY, sections={"pypi"})
+        self.assertEqual(
+            [
+                "date,member,package,last_month_downloads,last_180_days_downloads",
+                "2026-12-01,banana_1,banana,1,2",
+                "2026-12-29,banana_1,banana,1000,",
+            ],
+            pypi.read_text().splitlines(),
+        )
+
     def test_compact_keeps_the_last_row_of_a_day_sorted(self):
         """A re-run on the same day replaces the earlier sample"""
         self.append(date(2026, 12, 2), stars=2)
@@ -166,6 +185,57 @@ class TestStorage(TestCase):
                 "2026-12-02,banana_1,3,,,,",
             ],
             lines,
+        )
+
+
+class TestReleases(TestCase):
+    """`releases.csv`, the list of releases each package has"""
+
+    def setUp(self) -> None:
+        self.path = Path(tempfile.mkdtemp())
+        self.storage = MetricsStorage(self.path)
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.path)
+
+    @staticmethod
+    def member(releases):
+        """A fetched member, as far as `record` reads it"""
+        package = SimpleNamespace(package_name="banana", releases=releases)
+        return SimpleNamespace(github=None, pypi=[package])
+
+    def test_the_fetched_releases_are_recorded(self):
+        """Oldest first, as the dates the registry gives"""
+        releases = {"1.0": date(2026, 1, 2), "0.9": date(2025, 12, 1)}
+        self.storage.record("banana_1", self.member(releases), DAY)
+        self.assertEqual(
+            [
+                {"version": "0.9", "date": "2025-12-01"},
+                {"version": "1.0", "date": "2026-01-02"},
+            ],
+            self.storage.releases.releases("banana_1", "pypi", "banana"),
+        )
+
+    def test_a_package_is_replaced_and_the_others_kept(self):
+        """The registry lists them all every time, so the last list is the list"""
+        self.storage.releases.record("other_1", "pypi", "other", {"2.0": "2026-01-01"})
+        self.storage.record("banana_1", self.member({"1.0": date(2026, 1, 2)}), DAY)
+        self.storage.record("banana_1", self.member({"1.1": date(2026, 2, 2)}), DAY)
+        self.assertEqual(
+            [
+                "member,source,package,version,date",
+                "banana_1,pypi,banana,1.1,2026-02-02",
+                "other_1,pypi,other,2.0,2026-01-01",
+            ],
+            self.storage.releases.path.read_text().splitlines(),
+        )
+
+    def test_a_section_not_fetched_has_no_releases(self):
+        """A TOML dict has none, and it does not empty what the file has"""
+        self.storage.record("banana_1", self.member({"1.0": date(2026, 1, 2)}), DAY)
+        self.storage.record("banana_1", member_dict(), DAY)
+        self.assertEqual(
+            1, len(self.storage.releases.releases("banana_1", "pypi", "banana"))
         )
 
 

@@ -12,11 +12,18 @@
 
 """Tests for the per-package pages in docs/pypi/"""
 
+import shutil
+import tempfile
+from datetime import date
+from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 
 from ecosystem.docs.pypi_page import PypiPage
 from ecosystem.github import GitHubData
+from ecosystem.docs.project_page import ProjectPage
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
 from ecosystem.pypi import PyPIData
 from ecosystem.qiskit_requirement import QiskitRequirement
 
@@ -26,7 +33,17 @@ UUID = "banana00-0000-0000-0000-000000000000"
 
 
 class PypiPageTestCase(TestCase):
-    """A page about one published distribution, rendered from stored values only"""
+    """A page about one published distribution, rendered from stored values only.
+
+    The metrics are an empty temporary directory, not `resources/metrics/`.
+    """
+
+    def setUp(self) -> None:
+        self.metrics_dir = Path(tempfile.mkdtemp())
+        patcher = patch.object(ProjectPage, "metrics", MetricsStorage(self.metrics_dir))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.addCleanup(shutil.rmtree, self.metrics_dir)
 
     @staticmethod
     def package(**kwargs):
@@ -171,3 +188,20 @@ class TestThePypiPage(PypiPageTestCase):
     def test_the_front_matter_is_the_status_of_the_project(self):
         """The package has no status of its own; it is as retired as its project is"""
         self.assertIn("icon: material/account-remove", self.rendered(status="Alumni"))
+
+
+class TestTheOverTimeSection(PypiPageTestCase):
+    """The time graphs of a package page"""
+
+    def test_the_repository_dependents_are_charted_too(self):
+        """GitHub counts them per repository, so the package page shows the project's"""
+        page = self.page()
+        for month, repositories in ((1, 3), (2, 4), (3, 6)):
+            github = GitHubData(
+                owner=OWNER, repo=REPO, total_dependent_repositories=repositories
+            )
+            member = Member(name="Banana", uuid=UUID, github=github)
+            ProjectPage.metrics.record(
+                page.project.name_id, member, date(2026, month, 1)
+            )
+        self.assertIn('"text":"New GitHub dependents per month"', self.rendered())

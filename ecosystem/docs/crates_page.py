@@ -18,6 +18,7 @@ reader who arrived looking for the crate lands on something about the crate rath
 the project that happens to publish it.
 """
 
+from ecosystem.docs.metrics_chart import MonthlyChange
 from ecosystem.docs import command_block
 from ecosystem.docs.card import ProjectSummaryCard, CratesPackageCard
 from .project_page import ProjectPage
@@ -38,7 +39,21 @@ class CratesPage(ProjectPage):
         lines += self.title(self.crate.package_name) + [""]
         lines += self.description() + [""]
         lines += self.general_summary()
+        lines += self.over_time()
         return lines
+
+    def charts(self):
+        """The time graph of this crate, out of `metrics/crates.csv`"""
+        chart = MonthlyChange.from_metrics(
+            self.metrics,
+            "crates",
+            "total_downloads",
+            self.project.name_id,
+            [self.crate.package_name],
+            title="Downloads per month",
+            unit="downloads",
+        )
+        return [] if chart.is_empty else [chart]
 
     def general_summary(self):
         return (
