@@ -10,7 +10,7 @@ documentation = "https://dvgyl.github.io/noisevault/docs/"
 packages = ["https://pypi.org/project/noisevault"]
 uuid = "c982626e-988e-4c26-8ad1-d9ab86e0cf65"
 maturity = "experimental"
-status = "Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/dvgyl/noisevault"
@@ -81,3 +81,27 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
+
+[[checks.Q03]]
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra all) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra all)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra dev) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra dev)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra ibm) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra ibm)"
+importance = "RECOMMENDATION"
+
+[[checks.Q03]]
+since = 2026-12-31
+details = "The qiskit requirement in the noisevault release on PyPI (extra qiskit) allows a not-yet-released major version of Qiskit"
+subtest = "pypi:noisevault (extra qiskit)"
+importance = "RECOMMENDATION"

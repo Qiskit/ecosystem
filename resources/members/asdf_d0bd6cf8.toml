@@ -7,7 +7,7 @@ category = "Converter"
 packages = ["https://pypi.org/project/asdf-qiskit/"]
 uuid = "d0bd6cf8-23f7-49bd-a12f-85a8e5a81dba"
 maturity = "experimental"
-status = "Early Project"
+status = "Under revision"
 
 [github]
 url = "https://github.com/conradhaupt/asdf-qiskit"
@@ -39,6 +39,11 @@ compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
 highest_supported_qiskit_release_date = 2026-12-03
 highest_supported_qiskit_version = "2.6.3"
+
+[[checks.G12]]
+since = 2026-12-31
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/conradhaupt/asdf-qiskit/issues/2, waiting for a release with the fix"
