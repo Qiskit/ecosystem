@@ -557,7 +557,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             )
             self.assertEqual(
                 ("1.2.0", date(2024, 5, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_highest_supported_version_skips_release_candidates(self):
@@ -574,7 +577,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         ):
             self.assertEqual(
                 ("2.1.0", date(2025, 5, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_a_requirement_asking_for_a_prerelease_still_gets_one(self):
@@ -590,7 +596,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         ):
             self.assertEqual(
                 ("2.2.0rc1", date(2025, 8, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_a_serialized_section_still_resolves_fresh_once_fetched(self):
@@ -602,7 +611,6 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             "banana-compiler",
             requires_qiskit=">=2.4,<3",
             highest_supported_qiskit_version="2.4.2",
-            highest_supported_qiskit_release_date=date(2026, 4, 24),
         )
         qiskit_versions = {
             "2.4.2": {"upload_at": date(2026, 4, 24)},
@@ -621,7 +629,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             )
             self.assertEqual(
                 ("2.6.0", date(2026, 10, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
             self.assertEqual(
                 "2.6.0", pypi_data.to_dict()["highest_supported_qiskit_version"]
@@ -634,10 +645,9 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         self.assertIsNone(pypi_data.compatible_with_qiskit(1))
         self.assertIsNone(pypi_data.highest_supported_qiskit_version)
         self.assertIsNone(pypi_data.highest_supported_qiskit_release_date)
-        self.assertIsNone(pypi_data.highest_supported_qiskit_version_and_release_date)
 
     def test_highest_supported_version_returns_none_without_matching_version(self):
-        """No supported release yields no highest supported version/date tuple."""
+        """No supported release yields no highest supported version, nor a date."""
         pypi_data = PyPIData("banana-compiler", requires_qiskit=">=3")
         qiskit_versions = {
             "1.0.0": {"upload_at": date(2024, 1, 1)},
@@ -647,9 +657,8 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         with patch.object(
             PyPIData, "all_qiskit_versions", return_value=qiskit_versions
         ):
-            self.assertIsNone(
-                pypi_data.highest_supported_qiskit_version_and_release_date
-            )
+            self.assertIsNone(pypi_data.highest_supported_qiskit_version)
+            self.assertIsNone(pypi_data.highest_supported_qiskit_release_date)
 
     def test_all_qiskit_versions_loads_the_releases_file(self):
         """Qiskit's rows of `metrics/releases.csv`, the ones with no member"""

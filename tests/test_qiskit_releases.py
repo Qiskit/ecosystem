@@ -60,39 +60,40 @@ class TestTheKeyword(QiskitReleasesTestCase):
     """`compress` and `expand`, on member dicts"""
 
     @staticmethod
-    def section(version, day="2026-11-01"):
-        """A PyPI section as `to_dict` gives it"""
-        return {
+    def section(version, day=None):
+        """A PyPI section as `to_dict` gives it, the release date included"""
+        section = {
             "package_name": "banana",
             "requires_qiskit": ">=2",
             "highest_supported_qiskit_version": version,
-            "highest_supported_qiskit_release_date": date.fromisoformat(day),
         }
+        if day:
+            section["highest_supported_qiskit_release_date"] = date.fromisoformat(day)
+        return section
 
     def test_the_latest_final_release(self):
         """A release candidate is not the latest"""
         self.assertEqual("2.6.0", QiskitReleases.latest())
 
-    def test_the_latest_is_a_keyword_without_a_date(self):
-        """The date is the same fact"""
-        member = QiskitReleases.compress({"pypi": [self.section("2.6.0")]})
-        self.assertEqual(
-            {"package_name": "banana", "requires_qiskit": ">=2"}
-            | {"highest_supported_qiskit_version": "LATEST"},
-            member["pypi"][0],
+    def test_the_latest_is_a_keyword(self):
+        """Without a date, as every version"""
+        member = QiskitReleases.compress(
+            {"pypi": [self.section("2.6.0", "2026-11-01")]}
         )
+        self.assertEqual(self.section("LATEST"), member["pypi"][0])
 
-    def test_an_older_version_stays(self):
-        """It is the one value that says something about the member"""
-        section = self.section("2.5.0", "2026-08-01")
-        member = QiskitReleases.compress({"pypi": [dict(section)]})
-        self.assertEqual(section, member["pypi"][0])
+    def test_an_older_version_stays_without_its_date(self):
+        """The version is the one value that says something about the member; the date
+        is a lookup of it, so no member file stores one"""
+        member = QiskitReleases.compress(
+            {"pypi": [self.section("2.5.0", "2026-08-01")]}
+        )
+        self.assertEqual(self.section("2.5.0"), member["pypi"][0])
 
     def test_a_nested_requirement_too(self):
         """`[[pypi.requires]]` resolves its own specifier"""
         requirement = {"specifier": ">=2", "extra": "qiskit"} | {
             "highest_supported_qiskit_version": "2.6.0",
-            "highest_supported_qiskit_release_date": date(2026, 11, 1),
         }
         member = QiskitReleases.compress({"pypi": [{"requires": [requirement]}]})
         self.assertEqual(
@@ -101,7 +102,7 @@ class TestTheKeyword(QiskitReleasesTestCase):
         )
 
     def test_expand_leaves_it_to_the_resolution(self):
-        """Without the two fields, the section resolves against the releases"""
+        """Without the version, the section resolves against the releases"""
         member = QiskitReleases.expand({"pypi": [self.section("LATEST")]})
         self.assertEqual(
             {"package_name": "banana", "requires_qiskit": ">=2"}, member["pypi"][0]
@@ -110,8 +111,10 @@ class TestTheKeyword(QiskitReleasesTestCase):
     def test_without_qiskit_releases_nothing_is_compressed(self):
         """A resources directory with no table writes what it has"""
         (self.path / "metrics" / "releases.csv").unlink()
-        member = QiskitReleases.compress({"pypi": [self.section("2.6.0")]})
-        self.assertEqual("2.6.0", member["pypi"][0]["highest_supported_qiskit_version"])
+        member = QiskitReleases.compress(
+            {"pypi": [self.section("2.6.0", "2026-11-01")]}
+        )
+        self.assertEqual(self.section("2.6.0"), member["pypi"][0])
 
 
 class TestTheMemberFile(QiskitReleasesTestCase):
@@ -167,3 +170,8 @@ class TestTheMemberFile(QiskitReleasesTestCase):
         self.assertEqual("2.6.0", read.pypi[0].highest_supported_qiskit_version)
         self.dao.write(read)
         self.assertIn('highest_supported_qiskit_version = "2.6.0"', self.written(read))
+        self.assertNotIn("highest_supported_qiskit_release_date", self.written(read))
+        [read] = self.dao.get_all()
+        self.assertEqual(
+            date(2026, 11, 1), read.pypi[0].highest_supported_qiskit_release_date
+        )

@@ -15,6 +15,7 @@ them. Next to them, `releases.csv` lists every release of each PyPI package and 
 as its registry does, and Qiskit's own (the rows with no member).
 
 `highest_supported_qiskit_version = "LATEST"` in a member file means the newest Qiskit
-release, with no `highest_supported_qiskit_release_date`: the version and date are read
-from Qiskit's rows in `releases.csv`, so a Qiskit release does not rewrite every member
-file. A package that supports less than the newest release keeps the version.
+release, read from Qiskit's rows in `releases.csv`, so a Qiskit release does not rewrite
+every member file. A package that supports less than the newest release keeps the
+version. Its release date is not stored: it is looked up from the version, and
+`members.json` still has it.

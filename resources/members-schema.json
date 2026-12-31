@@ -225,9 +225,6 @@
           "compatible_with_qiskit_v2": {
             "type": "boolean"
           },
-          "highest_supported_qiskit_release_date": {
-            "type": "string"
-          },
           "highest_supported_qiskit_version": {
             "type": "string",
             "description": "A Qiskit version, or LATEST for the newest Qiskit release"
@@ -277,10 +274,6 @@
                 },
                 "compatible_with_qiskit_v2": {
                   "type": "boolean"
-                },
-                "highest_supported_qiskit_release_date": {
-                  "type": "string",
-                  "format": "date"
                 },
                 "highest_supported_qiskit_version": {
                   "type": "string",
@@ -483,10 +476,6 @@
           "compatible_with_qiskit_v2": {
             "type": "boolean"
           },
-          "highest_supported_qiskit_release_date": {
-            "type": "string",
-            "format": "date"
-          },
           "highest_supported_qiskit_version": {
             "type": "string",
             "description": "A Qiskit version, or LATEST for the newest Qiskit release"
@@ -547,10 +536,6 @@
                 "compatible_with_qiskit_v2": {
                   "type": "boolean"
                 },
-                "highest_supported_qiskit_release_date": {
-                  "type": "string",
-                  "format": "date"
-                },
                 "highest_supported_qiskit_version": {
                   "type": "string",
                   "description": "A Qiskit version, or LATEST for the newest Qiskit release"
@@ -592,10 +577,6 @@
           },
           "compatible_with_qiskit_v2": {
             "type": "boolean"
-          },
-          "highest_supported_qiskit_release_date": {
-            "type": "string",
-            "format": "date"
           },
           "highest_supported_qiskit_version": {
             "type": "string",

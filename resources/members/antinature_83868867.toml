@@ -47,7 +47,6 @@ specifier = "==1.4.2"
 extra = "qiskit"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = false
-highest_supported_qiskit_release_date = 2025-03-14
 highest_supported_qiskit_version = "1.4.2"
 
 [[pypi.requires]]
@@ -55,7 +54,6 @@ specifier = "==1.4.2"
 extra = "all"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = false
-highest_supported_qiskit_release_date = 2025-03-14
 highest_supported_qiskit_version = "1.4.2"
 
 [[checks.G07]]

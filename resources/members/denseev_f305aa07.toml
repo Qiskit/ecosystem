@@ -40,7 +40,6 @@ maintainers = ["https://pypi.org/user/atlytle/"]
 requires_qiskit = "<0.43.0"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = false
-highest_supported_qiskit_release_date = 2023-03-21
 highest_supported_qiskit_version = "0.42.1"
 
 [[checks.G07]]
