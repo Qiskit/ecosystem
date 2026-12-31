@@ -15,7 +15,7 @@
 import json
 from unittest import TestCase
 
-from ecosystem.docs.metrics_chart import MetricsChart
+from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
 
 ROWS = [
     {"date": "2026-01-01", "member": "banana_1", "stars": "1"},
@@ -69,3 +69,53 @@ class TestMetricsChart(TestCase):
         """A repository nobody depends on has no dependents chart"""
         zeros = [{"date": f"2026-01-0{d}", "stars": "0"} for d in (1, 2, 3)]
         self.assertTrue(MetricsChart("t", "u").add(zeros, "stars").is_empty)
+
+
+class TestMonthlyChange(TestCase):
+    """A running total, as what it grew each month"""
+
+    ROWS = [
+        {"date": "2026-01-10", "stars": "10"},
+        {"date": "2026-01-20", "stars": "12"},
+        {"date": "2026-02-15", "stars": "15"},
+        {"date": "2026-04-02", "stars": "16"},
+    ]
+
+    def chart(self, sampled):
+        """The stars of `ROWS`, with those months sampled in the whole file"""
+        return MonthlyChange("New stars", "new stars", sampled=set(sampled)).add(
+            self.ROWS, "stars"
+        )
+
+    def test_a_bar_is_the_month_end_minus_the_month_before(self):
+        """The first month has no month before it, so no bar"""
+        chart = self.chart({"2026-01", "2026-02", "2026-03", "2026-04"})
+        self.assertEqual(
+            [("2026-02-01", 3), ("2026-03-01", 0), ("2026-04-01", 1)],
+            [(p["date"], p["value"]) for p in chart.points],
+        )
+
+    def test_a_month_without_a_row_of_this_member_kept_its_value(self):
+        """The history has a row only when the value changed, so March is a zero"""
+        chart = self.chart({"2026-01", "2026-02", "2026-03", "2026-04"})
+        self.assertEqual(0, chart.points[1]["value"])
+
+    def test_a_month_nobody_sampled_and_the_one_after_have_no_bar(self):
+        """Their delta would be two months of growth under one month's name"""
+        chart = self.chart({"2026-01", "2026-02", "2026-04"})
+        self.assertEqual(["2026-02-01"], [p["date"] for p in chart.points])
+
+    def test_the_bars_run_to_the_last_month_sampled(self):
+        """A member that stopped changing still gets its zeros up to today"""
+        chart = self.chart({"2026-01", "2026-02", "2026-03", "2026-04", "2026-05"})
+        self.assertEqual(("2026-05-01", 0), tuple(chart.points[-1].values()))
+
+    def test_the_total_is_the_subtitle(self):
+        """The running total is one number, not a second axis"""
+        self.assertEqual(16, self.chart({"2026-01"}).total)
+
+    def test_bars_by_month(self):
+        """A bar per month, on a month axis"""
+        spec = self.chart({"2026-01", "2026-02"}).spec()
+        self.assertEqual("bar", spec["mark"]["type"])
+        self.assertEqual("yearmonth", spec["encoding"]["x"]["timeUnit"])

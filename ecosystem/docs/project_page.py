@@ -28,7 +28,7 @@ from ecosystem.docs.card import (
     pip_install_target,
 )
 from ecosystem.docs.checkup_page import CheckupAssets
-from ecosystem.docs.metrics_chart import MetricsChart
+from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
 from ecosystem.metrics import MetricsStorage
 
 
@@ -59,20 +59,53 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
         lines += self.qiskit_requirements()
         return lines
 
+    #: (chart, section, column, title, unit) of each registry; a running total is a
+    #: `MonthlyChange`, a rolling window is already a rate and stays a line
+    REGISTRY_CHARTS = (
+        (
+            MetricsChart,
+            "pypi",
+            "last_month_downloads",
+            "PyPI downloads, last month",
+            "downloads",
+        ),
+        (
+            MetricsChart,
+            "pypi",
+            "last_180_days_downloads",
+            "PyPI downloads, last 180 days",
+            "downloads",
+        ),
+        (
+            MonthlyChange,
+            "crates",
+            "total_downloads",
+            "crates.io downloads per month",
+            "downloads",
+        ),
+        (
+            MetricsChart,
+            "julia",
+            "monthly_downloads",
+            "Julia downloads, last month",
+            "downloads",
+        ),
+    )
+
     def charts(self) -> list[MetricsChart]:
         """The time graphs of the project: its repository, then each registry"""
         member_id = self.project.name_id
         charts = []
         if self.project.github:
             charts.append(
-                MetricsChart.from_metrics(
+                MonthlyChange.from_metrics(
                     self.metrics,
                     "github",
                     "stars",
                     member_id,
                     [None],
-                    title="GitHub stars",
-                    unit="stars",
+                    title="New GitHub stars per month",
+                    unit="new stars",
                 )
             )
             rows = self.metrics.files["github"].series(member_id)
@@ -81,21 +114,11 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                 .add(rows, "dependent_repositories", "repositories")
                 .add(rows, "dependent_packages", "packages")
             )
-        for section, column, title, unit in (
-            ("pypi", "last_month_downloads", "PyPI downloads, last month", "downloads"),
-            (
-                "pypi",
-                "last_180_days_downloads",
-                "PyPI downloads, last 180 days",
-                "downloads",
-            ),
-            ("crates", "total_downloads", "crates.io downloads", "all time"),
-            ("julia", "monthly_downloads", "Julia downloads", "last month"),
-        ):
+        for chart_class, section, column, title, unit in self.REGISTRY_CHARTS:
             packages = [p.package_name for p in getattr(self.project, section) or []]
             if packages:
                 charts.append(
-                    MetricsChart.from_metrics(
+                    chart_class.from_metrics(
                         self.metrics,
                         section,
                         column,

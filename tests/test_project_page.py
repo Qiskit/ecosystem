@@ -760,18 +760,19 @@ class TestTheOverTimeSection(ProjectPageTestCase):
         project = self.project(**kwargs)
         ProjectPage.metrics.record(project.name_id, project, on)
 
-    def test_two_samples_are_a_chart(self):
-        """One sample is a dot, not a trend, so it takes two"""
-        self.sample(
-            date(2026, 1, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=1)
-        )
+    def test_two_months_of_growth_are_a_chart(self):
+        """A bar per month after the first, and one bar is not a trend yet"""
+        for month, stars in ((1, 1), (2, 2)):
+            github = GitHubData(owner=OWNER, repo=REPO, stars=stars)
+            self.sample(date(2026, month, 1), github=github)
         self.assertNotIn("Over time", self.rendered())
         self.sample(
-            date(2026, 2, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=2)
+            date(2026, 3, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=5)
         )
         page = self.rendered()
         self.assertIn("### :material-chart-line: Over time", page)
-        self.assertIn('"text":"GitHub stars"', page)
+        self.assertIn('"text":"New GitHub stars per month"', page)
+        self.assertIn('"subtitle":"5 in total"', page)
 
     def test_the_section_comes_after_the_packages(self):
         """The tables say today's numbers, the charts how they got there"""

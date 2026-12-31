@@ -205,6 +205,7 @@ class MetricsFile:
         self._rows = []
         self._latest = {}
         self._series = {}
+        self._months = set()
 
     def read(self) -> list[dict]:
         """All the rows, as strings, in file order"""
@@ -222,8 +223,15 @@ class MetricsFile:
                 self._series.setdefault(ident, []).append(row)
             for rows in self._series.values():
                 rows.sort(key=lambda row: row["date"])
+            self._months = {row["date"][:7] for row in self._rows}
             self._stamp = stamp
         return self._rows
+
+    @property
+    def months(self) -> set[str]:
+        """The months (`YYYY-MM`) with a row of anybody: when the source was sampled"""
+        self.read()
+        return self._months if self.path.exists() else set()
 
     def series(self, member_id: str, package: str | None = None) -> list[dict]:
         """The rows of one member, or of one of its packages, oldest first"""
