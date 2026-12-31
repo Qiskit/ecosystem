@@ -47,8 +47,7 @@ maintainers = ["https://pypi.org/org/qiskit/"]
 requires_qiskit = "<3,>=1.1.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi]]
 package_name = "qiskit-aer-gpu"
@@ -63,8 +62,7 @@ maintainers = ["https://pypi.org/org/qiskit/"]
 requires_qiskit = "<3,>=1.1.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi]]
 package_name = "qiskit-aer-gpu-cu11"
@@ -79,5 +77,4 @@ maintainers = ["https://pypi.org/org/qiskit/"]
 requires_qiskit = "<3,>=1.1.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"

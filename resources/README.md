@@ -12,4 +12,9 @@ the days since the last commit) are not in the TOML files. They are a time serie
 [`metrics`](./metrics), one CSV per source (`github.csv`, `pypi.csv`, `crates.csv`,
 `julia.csv`) with a row per member, package and day. The daily workflow appends to
 them. Next to them, `releases.csv` lists every release of each PyPI package and crate,
-as its registry does.
+as its registry does, and Qiskit's own (the rows with no member).
+
+`highest_supported_qiskit_version = "LATEST"` in a member file means the newest Qiskit
+release, with no `highest_supported_qiskit_release_date`: the version and date are read
+from Qiskit's rows in `releases.csv`, so a Qiskit release does not rewrite every member
+file. A package that supports less than the newest release keeps the version.

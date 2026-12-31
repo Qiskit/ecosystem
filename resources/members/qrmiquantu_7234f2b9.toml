@@ -123,29 +123,25 @@ file = "examples/qiskit_primitives/maestro_local/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[requirements]]
 file = "examples/task_runner/maestro_local/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[requirements]]
 file = "examples/task_runner/oqtopus/requirements.txt"
 requires_qiskit = "<3"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[requirements]]
 file = "examples/task_runner/qpp/requirements.txt"
 requires_qiskit = "<3,>=1.4.2"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"

@@ -229,7 +229,8 @@
             "type": "string"
           },
           "highest_supported_qiskit_version": {
-            "type": "string"
+            "type": "string",
+            "description": "A Qiskit version, or LATEST for the newest Qiskit release"
           },
           "license": {
             "type": "string"
@@ -282,7 +283,8 @@
                   "format": "date"
                 },
                 "highest_supported_qiskit_version": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "A Qiskit version, or LATEST for the newest Qiskit release"
                 }
               },
               "required": [
@@ -486,7 +488,8 @@
             "format": "date"
           },
           "highest_supported_qiskit_version": {
-            "type": "string"
+            "type": "string",
+            "description": "A Qiskit version, or LATEST for the newest Qiskit release"
           },
           "build_backend": {
             "type": "string"
@@ -549,7 +552,8 @@
                   "format": "date"
                 },
                 "highest_supported_qiskit_version": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "A Qiskit version, or LATEST for the newest Qiskit release"
                 }
               },
               "required": [
@@ -594,7 +598,8 @@
             "format": "date"
           },
           "highest_supported_qiskit_version": {
-            "type": "string"
+            "type": "string",
+            "description": "A Qiskit version, or LATEST for the newest Qiskit release"
           }
         },
         "required": [

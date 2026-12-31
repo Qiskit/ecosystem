@@ -48,8 +48,7 @@ maintainers = ["https://pypi.org/org/qiskit/", "https://pypi.org/user/Tansito/"]
 requires_qiskit = "<3,>=2.6.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[python]]
 package_name = "qiskit-serverless-gateway"
@@ -58,8 +57,7 @@ requires_python = ">=3.12"
 requires_qiskit = "<3,>=2.6.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 path = "gateway"
 source = ["pyproject.toml", "setup.cfg", "requirements.txt"]
 deferred = []

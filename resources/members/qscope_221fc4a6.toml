@@ -61,24 +61,21 @@ specifier = ">=1.0.0"
 extra = "qiskit"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = ">=1.0.0"
 extra = "all"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[requirements]]
 file = "requirements.txt"
 requires_qiskit = "<3,>=2.0"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[checks.Q03]]
 xfailed = "Waiting for package release. Fixed in main https://github.com/Raunakg2005/qscope/commit/34b8e087ca13a16523055a3a094f1fa0fbca2890"

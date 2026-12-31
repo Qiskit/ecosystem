@@ -29,6 +29,7 @@ from toml import TomlEncoder as TomlEncoderUpstream
 from ecosystem.error_handling import logger, EcosystemError
 from ecosystem.member import Member
 from ecosystem.metrics import MetricsStorage
+from ecosystem.qiskit_requirement import QiskitReleases
 
 
 class TomlEncoder(TomlEncoderUpstream):
@@ -181,7 +182,8 @@ class TomlStorage:
             )
         for path in self.toml_dir.glob(toml_patter):
             try:
-                repo = Member.from_dict(self.metrics.inject(path.stem, toml.load(path)))
+                member_dict = self.metrics.inject(path.stem, toml.load(path))
+                repo = Member.from_dict(QiskitReleases.expand(member_dict))
                 repo._filename = path.stem  # pylint: disable=protected-access
             except TypeError as exc:
                 raise EcosystemError(f"TOML empty? {path}") from exc
@@ -211,7 +213,8 @@ class TomlStorage:
         for submission in members:
             with open(self._name_id_to_path(submission.name_id), "w") as file:
                 # the daily numbers live in `metrics/*.csv`, see `ecosystem.metrics`
-                file.write(dumps(MetricsStorage.strip(submission.to_dict())))
+                member_dict = MetricsStorage.strip(submission.to_dict())
+                file.write(dumps(QiskitReleases.compress(member_dict)))
 
     def __enter__(self) -> dict:
         if self._data is None:

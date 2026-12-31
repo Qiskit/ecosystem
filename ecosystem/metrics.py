@@ -40,7 +40,7 @@ class Column:
     def value(self, section, on: date) -> int | None:
         """This column of a section, an object or a TOML dict, on the date `on`"""
         if self.since:
-            since = self._as_date(self.read(section, self.since))
+            since = self.as_date(self.read(section, self.since))
             return (on - since).days if since else None
         return self._as_int(self.read(section, self.field))
 
@@ -52,7 +52,8 @@ class Column:
         return getattr(section, name, None)
 
     @staticmethod
-    def _as_date(value) -> date | None:
+    def as_date(value) -> date | None:
+        """A date, a datetime or an ISO string, as a date"""
         if value is None or value == "":
             return None
         if isinstance(value, datetime):
@@ -321,6 +322,15 @@ class ReleasesFile:
                     self._releases.setdefault(ident, {})[row["version"]] = row["date"]
             self._stamp = stamp
         return self._releases
+
+    @staticmethod
+    def from_pypi(pypi_json: dict) -> dict:
+        """{version: date of its first upload} out of a PyPI JSON, yanked ones left out"""
+        return {
+            version: Column.as_date(min(f["upload_time"] for f in files))
+            for version, files in (pypi_json or {}).get("releases", {}).items()
+            if files and not all(f.get("yanked") for f in files)
+        }
 
     def releases(self, member_id: str, source: str, package: str) -> list[dict]:
         """[{"version", "date"}] of a package, oldest first"""
