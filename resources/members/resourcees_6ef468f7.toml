@@ -47,4 +47,5 @@ highest_supported_qiskit_version = "LATEST"
 since = 2026-10-30
 details = "The qiskit requirement in the qiskit-resource-estimation manifest in the repository allows a not-yet-released major version of Qiskit"
 subtest = "python:qiskit-resource-estimation"
+discussion = "https://github.com/Qiskit/qiskit-resource-estimation/issues/7"
 importance = "RECOMMENDATION"
