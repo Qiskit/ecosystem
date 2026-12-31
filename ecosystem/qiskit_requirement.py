@@ -19,18 +19,17 @@ package data class that provides `_kwargs`, plus either its own `requires_qiskit
 or the `fetched` and `dependencies` the default one reads.
 """
 
-from os import path
-import json
+import os
+from pathlib import Path
 
 from packaging.requirements import Requirement, InvalidRequirement
 from packaging.specifiers import SpecifierSet
 from packaging.utils import canonicalize_name
 from packaging.version import Version
 
-from jsonpath import findall
-
 from .serializable import JsonSerializable, parse_date
 from .error_handling import EcosystemError, logger
+from .metrics import ReleasesFile
 from .request import request_json
 
 
@@ -67,12 +66,105 @@ def find_requires_qiskit(dependencies, declared_by=None):
     return None
 
 
+class QiskitReleases:
+    """Qiskit's own releases: the rows of `metrics/releases.csv` with no member.
+
+    Tracked in git, so a member file resolves against them with no network. Qiskit is
+    not a member, and a member id is never empty.
+    """
+
+    MEMBER, SOURCE, PACKAGE = "", "pypi", "qiskit"
+    #: what a member file says instead of the newest Qiskit release, see `compress`
+    LATEST = "LATEST"
+    VERSION = "highest_supported_qiskit_version"
+    RELEASE_DATE = "highest_supported_qiskit_release_date"
+
+    _files = {}
+    _fetched = set()
+
+    @classmethod
+    def file(cls) -> ReleasesFile:
+        """`releases.csv` of the resources directory, read once per change on disk"""
+        root = os.getenv("ECOSYSTEM_RESOURCES_DIR") or Path.cwd() / "resources"
+        path = Path(root, "metrics", "releases.csv")
+        return cls._files.setdefault(path, ReleasesFile(path))
+
+    @classmethod
+    def fetch(cls):
+        """Records them from PyPI, once per run: every package of an update asks"""
+        releases_file = cls.file()
+        if releases_file.path in cls._fetched:
+            return
+        releases = ReleasesFile.from_pypi(request_json("pypi.org/pypi/qiskit/json"))
+        if not releases:
+            raise EcosystemError("PyPI lists no Qiskit releases")
+        releases_file.record(cls.MEMBER, cls.SOURCE, cls.PACKAGE, releases)
+        cls._fetched.add(releases_file.path)
+
+    @classmethod
+    def stored(cls) -> dict:
+        """{version: {"upload_at": date}}, as the file has them, maybe none"""
+        rows = cls.file().releases(cls.MEMBER, cls.SOURCE, cls.PACKAGE)
+        return {row["version"]: {"upload_at": parse_date(row["date"])} for row in rows}
+
+    @classmethod
+    def versions(cls) -> dict:
+        """{version: {"upload_at": date}}, from PyPI when the file has none"""
+        if not cls.stored():
+            logger.warning(
+                "no Qiskit releases in %s. Getting them from PyPI.", cls.file().path
+            )
+            cls.fetch()
+        return cls.stored()
+
+    @classmethod
+    def latest(cls) -> str | None:
+        """The newest final release the file has, without fetching"""
+        finals = [v for v in cls.stored() if not Version(v).is_prerelease]
+        return max(finals, key=Version, default=None)
+
+    @classmethod
+    def _sections(cls, value):
+        """Every dict in a member dict that resolves a Qiskit requirement"""
+        if isinstance(value, dict):
+            if cls.VERSION in value:
+                yield value
+            for child in value.values():
+                yield from cls._sections(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from cls._sections(child)
+
+    @classmethod
+    def compress(cls, member_dict: dict) -> dict:
+        """Writes `LATEST`, in place, where the newest Qiskit release is supported.
+
+        Otherwise every Qiskit release rewrites most member files the next day, with
+        nothing about any member. The release date is never written: it is a lookup of
+        the version, kept in `to_dict` only for `members.json`.
+        """
+        latest = cls.latest()
+        for section in cls._sections(member_dict):
+            section.pop(cls.RELEASE_DATE, None)
+            if latest is not None and section[cls.VERSION] == latest:
+                section[cls.VERSION] = cls.LATEST
+        return member_dict
+
+    @classmethod
+    def expand(cls, member_dict: dict) -> dict:
+        """Drops, in place, a `LATEST`, so the section resolves against the releases.
+
+        It resolves the specifier, not the newest release: a `<3` stops at 2.x once
+        Qiskit 3.0 is out, and is written back as that version.
+        """
+        for section in cls._sections(member_dict):
+            if section[cls.VERSION] == cls.LATEST:
+                del section[cls.VERSION]
+        return member_dict
+
+
 class QiskitRequirementMixin:
     """Resolves a `requires_qiskit` specifier against the Qiskit release history."""
-
-    # Subclasses normally set this in __init__; the default keeps the mixin usable
-    # for classes that never fetch.
-    _all_qiskit_versions = None
 
     def _memo(self, name, resolve):
         """`resolve()` once per value per fetch state.
@@ -96,39 +188,10 @@ class QiskitRequirementMixin:
         return memo[name][1]
 
     def all_qiskit_versions(self, force_update=False):
-        """Returns a dictionary with all the Qiskit releases,
-        with version numbers as key and extra data"""
-        dir_path = path.dirname(path.realpath(__file__))
-        all_qiskit_versions_json = path.join(dir_path, "all_qiskit_versions.json")
+        """{version: {"upload_at": date}}, every Qiskit release, see `QiskitReleases`"""
         if force_update:
-            qiskit_json = request_json("pypi.org/pypi/qiskit/json")
-            str_versions = findall("$.releases.~", qiskit_json)
-            self._all_qiskit_versions = {}
-            for str_version in str_versions:
-                str_dates = findall(
-                    f'$.releases["{str_version}"].*.upload_time_iso_8601', qiskit_json
-                )
-                if not str_dates:
-                    raise EcosystemError(f"Qiskit {str_version} has no release?")
-                last_date = max(parse_date(d) for d in str_dates)
-                self._all_qiskit_versions[str_version] = {"upload_at": last_date}
-            with open(all_qiskit_versions_json, "w") as json_file:
-                json.dump(self._all_qiskit_versions, json_file, indent=4, default=str)
-
-        if self._all_qiskit_versions is None:
-            try:
-                with open(all_qiskit_versions_json) as data_file:
-                    versions_dates_dict = json.load(data_file)
-            except FileNotFoundError:
-                logger.warning(
-                    "%s not found. Getting it back fom PyPI.", all_qiskit_versions_json
-                )
-                return self.all_qiskit_versions(force_update=True)
-            self._all_qiskit_versions = {
-                k: {"upload_at": parse_date(v["upload_at"])}
-                for k, v in versions_dates_dict.items()
-            }
-        return self._all_qiskit_versions
+            QiskitReleases.fetch()
+        return QiskitReleases.versions()
 
     @property
     def declared_by(self):
@@ -186,22 +249,23 @@ class QiskitRequirementMixin:
 
     @property
     def highest_supported_qiskit_version(self):
-        """Returns the highest supported Qiskit version"""
-        resolved = self.highest_supported_qiskit_version_and_release_date
-        # None when nothing is required, and also when no release satisfies what is:
-        # `>=99` is a specifier the release history cannot answer yet
-        return resolved[0] if resolved else None
+        """The newest Qiskit release the specifier admits.
+
+        None when nothing is required, and also when no release satisfies what is:
+        `>=99` is a specifier the release history cannot answer yet.
+        """
+        return self._memo("highest_supported", self._resolve_highest_supported)
 
     @property
     def highest_supported_qiskit_release_date(self):
-        """Returns when was released the highest supported Qiskit version"""
-        resolved = self.highest_supported_qiskit_version_and_release_date
-        return parse_date(resolved[1]) if resolved else None
+        """When `highest_supported_qiskit_version` was released, out of `QiskitReleases`.
 
-    @property
-    def highest_supported_qiskit_version_and_release_date(self):
-        """Returns the highest supported Qiskit version and when it was released"""
-        return self._memo("highest_supported", self._resolve_highest_supported)
+        Not stored: it is the same fact as the version.
+        """
+        version = self.highest_supported_qiskit_version
+        if version is None:
+            return None
+        return self.all_qiskit_versions().get(version, {}).get("upload_at")
 
     def _resolve_highest_supported(self):
         """The resolution itself, split out so the property stays one line."""
@@ -212,15 +276,8 @@ class QiskitRequirementMixin:
         # Keyed on `fetched` rather than on whether the release table happens to be loaded:
         # that only ever became true in `update_pypi`, which force-updates the table, so the
         # other updaters re-read a repository and still handed back the stored version.
-        if (
-            not self.fetched
-            and "highest_supported_qiskit_release_date" in self._kwargs
-            and "highest_supported_qiskit_version" in self._kwargs
-        ):
-            return (
-                self._kwargs["highest_supported_qiskit_version"],
-                self._kwargs["highest_supported_qiskit_release_date"],
-            )
+        if not self.fetched and "highest_supported_qiskit_version" in self._kwargs:
+            return self._kwargs["highest_supported_qiskit_version"]
 
         qiskit_specifier = SpecifierSet(self.requires_qiskit)
         prereleases = bool(qiskit_specifier.prereleases)
@@ -229,11 +286,11 @@ class QiskitRequirementMixin:
             key=lambda x: Version(x[0]),
             reverse=True,
         )
-        for qiskit_version, version_data in all_qiskit_versions:
+        for qiskit_version, _ in all_qiskit_versions:
             if not prereleases and Version(qiskit_version).is_prerelease:
                 continue
             if qiskit_specifier.contains(qiskit_version, prereleases=prereleases):
-                return qiskit_version, version_data["upload_at"]
+                return qiskit_version
         return None
 
 
@@ -284,7 +341,6 @@ class QiskitRequirement(QiskitRequirementMixin, JsonSerializable):
         self.environment = environment
         self.via = via
         self._kwargs = kwargs or {}
-        self._all_qiskit_versions = None
 
     def __repr__(self):
         return str(self.to_dict())

@@ -103,7 +103,6 @@ class RequirementsData(GitHubContentsMixin, QiskitRequirementMixin, JsonSerializ
         self.ref = ref
         self._kwargs = kwargs or {}
         self._requirements = None
-        self._all_qiskit_versions = None
 
     def __repr__(self):
         return str(self.to_dict())

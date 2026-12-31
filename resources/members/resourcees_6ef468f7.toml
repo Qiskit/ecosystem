@@ -31,8 +31,7 @@ description = "Estimate FTQC algorithm resources"
 requires_qiskit = ">=2.4"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 build_backend = "setuptools.build_meta"
 source = ["pyproject.toml"]
 deferred = []
@@ -42,8 +41,7 @@ specifier = ">=2.5"
 extra = "tdg"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[checks.Q03]]
 since = 2026-10-30

@@ -55,32 +55,28 @@ specifier = ">=2.1"
 extra = "all"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = ">=2.1"
 extra = "dev"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = ">=2.1"
 extra = "ibm"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = ">=2.1"
 extra = "qiskit"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[checks.Q03]]
 xfailed = "The cap is already in the repository (https://github.com/dvgyl/noisevault/commit/4125b4e48876c01a35f345098eba3d8ed642163a), waiting for a release with the fix"

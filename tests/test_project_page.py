@@ -53,7 +53,6 @@ def banana_on_pypi():
         compatible_with_qiskit_v1=True,
         compatible_with_qiskit_v2=True,
         highest_supported_qiskit_version="2.1.0",
-        highest_supported_qiskit_release_date="2026-06-10",
     )
 
 
@@ -529,7 +528,6 @@ class TestTheQiskitRequirementsTable(ProjectPageTestCase):
             compatible_with_qiskit_v1=True,
             compatible_with_qiskit_v2=True,
             highest_supported_qiskit_version="2.1.0",
-            highest_supported_qiskit_release_date="2026-06-10",
         )
 
     @staticmethod
@@ -541,7 +539,6 @@ class TestTheQiskitRequirementsTable(ProjectPageTestCase):
             compatible_with_qiskit_v1=True,
             compatible_with_qiskit_v2=False,
             highest_supported_qiskit_version="1.4.4",
-            highest_supported_qiskit_release_date="2026-01-14",
         )
 
     def test_there_is_no_section_without_a_requirement(self):
@@ -558,7 +555,7 @@ class TestTheQiskitRequirementsTable(ProjectPageTestCase):
         self.assertIn("PyPI [`banana`](../pypi/banana.md) | `>=1.4,<3` |", section)
         self.assertIn(":material-check-circle-outline:", section)
         self.assertIn(
-            '[2.1.0](https://pypi.org/project/qiskit/2.1.0/ "Released: 2026-06-10")',
+            '[2.1.0](https://pypi.org/project/qiskit/2.1.0/ "Released: 2025-06-19")',
             section,
         )
 

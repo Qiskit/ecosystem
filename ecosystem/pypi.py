@@ -21,6 +21,7 @@ from packaging.utils import canonicalize_name
 from jsonpath import findall
 
 from .license import License
+from .metrics import ReleasesFile
 from .serializable import JsonSerializable, parse_date
 from .error_handling import EcosystemError, logger
 from .qiskit_requirement import QiskitRequirement, QiskitRequirementMixin
@@ -72,7 +73,6 @@ class PyPIData(
         self._pypi_json = None
         self._pypi_simple_json = None
         self._pypistats_json = None
-        self._all_qiskit_versions = None
 
     def __repr__(self):
         return str(self.to_dict())
@@ -185,11 +185,7 @@ class PyPIData(
 
         Empty when the JSON was not fetched: the list lives in `metrics/releases.csv`.
         """
-        return {
-            version: min(parse_date(f["upload_time"]) for f in files)
-            for version, files in self.pypi_json.get("releases", {}).items()
-            if files and not all(f.get("yanked") for f in files)
-        }
+        return ReleasesFile.from_pypi(self.pypi_json)
 
     @property
     def pypi_json(self):
