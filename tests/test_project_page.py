@@ -803,3 +803,28 @@ class TestTheOverTimeSection(ProjectPageTestCase):
         self.assertIn('"subtitle":"6 repositories and 2 packages in total"', page)
         self.assertIn('"series":"repositories"', page)
         self.assertIn('"series":"packages"', page)
+
+    def test_the_contributors_are_bars(self):
+        """A running total, so what it grew each month"""
+        for month, contributors in ((1, 2), (2, 3), (3, 5)):
+            github = GitHubData(
+                owner=OWNER, repo=REPO, estimated_contributors=contributors
+            )
+            self.sample(date(2026, month, 1), github=github)
+        page = self.rendered()
+        self.assertIn('"text":"New GitHub contributors per month"', page)
+        self.assertIn('"subtitle":"5 in total"', page)
+
+    def test_the_releases_of_a_single_package_are_marked(self):
+        """Out of `releases.csv`, within the dates sampled"""
+        for day, downloads in ((1, 10), (9, 20)):
+            package = PyPIData(package_name="banana", last_month_downloads=downloads)
+            self.sample(date(2026, 1, day), pypi=[package])
+        ProjectPage.metrics.releases.record(
+            self.project().name_id,
+            "pypi",
+            "banana",
+            {"0.1": "2025-01-01", "0.2": "2026-01-05"},
+        )
+        page = self.rendered(pypi=[banana_on_pypi()])
+        self.assertIn('"values":[{"version":"0.2","date":"2026-01-05"}]', page)

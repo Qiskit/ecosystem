@@ -15,6 +15,8 @@
 import json
 from dataclasses import dataclass, field
 
+from packaging.version import InvalidVersion, Version
+
 from ecosystem.metrics import MetricsStorage
 
 
@@ -26,9 +28,12 @@ class MetricsChart:
     unit: str
     subtitle: str | None = None
     points: list[dict] = field(default_factory=list)
+    releases: list[dict] = field(default_factory=list)
 
     #: fewer samples than this is a dot, not a trend
     MIN_POINTS = 2
+    #: sections whose packages have a list in `releases.csv`
+    RELEASED = ("pypi", "crates")
 
     def add(self, rows: list[dict], column: str, series: str | None = None):
         """Adds the non-empty `column` of some CSV rows as one series"""
@@ -58,7 +63,35 @@ class MetricsChart:
         for package in packages:
             series = metrics.files[section].series(member_id, package)
             chart.add(series, column, package if len(packages) > 1 else None)
+        if section in cls.RELEASED and len(packages) == 1:
+            # the releases of several packages on one chart are noise, not markers
+            chart.releases = metrics.releases.releases(member_id, section, packages[0])
         return chart
+
+    @staticmethod
+    def is_final(version: str) -> bool:
+        """Not a pre-release or a dev release, which would crowd the markers"""
+        try:
+            parsed = Version(version)
+        except InvalidVersion:
+            return "-" not in version  # a semver pre-release, like a crate's 1.0.0-rc.1
+        return not (parsed.is_prerelease or parsed.is_devrelease)
+
+    def span(self) -> tuple[str, str]:
+        """The first and last date the chart covers"""
+        dates = [point["date"] for point in self.points]
+        return min(dates), max(dates)
+
+    def markers(self) -> list[dict]:
+        """The final releases within the chart's dates"""
+        if not self.points:
+            return []
+        first, last = self.span()
+        return [
+            release
+            for release in self.releases
+            if first <= release["date"] <= last and self.is_final(release["version"])
+        ]
 
     @property
     def is_empty(self) -> bool:
@@ -102,21 +135,75 @@ class MetricsChart:
         ]
         encoding = {
             "x": self.x(),
-            "y": {"field": "value", "type": "quantitative", "title": self.unit},
+            "y": {
+                "field": "value",
+                "type": "quantitative",
+                "title": self.unit,
+                "axis": self.y_axis(),
+            },
             "tooltip": tooltip,
         }
         if multiple:
             encoding["color"] = {"field": "series", "type": "nominal", "title": None}
             tooltip.insert(0, {"field": "series", "type": "nominal", "title": " "})
+        layers = [
+            {"data": {"values": self.points}, "mark": self.mark(), "encoding": encoding}
+        ]
+        subtitles = self.subtitles()
+        markers = self.markers()
+        if markers:
+            subtitles.append("dotted lines are releases")
+            layers += self.release_layers(markers)
         title = {"text": self.title}
-        if self.subtitle:
-            title["subtitle"] = self.subtitle
-        return {
-            "title": title,
-            "data": {"values": self.points},
-            "mark": self.mark(),
-            "encoding": encoding,
+        if subtitles:
+            title["subtitle"] = subtitles[0] if len(subtitles) == 1 else subtitles
+        return {"title": title, "layer": layers}
+
+    #: a scale narrower than this gets a tick at every whole number
+    FEW_TICKS = 10
+
+    def extent(self) -> tuple[int, int]:
+        """The lowest and highest value drawn, and the zero the scale starts at"""
+        values = [point["value"] for point in self.points]
+        return min([0, *values]), max([0, *values])
+
+    def y_axis(self) -> dict:
+        """Counts on a small scale tick at whole numbers, not at half a star.
+
+        Vega-Lite ignores `tickMinStep` here, so the ticks are given.
+        """
+        low, high = self.extent()
+        if high - low > self.FEW_TICKS:
+            return {}
+        return {"values": list(range(low, high + 1)), "format": "d"}
+
+    def subtitles(self) -> list[str]:
+        """The lines under the title"""
+        return [self.subtitle] if self.subtitle else []
+
+    @staticmethod
+    def release_layers(markers: list[dict]) -> list[dict]:
+        """A dotted rule per release, and a wider invisible one to hover it"""
+        encoding = {
+            "x": {"field": "date", "type": "temporal"},
+            "tooltip": [
+                {"field": "version", "type": "nominal", "title": "release"},
+                {"field": "date", "type": "temporal", "title": "date"},
+            ],
         }
+        data = {"values": markers}
+        return [
+            {
+                "data": data,
+                "mark": {"type": "rule", "color": "#888", "strokeDash": [2, 3]},
+                "encoding": encoding,
+            },
+            {
+                "data": data,
+                "mark": {"type": "rule", "strokeWidth": 8, "opacity": 0},
+                "encoding": encoding,
+            },
+        ]
 
     def lines(self) -> list[str]:
         """The `vegalite` fenced block, or nothing when there is no line to draw"""
@@ -152,12 +239,11 @@ class MonthlyChange(MetricsChart):
             metrics, section, column, member_id, packages, **kwargs
         )
 
-    def spec(self) -> dict:
+    def subtitles(self) -> list[str]:
         """The running total is the subtitle: one number, not a second axis"""
-        spec = super().spec()
-        if self.total:
-            spec["title"].setdefault("subtitle", f"{self.total:,} in total")
-        return spec
+        if self.subtitle or not self.total:
+            return super().subtitles()
+        return [f"{self.total:,} in total"]
 
     def add(self, rows: list[dict], column: str, series: str | None = None):
         """Adds the month-to-month change of the non-empty `column` as one series"""
@@ -179,6 +265,19 @@ class MonthlyChange(MetricsChart):
                 self.points.append(point)
             previous = value
         return self
+
+    def span(self) -> tuple[str, str]:
+        """A bar is a whole month, so the last one covers the days to its end"""
+        first, last = super().span()
+        return first, f"{last[:7]}-31"
+
+    def extent(self) -> tuple[int, int]:
+        """The series of a month are stacked, so its bar is their sum"""
+        ups, downs = {0: 0}, {0: 0}
+        for point in self.points:
+            stack = ups if point["value"] > 0 else downs
+            stack[point["date"]] = stack.get(point["date"], 0) + point["value"]
+        return min(downs.values()), max(ups.values())
 
     def _is_whole(self, month: str) -> bool:
         """The month and the one before it were both sampled"""

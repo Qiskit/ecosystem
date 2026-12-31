@@ -177,6 +177,24 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             [conditions(row) for row in pypi_data.requires],
         )
 
+    def test_the_releases_are_the_first_upload_of_each_version(self):
+        """Not a version that has no files left, or only yanked ones"""
+        pypi_data = PyPIData("banana-compiler")
+        self._update_with_pypi_json(
+            pypi_data,
+            {
+                "releases": {
+                    "1.0": [
+                        {"upload_time": "2026-01-03T10:00:00"},
+                        {"upload_time": "2026-01-02T10:00:00"},
+                    ],
+                    "0.9": [{"upload_time": "2025-12-01T10:00:00", "yanked": True}],
+                    "0.8": [],
+                }
+            },
+        )
+        self.assertEqual({"1.0": date(2026, 1, 2)}, pypi_data.releases)
+
     def test_an_unconditional_requirement_is_not_recorded(self):
         """The common case, where the section itself already says it
 

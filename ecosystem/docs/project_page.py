@@ -90,6 +90,13 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
             "Julia downloads, last month",
             "downloads",
         ),
+        (
+            MetricsChart,
+            "julia",
+            "estimated_unique_users",
+            "Julia users, estimated",
+            "users",
+        ),
     )
 
     def charts(self) -> list[MetricsChart]:
@@ -109,6 +116,17 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                 )
             )
             charts.append(self.dependents_chart())
+            charts.append(
+                MonthlyChange.from_metrics(
+                    self.metrics,
+                    "github",
+                    "contributors",
+                    member_id,
+                    [None],
+                    title="New GitHub contributors per month",
+                    unit="new contributors",
+                )
+            )
         for chart_class, section, column, title, unit in self.REGISTRY_CHARTS:
             packages = [p.package_name for p in getattr(self.project, section) or []]
             if packages:
