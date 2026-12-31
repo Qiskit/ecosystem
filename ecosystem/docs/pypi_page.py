@@ -13,6 +13,7 @@
 
 """Pages in https://qiskit.github.io/ecosystem/pypi/<package-name>"""
 
+from ecosystem.docs.metrics_chart import MetricsChart
 from ecosystem.docs import command_block
 from ecosystem.docs.card import (
     ProjectSummaryCard,
@@ -37,9 +38,32 @@ class PypiPage(ProjectPage):
         lines += self.title(self.package.package_name) + [""]
         lines += self.description() + [""]
         lines += self.general_summary()
+        lines += self.over_time()
         lines += qiskit_compatibility(self.package, heading=True)
         # lines += self.checkups()
         return lines
+
+    def charts(self):
+        """The time graphs of this package, out of `metrics/pypi.csv`"""
+        charts = [
+            MetricsChart.from_metrics(
+                self.metrics,
+                "pypi",
+                column,
+                self.project.name_id,
+                [self.package.package_name],
+                title=title,
+                unit="downloads",
+            )
+            for column, title in (
+                ("last_month_downloads", "Downloads, last month"),
+                ("last_180_days_downloads", "Downloads, last 180 days"),
+            )
+        ]
+        if self.project.github:
+            # GitHub counts dependents per repository, so this is the project's
+            charts.append(self.dependents_chart())
+        return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
         return (

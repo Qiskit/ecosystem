@@ -12,7 +12,10 @@
 
 """Tests for the project pages in docs/p/, and the cards they are built from."""
 
-from datetime import timedelta
+import shutil
+import tempfile
+from datetime import date, timedelta
+from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -25,6 +28,7 @@ from ecosystem.docs.project_page import ProjectPage
 from ecosystem.github import GitHubData
 from ecosystem.julia import JuliaData
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
 from ecosystem.python import PythonData
 from ecosystem.pypi import PyPIData
 from ecosystem.qiskit_requirement import QiskitRequirement
@@ -57,8 +61,16 @@ class ProjectPageTestCase(TestCase):
     """A page rendered from a stored member, the way the documentation build does.
 
     Everything these build carries stored values only, so nothing here reaches the
-    network and nothing is written to disk.
+    network. The metrics are an empty temporary directory, not `resources/metrics/`, so a
+    test that wants a time graph writes the samples it needs.
     """
+
+    def setUp(self) -> None:
+        self.metrics_dir = Path(tempfile.mkdtemp())
+        patcher = patch.object(ProjectPage, "metrics", MetricsStorage(self.metrics_dir))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.addCleanup(shutil.rmtree, self.metrics_dir)
 
     @staticmethod
     def project(**kwargs):
@@ -738,3 +750,81 @@ class TestTheBadgeSection(ProjectPageTestCase):
             "[![Qiskit Ecosystem](https://bit.ly/banana)](https://qisk.it/e)", section
         )
         self.assertIn("**Style** `flat`", section)
+
+
+class TestTheOverTimeSection(ProjectPageTestCase):
+    """The time graphs, out of `resources/metrics/*.csv`"""
+
+    def sample(self, on, **kwargs):
+        """Records the member as it is in `kwargs` on the date `on`"""
+        project = self.project(**kwargs)
+        ProjectPage.metrics.record(project.name_id, project, on)
+
+    def test_two_months_of_growth_are_a_chart(self):
+        """A bar per month after the first, and one bar is not a trend yet"""
+        for month, stars in ((1, 1), (2, 2)):
+            github = GitHubData(owner=OWNER, repo=REPO, stars=stars)
+            self.sample(date(2026, month, 1), github=github)
+        self.assertNotIn("Over time", self.rendered())
+        self.sample(
+            date(2026, 3, 1), github=GitHubData(owner=OWNER, repo=REPO, stars=5)
+        )
+        page = self.rendered()
+        self.assertIn("### :material-chart-line: Over time", page)
+        self.assertIn('"text":"New GitHub stars per month"', page)
+        self.assertIn('"subtitle":"5 in total"', page)
+
+    def test_the_section_comes_after_the_packages(self):
+        """The tables say today's numbers, the charts how they got there"""
+        for day, downloads in ((1, 10), (2, 20)):
+            package = PyPIData(package_name="banana", last_month_downloads=downloads)
+            self.sample(date(2026, 1, day), pypi=[package])
+        page = self.rendered(pypi=[banana_on_pypi()])
+        self.assertLess(page.index("Packages"), page.index("Over time"))
+        self.assertLess(page.index("Over time"), page.index("Qiskit requirements"))
+        self.assertIn('"text":"PyPI downloads, last month"', page)
+
+    def test_a_member_without_samples_has_no_section(self):
+        """Most of the history is stars only, and a new member has none at all"""
+        self.assertNotIn("Over time", self.rendered(pypi=[banana_on_pypi()]))
+
+    def test_the_dependents_are_bars_of_both_kinds(self):
+        """Repositories and packages stacked, each total named in the subtitle"""
+        for month, (repositories, packages) in ((1, (3, 1)), (2, (4, 1)), (3, (6, 2))):
+            github = GitHubData(
+                owner=OWNER,
+                repo=REPO,
+                total_dependent_repositories=repositories,
+                total_dependent_packages=packages,
+            )
+            self.sample(date(2026, month, 1), github=github)
+        page = self.rendered()
+        self.assertIn('"text":"New GitHub dependents per month"', page)
+        self.assertIn('"subtitle":"6 repositories and 2 packages in total"', page)
+        self.assertIn('"series":"repositories"', page)
+        self.assertIn('"series":"packages"', page)
+
+    def test_the_contributors_are_bars(self):
+        """A running total, so what it grew each month"""
+        for month, contributors in ((1, 2), (2, 3), (3, 5)):
+            github = GitHubData(
+                owner=OWNER, repo=REPO, estimated_contributors=contributors
+            )
+            self.sample(date(2026, month, 1), github=github)
+        page = self.rendered()
+        self.assertIn('"text":"New GitHub contributors per month"', page)
+        self.assertIn('"subtitle":"5 in total"', page)
+
+    def test_the_releases_of_a_single_package_are_marked(self):
+        """Out of `releases.csv`, within the dates sampled"""
+        for day, downloads in ((1, 10), (9, 20)):
+            package = PyPIData(package_name="banana", last_month_downloads=downloads)
+            self.sample(date(2026, 1, day), pypi=[package])
+        ProjectPage.metrics.releases.record(
+            self.project().name_id,
+            "pypi",
+            "banana",
+            {"0.1": "2025-01-01", "0.2": "2026-01-05"},
+        )
+        page = self.rendered(pypi=[banana_on_pypi()])
+        self.assertIn('"values":[{"version":"0.2","date":"2026-01-05"}]', page)

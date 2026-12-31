@@ -180,6 +180,20 @@ class CratesData(JsonSerializable):
         return {}
 
     @property
+    def releases(self) -> dict:
+        """{version: date}, every release crates.io lists that is not yanked.
+
+        Empty when the JSON was not fetched: the list lives in `metrics/releases.csv`.
+        """
+        return {
+            version["num"]: parse_date(version["created_at"])
+            for version in self.crates_json.get("versions", [])
+            if version.get("num")
+            and version.get("created_at")
+            and not version.get("yanked")
+        }
+
+    @property
     def url(self):
         """The crate page on crates.io, which is a function of the name"""
         if "url" in self._kwargs:

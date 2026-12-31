@@ -180,6 +180,18 @@ class PyPIData(
         )
 
     @property
+    def releases(self) -> dict:
+        """{version: date of its first upload}, every release PyPI lists that is not yanked.
+
+        Empty when the JSON was not fetched: the list lives in `metrics/releases.csv`.
+        """
+        return {
+            version: min(parse_date(f["upload_time"]) for f in files)
+            for version, files in self.pypi_json.get("releases", {}).items()
+            if files and not all(f.get("yanked") for f in files)
+        }
+
+    @property
     def pypi_json(self):
         """if the JSON was not fetch from PyPI, return empty dict"""
         return self._pypi_json or {}
