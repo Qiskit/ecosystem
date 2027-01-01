@@ -1,4 +1,5 @@
 name = "QCLang"
+url = "https://github.com/Asmodeus14/qclang"
 submission_number = 1540
 description = "Quantum programming language that checks function promises by exact simulation at compile time. Compiles to OpenQASM 3."
 contact_info = "singhabhay3145@gmail.com"
@@ -59,5 +60,4 @@ specifier = "<3,>=2.0"
 extra = "qiskit"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
