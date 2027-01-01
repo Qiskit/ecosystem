@@ -1,6 +1,6 @@
 name = "QCLang"
 submission_number = 1540
-description = "Quantum language that checks function promises by exact simulation at compile time. Writes OpenQASM 3 that Qiskit 2 loads."
+description = "Quantum programming language that checks function promises by exact simulation at compile time. Compiles to OpenQASM 3."
 contact_info = "singhabhay3145@gmail.com"
 labels = ["openqasm"]
 interfaces = ["Command-line interface (CLI)", "Web interface"]
