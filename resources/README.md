@@ -15,8 +15,9 @@ them. Next to them, `releases.csv` lists every release of each PyPI package and 
 as its registry does, and Qiskit's own (the rows with no member).
 
 `pypi_dependents.csv` and `crates_dependents.csv` are the packages that depend on each
-package, directly and indirectly, as [deps.dev](https://deps.dev) resolves them. They
-are sampled weekly, and Qiskit's are the rows with no member.
+package, directly and indirectly: as [deps.dev](https://deps.dev) resolves them for PyPI,
+and from crates.io's reverse dependencies for crates. They are sampled weekly, and
+Qiskit's are the rows with no member.
 `qiskit_indirect_dependents.csv` has a row per path from each indirect dependent of
 Qiskit to the Qiskit it resolves to, rewritten on every sample.
 

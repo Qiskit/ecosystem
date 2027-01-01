@@ -57,8 +57,9 @@ class DepsDevPackage:
 
     API = "api.deps.dev/v3/systems"
     WEB = "deps.dev/_/s"
-    #: registry section: deps.dev system
-    SYSTEMS = {"pypi": "pypi", "crates": "cargo"}
+    #: registry section: deps.dev system. Not cargo: its resolver fails most crates, and
+    #: `crates.CratesDependents` asks crates.io instead
+    SYSTEMS = {"pypi": "pypi"}
     #: names the website endpoint lists, at most, for each kind of dependent
     LISTED = 100
     #: paths kept per dependent, shortest first; a big graph has many more

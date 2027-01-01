@@ -195,7 +195,8 @@ SOURCES = (
 )
 
 
-#: deps.dev's dependents of each package, a sample a week (`ecosystem.deps_dev`). No member
+#: The dependents of each package, a sample a week: deps.dev's for PyPI
+#: (`ecosystem.deps_dev`), crates.io's for crates (`crates.CratesDependents`). No member
 #: section has them, so they never reach the TOML; Qiskit is the row with no member
 DEPENDENTS = {
     section: Source(f"{section}_dependents", (Column("direct"), Column("indirect")))

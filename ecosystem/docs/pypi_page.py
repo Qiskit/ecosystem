@@ -60,9 +60,8 @@ class PypiPage(ProjectPage):
                 ("last_180_days_downloads", "Downloads, last 180 days"),
             )
         ]
-        # deps.dev counts this package's dependents; GitHub's are the repository's, on
-        # the project page
-        charts.append(self.deps_dev_chart("pypi", self.package.package_name))
+        # this package's own dependents; GitHub's are the repository's, on the project page
+        charts.append(self.package_dependents_chart("pypi", self.package.package_name))
         return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
@@ -97,7 +96,9 @@ class PypiPage(ProjectPage):
         """Python pacakge"""
         card = PypiPackageCard.from_pypi_data(self.package)
         card.title = None
-        card.body_lines += self.deps_dev_lines("pypi", self.package.package_name)
+        card.body_lines += self.package_dependents_lines(
+            "pypi", self.package.package_name
+        )
         return card.generate()
 
     def project_card(self):

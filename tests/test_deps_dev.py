@@ -23,6 +23,7 @@ from ecosystem.cli.ci import CliCI
 from ecosystem.deps_dev import DependencyPath, Dependents, DepsDevPackage
 from ecosystem.error_handling import EcosystemError
 from ecosystem.metrics import MetricsStorage
+from tests.test_crates import reverse_dependencies
 
 
 def listed(*names, version="1.0"):
@@ -198,6 +199,18 @@ package_name = "banana"
         rows = self.metrics.dependents["pypi"].read()
         self.assertEqual(
             [("", "qiskit", "1", "1"), ("banana_1", "banana", "1", "1")],
+            [(r["member"], r["package"], r["direct"], r["indirect"]) for r in rows],
+        )
+
+    def test_crates_come_from_crates_io(self):
+        """deps.dev's cargo resolver fails most crates"""
+        member = self.path / "members" / "banana_1.toml"
+        member.write_text(self.MEMBER + '\n[[crates]]\npackage_name = "banana_rs"\n')
+        with reverse_dependencies({"banana_rs": {"apple": "normal"}}):
+            self.run_it({"1.0": answer(["kiwi"])})
+        rows = self.metrics.dependents["crates"].read()
+        self.assertEqual(
+            [("banana_1", "banana_rs", "1", "0")],
             [(r["member"], r["package"], r["direct"], r["indirect"]) for r in rows],
         )
 

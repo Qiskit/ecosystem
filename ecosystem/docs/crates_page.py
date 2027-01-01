@@ -53,7 +53,10 @@ class CratesPage(ProjectPage):
             title="Downloads per month",
             unit="downloads",
         )
-        charts = [chart, self.deps_dev_chart("crates", self.crate.package_name)]
+        charts = [
+            chart,
+            self.package_dependents_chart("crates", self.crate.package_name),
+        ]
         return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
@@ -77,7 +80,9 @@ class CratesPage(ProjectPage):
         """The crate as crates.io describes it"""
         card = CratesPackageCard.from_crates_data(self.crate)
         card.title = None
-        card.body_lines += self.deps_dev_lines("crates", self.crate.package_name)
+        card.body_lines += self.package_dependents_lines(
+            "crates", self.crate.package_name
+        )
         return card.generate()
 
     def project_card(self):

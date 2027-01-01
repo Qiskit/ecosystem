@@ -20,6 +20,7 @@ from pathlib import Path
 from slugify import slugify
 
 from ecosystem.check import checker_nodeid, parse_exclusions
+from ecosystem.crates import CratesDependents
 from ecosystem.dao import DAO
 from ecosystem.deps_dev import DepsDevPackage
 from ecosystem.error_handling import EcosystemError
@@ -150,10 +151,11 @@ class CliCI:
     def update_dependents(
         resources_dir: str | None = None, every_days: int = 7
     ) -> None:
-        """Samples deps.dev's dependents of every package, and Qiskit's indirect ones.
+        """Samples the dependents of every package, and Qiskit's indirect ones.
 
-        Weekly: a package costs a request per version. A package that could not be
-        fetched gets no row, and Qiskit's paths stay as they were if any failed.
+        deps.dev's for PyPI, crates.io's for crates. Weekly: a PyPI package costs a
+        request per version. A package that could not be fetched gets no row, and
+        Qiskit's paths stay as they were if any failed.
 
         Args:
             every_days: do nothing when the newest sample is younger than this, so the
@@ -170,9 +172,14 @@ class CliCI:
             print(f"dependents sampled on {last}, next one after {every_days} days")
             return
 
+        counters = {
+            "pypi": lambda name: DepsDevPackage("pypi", name).counts(),
+            "crates": CratesDependents().counts,
+        }
+
         def sample(member_id, section, name):
             try:
-                counts = DepsDevPackage(section, name).counts()
+                counts = counters[section](name)
             except EcosystemError as error:
                 print(f"::warning::dependents of {name} ({section}): {error}")
                 return

@@ -157,11 +157,14 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
             unit="new dependents",
         )
 
-    #: deps.dev's page of a package, by registry section
-    DEPS_DEV = {"pypi": "https://deps.dev/pypi/", "crates": "https://deps.dev/cargo/"}
+    #: where the dependents of a package are counted, by registry section
+    DEPENDENTS_OF = {
+        "pypi": ("deps.dev", "https://deps.dev/pypi/{}"),
+        "crates": ("crates.io", "https://crates.io/crates/{}/reverse_dependencies"),
+    }
 
-    def deps_dev_chart(self, section: str, package: str) -> MonthlyChange:
-        """What deps.dev's dependents of a package grew each month, direct and indirect"""
+    def package_dependents_chart(self, section: str, package: str) -> MonthlyChange:
+        """What the dependents of a package grew each month, direct and indirect"""
         dependents = self.metrics.dependents[section]
         return MonthlyChange.stacked(
             dependents,
@@ -171,16 +174,16 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
             unit="new dependents",
         )
 
-    def deps_dev_lines(self, section: str, package: str) -> list[str]:
-        """The latest deps.dev counts of a package, as a card line, or nothing"""
+    def package_dependents_lines(self, section: str, package: str) -> list[str]:
+        """The latest dependents counts of a package, as a card line, or nothing"""
         rows = self.metrics.dependents[section].series(self.project.name_id, package)
         if not rows:
             return []
         last = rows[-1]
+        where, url = self.DEPENDENTS_OF[section]
         return [
             f":material-graph-outline: **Dependents** {int(last['direct']):,} direct, "
-            f"{int(last['indirect']):,} indirect "
-            f"([deps.dev]({self.DEPS_DEV[section]}{package}))",
+            f"{int(last['indirect']):,} indirect ([{where}]({url.format(package)}))",
             "",
         ]
 

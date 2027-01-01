@@ -27,6 +27,7 @@ from jsonpath import findall
 
 from .license import License
 from .serializable import JsonSerializable, parse_date
+from .deps_dev import Dependents
 from .error_handling import EcosystemError
 from .request import request_json
 
@@ -245,3 +246,64 @@ class CratesData(JsonSerializable):
             if owner.get("url")
         ]
         return maintainers or self._kwargs.get("maintainers")
+
+
+class CratesDependents:
+    """Who depends on a crate, as crates.io's reverse dependencies list them.
+
+    That list is direct only (the default version of each dependent), so the indirect ones
+    are walked: the dependents of the dependents, each crate once. Dev dependencies are
+    left out at every step, as a crate testing with another does not install it. A step
+    through any version is a step, so it is an upper bound on what resolves.
+
+    Used instead of deps.dev, whose cargo resolver fails on most graphs (2 of the 32
+    direct dependents of the members' crates found, 2026-12-31).
+    """
+
+    API = "https://crates.io/api/v1/crates"
+    PER_PAGE = 100
+    #: crates.io asks crawlers for a request a second
+    DELAY = 1
+    #: crates walked, at most: a popular crate's dependents are thousands of requests
+    MAX_WALKED = 500
+
+    def __init__(self):
+        self._direct = {}  # shared by every crate of a run, as their dependents overlap
+
+    def direct(self, name: str) -> set[str]:
+        """The crates whose default version depends on this one, dev dependencies aside"""
+        if name not in self._direct:
+            dependents, page = set(), 1
+            while True:
+                answer = request_json(
+                    f"{self.API}/{name}/reverse_dependencies"
+                    f"?per_page={self.PER_PAGE}&page={page}",
+                    headers=HEADERS,
+                    delay=self.DELAY,
+                )
+                crates = {v["id"]: v["crate"] for v in answer.get("versions") or []}
+                dependents |= {
+                    crates[dependency["version_id"]]
+                    for dependency in answer.get("dependencies") or []
+                    if dependency.get("kind") != "dev"
+                }
+                if page * self.PER_PAGE >= answer["meta"]["total"]:
+                    break
+                page += 1
+            self._direct[name] = dependents
+        return self._direct[name]
+
+    def counts(self, name: str) -> Dependents:
+        """The direct dependents, and the ones only through them"""
+        direct = self.direct(name)
+        seen, frontier = set(direct), list(direct)
+        while frontier:
+            if len(self._direct) > self.MAX_WALKED:
+                raise EcosystemError(f"more than {self.MAX_WALKED} crates to walk")
+            following = []
+            for dependent in frontier:
+                for further in self.direct(dependent) - seen - {name}:
+                    seen.add(further)
+                    following.append(further)
+            frontier = following
+        return Dependents(direct=len(direct), indirect=len(seen - direct))

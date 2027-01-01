@@ -146,7 +146,7 @@ class TestTheCratesPage(CratesPageTestCase):
 
 
 class TestTheCrateDependents(CratesPageTestCase):
-    """deps.dev's dependents of the crate, out of `crates_dependents.csv`"""
+    """crates.io's dependents of the crate, out of `crates_dependents.csv`"""
 
     def sample(self, month, direct, indirect):
         """The counts, as `ci update_dependents` appends them"""
@@ -163,11 +163,11 @@ class TestTheCrateDependents(CratesPageTestCase):
         )
 
     def test_the_card_says_the_latest_counts(self):
-        """Linking deps.dev, which calls the system cargo"""
+        """Linking crates.io's list, where they come from"""
         self.sample(1, 12, 3)
         self.assertIn(
-            "**Dependents** 12 direct, 3 indirect "
-            "([deps.dev](https://deps.dev/cargo/banana_parser))",
+            "**Dependents** 12 direct, 3 indirect ([crates.io]"
+            "(https://crates.io/crates/banana_parser/reverse_dependencies))",
             self.rendered(),
         )
 
