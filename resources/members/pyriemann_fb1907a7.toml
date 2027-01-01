@@ -22,7 +22,7 @@ license = "BSD-3-Clause"
 description = "A library for machine learning and quantum programming based on pyRiemann and Qiskit projects"
 created_at = 2021-09-24
 last_commit = 2026-12-19
-last_activity = 2026-12-28
+last_activity = 2026-12-31
 topics = [
   "brain-computer-interface",
   "covariance-matrix",
@@ -51,5 +51,4 @@ maintainers = ["https://pypi.org/user/gcattan/"]
 requires_qiskit = "==2.4.2"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-06-14
 highest_supported_qiskit_version = "2.4.2"

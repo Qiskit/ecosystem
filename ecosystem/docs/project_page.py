@@ -14,6 +14,9 @@
 Pages inhttps://qiskit.github.io/ecosystem/p/<short uuid>
 """
 
+import os
+from pathlib import Path
+
 import mkdocs_gen_files
 
 from ecosystem.classifications import ClassificationsToml
@@ -25,12 +28,17 @@ from ecosystem.docs.card import (
     pip_install_target,
 )
 from ecosystem.docs.checkup_page import CheckupAssets
+from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
+from ecosystem.metrics import MetricsStorage
 
 
-class ProjectPage:  # pylint: disable=redefined-outer-name
+class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-methods
     """represents a markdown file in docs/p/"""
 
     classifications = ClassificationsToml()
+    metrics = MetricsStorage(
+        os.getenv("ECOSYSTEM_RESOURCES_DIR") or Path.cwd() / "resources"
+    )
 
     def __init__(self, project, filename):
         """each of the files in docs/p/*.md"""
@@ -47,8 +55,131 @@ class ProjectPage:  # pylint: disable=redefined-outer-name
         lines += self.badge()
         lines += self.checkups()
         lines += self.packages()
+        lines += self.over_time()
         lines += self.qiskit_requirements()
         return lines
+
+    #: (chart, section, column, title, unit) of each registry; a running total is a
+    #: `MonthlyChange`, a rolling window is already a rate and stays a line
+    REGISTRY_CHARTS = (
+        (
+            MetricsChart,
+            "pypi",
+            "last_month_downloads",
+            "PyPI downloads, last month",
+            "downloads",
+        ),
+        (
+            MetricsChart,
+            "pypi",
+            "last_180_days_downloads",
+            "PyPI downloads, last 180 days",
+            "downloads",
+        ),
+        (
+            MonthlyChange,
+            "crates",
+            "total_downloads",
+            "crates.io downloads per month",
+            "downloads",
+        ),
+        (
+            MetricsChart,
+            "julia",
+            "monthly_downloads",
+            "Julia downloads, last month",
+            "downloads",
+        ),
+        (
+            MetricsChart,
+            "julia",
+            "estimated_unique_users",
+            "Julia users, estimated",
+            "users",
+        ),
+    )
+
+    def charts(self) -> list[MetricsChart]:
+        """The time graphs of the project: its repository, then each registry"""
+        member_id = self.project.name_id
+        charts = []
+        if self.project.github:
+            charts.append(
+                MonthlyChange.from_metrics(
+                    self.metrics,
+                    "github",
+                    "stars",
+                    member_id,
+                    [None],
+                    title="New GitHub stars per month",
+                    unit="new stars",
+                )
+            )
+            charts.append(self.dependents_chart())
+            charts.append(
+                MonthlyChange.from_metrics(
+                    self.metrics,
+                    "github",
+                    "contributors",
+                    member_id,
+                    [None],
+                    title="New GitHub contributors per month",
+                    unit="new contributors",
+                )
+            )
+        for chart_class, section, column, title, unit in self.REGISTRY_CHARTS:
+            packages = [p.package_name for p in getattr(self.project, section) or []]
+            if packages:
+                charts.append(
+                    chart_class.from_metrics(
+                        self.metrics,
+                        section,
+                        column,
+                        member_id,
+                        packages,
+                        title=title,
+                        unit=unit,
+                    )
+                )
+        return [chart for chart in charts if not chart.is_empty]
+
+    def dependents_chart(self) -> MonthlyChange:
+        """What the GitHub dependents grew each month, repositories and packages stacked.
+
+        A current count like the stars, so bars too. The subtitle names the two totals
+        apart: a sum of repositories and packages is no number anybody reads.
+        """
+        github = self.metrics.files["github"]
+        rows = github.series(self.project.name_id)
+        chart = (
+            MonthlyChange(
+                title="New GitHub dependents per month",
+                unit="new dependents",
+                sampled=github.months,
+            )
+            .add(rows, "dependent_repositories", "repositories")
+            .add(rows, "dependent_packages", "packages")
+        )
+        latest = {
+            column: next((int(r[column]) for r in reversed(rows) if r.get(column)), 0)
+            for column in ("dependent_repositories", "dependent_packages")
+        }
+        chart.subtitle = (
+            f"{latest['dependent_repositories']:,} repositories and "
+            f"{latest['dependent_packages']:,} packages in total"
+        )
+        return chart
+
+    def over_time(self):
+        """Over time section: the charts, side by side"""
+        charts = self.charts()
+        if not charts:
+            return []
+        lines = ["\n---\n### :material-chart-line: Over time\n"]
+        lines += ['<div class="grid" markdown>', ""]
+        for chart in charts:
+            lines += chart.lines()
+        return lines + ["</div>", ""]
 
     def general_summary(self):
         """Summary section"""

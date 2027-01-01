@@ -565,3 +565,43 @@ class TestLastCommit(TestCase):
             owner="Qiskit", repo="qiskit-banana-compiler", last_commit=date(2024, 4, 14)
         )
         self.assertEqual(gh.last_commit, date(2024, 4, 14))
+
+    def test_a_package_that_could_not_be_fetched_keeps_the_stored_totals(self):
+        """The sum of the other packages would be a smaller number, not a fetched one"""
+        gh = GitHubData(
+            owner="Qiskit",
+            repo="qiskit-banana-compiler",
+            total_dependent_repositories=20,
+            total_dependent_packages=4,
+        )
+        with patch("ecosystem.github.request_json") as mock_request:
+            mock_request.side_effect = [
+                {"_requested_at_": "2024-01-01"},
+                {"data": [], "_requested_at_": "2024-01-01"},
+                None,
+                {"pkg1": "id1", "pkg2": "id2"},
+                {"repositories": 10, "packages": 1},
+                EcosystemError("429"),
+            ]
+            gh.update_json()
+        self.assertEqual(20, gh.total_dependent_repositories)
+        self.assertEqual(4, gh.total_dependent_packages)
+
+    def test_a_count_the_page_did_not_give_is_not_zero(self):
+        """A counter with no number keeps the stored total of that kind"""
+        gh = GitHubData(
+            owner="Qiskit",
+            repo="qiskit-banana-compiler",
+            total_dependent_packages=4,
+        )
+        with patch("ecosystem.github.request_json") as mock_request:
+            mock_request.side_effect = [
+                {"_requested_at_": "2024-01-01"},
+                {"data": [], "_requested_at_": "2024-01-01"},
+                None,
+                {"pkg1": "id1"},
+                {"repositories": 10},
+            ]
+            gh.update_json()
+        self.assertEqual(10, gh.total_dependent_repositories)
+        self.assertEqual(4, gh.total_dependent_packages)

@@ -17,7 +17,7 @@ license = "Apache-2.0"
 description = "Automatic mapping of compiled circuits to low-noise sub-graphs"
 created_at = 2022-02-03
 last_commit = 2026-09-12
-last_activity = 2026-11-09
+last_activity = 2026-12-31
 
 [badge]
 url = "https://qisk.it/e-a3af4f5a"
@@ -36,11 +36,11 @@ maintainers = ["https://pypi.org/user/nonhermitian/"]
 requires_qiskit = ">=1.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[checks.Q03]]
 since = 2026-11-11
 details = "The qiskit requirement in the mapomatic release on PyPI allows a not-yet-released major version of Qiskit"
+discussion = "https://github.com/qiskit-community/mapomatic/issues/82"
 subtest = "pypi:mapomatic"
 importance = "RECOMMENDATION"

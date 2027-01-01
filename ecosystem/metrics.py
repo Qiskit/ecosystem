@@ -19,6 +19,8 @@ rather than overwriting yesterday's value in the TOML.
 The TOML loses these fields on write (`MetricsStorage.strip`) and gets the latest sample
 back on read (`MetricsStorage.inject`), so everything that reads a member sees the same
 attributes as before.
+
+`releases.csv` is the other kind: not a sample, but the list of releases of each package.
 """
 
 import csv
@@ -38,7 +40,7 @@ class Column:
     def value(self, section, on: date) -> int | None:
         """This column of a section, an object or a TOML dict, on the date `on`"""
         if self.since:
-            since = self._as_date(self.read(section, self.since))
+            since = self.as_date(self.read(section, self.since))
             return (on - since).days if since else None
         return self._as_int(self.read(section, self.field))
 
@@ -50,7 +52,8 @@ class Column:
         return getattr(section, name, None)
 
     @staticmethod
-    def _as_date(value) -> date | None:
+    def as_date(value) -> date | None:
+        """A date, a datetime or an ISO string, as a date"""
         if value is None or value == "":
             return None
         if isinstance(value, datetime):
@@ -172,7 +175,6 @@ SOURCES = (
         (
             Column("last_month_downloads", "last_month_downloads"),
             Column("last_180_days_downloads", "last_180_days_downloads"),
-            Column("days_since_last_release", since="last_release_date"),
         ),
     ),
     Source(
@@ -180,7 +182,6 @@ SOURCES = (
         (
             Column("total_downloads", "total_downloads"),
             Column("last_90_days_downloads", "last_90_days_downloads"),
-            Column("days_since_last_release", since="last_release_date"),
         ),
     ),
     Source(
@@ -189,7 +190,6 @@ SOURCES = (
             Column("total_downloads", "total_downloads"),
             Column("monthly_downloads", "monthly_downloads"),
             Column("estimated_unique_users", "estimated_unique_users"),
-            Column("days_since_last_release", since="release_date"),
         ),
     ),
 )
@@ -204,6 +204,8 @@ class MetricsFile:
         self._stamp = None
         self._rows = []
         self._latest = {}
+        self._series = {}
+        self._months = set()
 
     def read(self) -> list[dict]:
         """All the rows, as strings, in file order"""
@@ -215,8 +217,28 @@ class MetricsFile:
             with open(self.path, newline="") as file:
                 self._rows = list(csv.DictReader(file))
             self._latest = self.source.newest(self._rows)
+            self._series = {}
+            for row in self._rows:
+                ident = (row["member"], row.get("package") or None)
+                self._series.setdefault(ident, []).append(row)
+            for rows in self._series.values():
+                rows.sort(key=lambda row: row["date"])
+            self._months = {row["date"][:7] for row in self._rows}
             self._stamp = stamp
         return self._rows
+
+    @property
+    def months(self) -> set[str]:
+        """The months (`YYYY-MM`) with a row of anybody: when the source was sampled"""
+        self.read()
+        return self._months if self.path.exists() else set()
+
+    def series(self, member_id: str, package: str | None = None) -> list[dict]:
+        """The rows of one member, or of one of its packages, oldest first"""
+        self.read()
+        if not self.path.exists():
+            return []
+        return self._series.get((member_id, package), [])
 
     def latest(self) -> dict:
         """{(member, package): {field: value}}, see `Source.newest`"""
@@ -237,11 +259,20 @@ class MetricsFile:
                 section.setdefault(field, value)
 
     def append(self, rows: list[dict]):
-        """Appends rows, writing the header on a new file"""
+        """Appends rows, writing the header on a new file.
+
+        A file with another header, from before a column was added or removed, is
+        rewritten with the current one first, or the new rows would land in the wrong
+        columns.
+        """
         if not rows:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         new = not self.path.exists() or self.path.stat().st_size == 0
+        if not new:
+            with open(self.path, newline="") as file:
+                if next(csv.reader(file), []) != self.source.header:
+                    self.compact()
         with open(self.path, "a", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=self.source.header)
             if new:
@@ -261,8 +292,77 @@ class MetricsFile:
             writer.writerows(deduplicated[k] for k in sorted(deduplicated))
 
 
+class ReleasesFile:
+    """`releases.csv`: every release of every package, as its registry lists them.
+
+    Not a sample: the registry gives the whole list every time, so recording a package
+    replaces its rows. A list of dates, rather than the days since the last one, is what
+    a chart can mark.
+    """
+
+    HEADER = ["member", "source", "package", "version", "date"]
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._stamp = None
+        self._releases = {}
+
+    def read(self) -> dict:
+        """{(member, source, package): {version: date}}, the dates as strings"""
+        if not self.path.exists():
+            self._stamp, self._releases = None, {}
+            return self._releases
+        stat = self.path.stat()
+        stamp = (stat.st_mtime_ns, stat.st_size)
+        if stamp != self._stamp:
+            self._releases = {}
+            with open(self.path, newline="") as file:
+                for row in csv.DictReader(file):
+                    ident = (row["member"], row["source"], row["package"])
+                    self._releases.setdefault(ident, {})[row["version"]] = row["date"]
+            self._stamp = stamp
+        return self._releases
+
+    @staticmethod
+    def from_pypi(pypi_json: dict) -> dict:
+        """{version: date of its first upload} out of a PyPI JSON, yanked ones left out"""
+        return {
+            version: Column.as_date(min(f["upload_time"] for f in files))
+            for version, files in (pypi_json or {}).get("releases", {}).items()
+            if files and not all(f.get("yanked") for f in files)
+        }
+
+    def releases(self, member_id: str, source: str, package: str) -> list[dict]:
+        """[{"version", "date"}] of a package, oldest first"""
+        versions = self.read().get((member_id, source, package), {})
+        return [
+            {"version": version, "date": day}
+            for version, day in sorted(versions.items(), key=lambda item: item[1])
+        ]
+
+    def record(self, member_id: str, source: str, package: str, releases: dict):
+        """Replaces the releases of a package with {version: date}; none is a no-op"""
+        if not releases:
+            return
+        versions = {version: str(day)[:10] for version, day in releases.items()}
+        ident = (member_id, source, package)
+        everything = self.read()
+        if everything.get(ident) == versions:
+            return
+        everything = {**everything, ident: versions}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(self.HEADER)
+            for key in sorted(everything):
+                for version, day in sorted(
+                    everything[key].items(), key=lambda item: (item[1], item[0])
+                ):
+                    writer.writerow([*key, version, day])
+
+
 class MetricsStorage:
-    """The `resources/metrics/<section>.csv` files, one `MetricsFile` per source"""
+    """The `resources/metrics/` files: a `MetricsFile` per source, and the releases"""
 
     def __init__(self, root_path):
         self.metrics_dir = Path(root_path, "metrics")
@@ -272,6 +372,7 @@ class MetricsStorage:
             )
             for source in SOURCES
         }
+        self.releases = ReleasesFile(self.metrics_dir / "releases.csv")
 
     @staticmethod
     def today() -> date:
@@ -299,6 +400,10 @@ class MetricsStorage:
         for section, metrics_file in self.files.items():
             if sections is None or section in sections:
                 metrics_file.append(metrics_file.source.rows(member_id, member, on))
+                for package, data in metrics_file.source.sections(member):
+                    self.releases.record(
+                        member_id, section, package, Column.read(data, "releases")
+                    )
 
     def compact(self):
         """Compacts every file, see `MetricsFile.compact`"""

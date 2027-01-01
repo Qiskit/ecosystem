@@ -13,7 +13,6 @@ packages = [
 ]
 uuid = "6862d211-b348-4036-a568-2c3b0f14e3b6"
 maturity = "experimental"
-status = "Under revision"
 
 [github]
 url = "https://github.com/glanzz/ferriq"
@@ -69,8 +68,7 @@ specifier = ">=1.2"
 extra = "qiskit"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[crates]]
 package_name = "ferriq"

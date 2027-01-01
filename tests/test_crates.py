@@ -168,6 +168,17 @@ class TestCratesDataFetched(CratesTestCase):
         """`repr` is what the update log shows for it"""
         self.assertIn("banana_parser", repr(self.fetched()))
 
+    def test_the_releases_are_every_version_not_yanked(self):
+        """What `metrics/releases.csv` keeps, by its creation date"""
+        payload = {
+            "crate": CRATES_JSON["crate"],
+            "versions": [*CRATES_JSON["versions"], {"num": "0.6.0", "yanked": True}],
+        }
+        self.assertEqual(
+            {"0.8.0-rc1": date(2026, 2, 2), "0.7.0": date(2024, 10, 30)},
+            self.fetched(payload).releases,
+        )
+
     def test_an_unreachable_crate_keeps_the_stored_values(self):
         """A yanked crate, or a bad name: the section is still what it was"""
         crates_data = CratesData(package_name="banana_parser", version="0.7.0")

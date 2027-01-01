@@ -39,7 +39,6 @@ maintainers = ["https://pypi.org/user/cogu92/"]
 requires_qiskit = ">=1.0.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-11-05
 highest_supported_qiskit_version = "2.6.2"
 
 [[checks.G12]]

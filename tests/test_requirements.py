@@ -447,7 +447,6 @@ class TestRequirementsDataRoundTrip(RequirementsTestCase):
                 "file": "requirements.txt",
                 "requires_qiskit": ">=1.0.0",
                 "highest_supported_qiskit_version": "9.9.9",
-                "highest_supported_qiskit_release_date": date(2020, 1, 1),
             }
         )
         data.owner, data.repo = OWNER, REPO
@@ -457,10 +456,7 @@ class TestRequirementsDataRoundTrip(RequirementsTestCase):
         ):
             data.update_json()
 
-        self.assertEqual(
-            ("2.1.0", date(2026, 6, 10)),
-            data.highest_supported_qiskit_version_and_release_date,
-        )
+        self.assertEqual("2.1.0", data.highest_supported_qiskit_version)
 
     def test_stored_flags_survive_a_missing_specifier(self):
         """The mixin falls back to what was stored, as it does for the other sections."""

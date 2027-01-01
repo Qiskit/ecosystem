@@ -27,8 +27,8 @@ repo = "qang"
 license = "MIT"
 description = "the repository about the qang, new measure about quantum"
 created_at = 2026-09-18
-last_commit = 2026-12-27
-last_activity = 2026-12-27
+last_commit = 2026-12-31
+last_activity = 2026-12-31
 
 [badge]
 url = "https://qisk.it/e-16c304f9"
@@ -51,61 +51,53 @@ specifier = "<3,>=2.6"
 extra = "qiskit"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "hardware"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "knitting"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "ionq"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "ml"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "experiments"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "integrations"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.6"
 extra = "all"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"

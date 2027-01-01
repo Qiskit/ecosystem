@@ -13,10 +13,11 @@
 """Tests for ecosystem/pypi.py."""
 
 from datetime import date
-import json
+import os
+from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import mock_open, patch
+from unittest.mock import patch
 
 from ecosystem.error_handling import EcosystemError
 from ecosystem.pypi import PyPIData
@@ -24,7 +25,6 @@ from ecosystem.qiskit_requirement import QiskitRequirement
 from ecosystem.request import URL
 
 # all_qiskit_versions() lives in the QiskitRequirementMixin
-QISKIT_VERSIONS_DIRNAME = "ecosystem.qiskit_requirement.path.dirname"
 QISKIT_VERSIONS_REQUEST = "ecosystem.qiskit_requirement.request_json"
 
 
@@ -176,6 +176,24 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             ],
             [conditions(row) for row in pypi_data.requires],
         )
+
+    def test_the_releases_are_the_first_upload_of_each_version(self):
+        """Not a version that has no files left, or only yanked ones"""
+        pypi_data = PyPIData("banana-compiler")
+        self._update_with_pypi_json(
+            pypi_data,
+            {
+                "releases": {
+                    "1.0": [
+                        {"upload_time": "2026-01-03T10:00:00"},
+                        {"upload_time": "2026-01-02T10:00:00"},
+                    ],
+                    "0.9": [{"upload_time": "2025-12-01T10:00:00", "yanked": True}],
+                    "0.8": [],
+                }
+            },
+        )
+        self.assertEqual({"1.0": date(2026, 1, 2)}, pypi_data.releases)
 
     def test_an_unconditional_requirement_is_not_recorded(self):
         """The common case, where the section itself already says it
@@ -539,7 +557,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             )
             self.assertEqual(
                 ("1.2.0", date(2024, 5, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_highest_supported_version_skips_release_candidates(self):
@@ -556,7 +577,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         ):
             self.assertEqual(
                 ("2.1.0", date(2025, 5, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_a_requirement_asking_for_a_prerelease_still_gets_one(self):
@@ -572,7 +596,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         ):
             self.assertEqual(
                 ("2.2.0rc1", date(2025, 8, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
 
     def test_a_serialized_section_still_resolves_fresh_once_fetched(self):
@@ -584,7 +611,6 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             "banana-compiler",
             requires_qiskit=">=2.4,<3",
             highest_supported_qiskit_version="2.4.2",
-            highest_supported_qiskit_release_date=date(2026, 4, 24),
         )
         qiskit_versions = {
             "2.4.2": {"upload_at": date(2026, 4, 24)},
@@ -603,7 +629,10 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
             )
             self.assertEqual(
                 ("2.6.0", date(2026, 10, 1)),
-                pypi_data.highest_supported_qiskit_version_and_release_date,
+                (
+                    pypi_data.highest_supported_qiskit_version,
+                    pypi_data.highest_supported_qiskit_release_date,
+                ),
             )
             self.assertEqual(
                 "2.6.0", pypi_data.to_dict()["highest_supported_qiskit_version"]
@@ -616,10 +645,9 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         self.assertIsNone(pypi_data.compatible_with_qiskit(1))
         self.assertIsNone(pypi_data.highest_supported_qiskit_version)
         self.assertIsNone(pypi_data.highest_supported_qiskit_release_date)
-        self.assertIsNone(pypi_data.highest_supported_qiskit_version_and_release_date)
 
     def test_highest_supported_version_returns_none_without_matching_version(self):
-        """No supported release yields no highest supported version/date tuple."""
+        """No supported release yields no highest supported version, nor a date."""
         pypi_data = PyPIData("banana-compiler", requires_qiskit=">=3")
         qiskit_versions = {
             "1.0.0": {"upload_at": date(2024, 1, 1)},
@@ -629,68 +657,66 @@ class TestPyPIData(unittest.TestCase):  # pylint: disable=too-many-public-method
         with patch.object(
             PyPIData, "all_qiskit_versions", return_value=qiskit_versions
         ):
-            self.assertIsNone(
-                pypi_data.highest_supported_qiskit_version_and_release_date
+            self.assertIsNone(pypi_data.highest_supported_qiskit_version)
+            self.assertIsNone(pypi_data.highest_supported_qiskit_release_date)
+
+    def test_all_qiskit_versions_loads_the_releases_file(self):
+        """Qiskit's rows of `metrics/releases.csv`, the ones with no member"""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            metrics = Path(tmpdir, "metrics")
+            metrics.mkdir()
+            (metrics / "releases.csv").write_text(
+                "member,source,package,version,date\n"
+                ",pypi,qiskit,1.0.0,2024-01-01\n"
+                "banana_1,pypi,qiskit,9.0.0,2024-01-01\n"
             )
-
-    def test_all_qiskit_versions_loads_cached_file(self):
-        """Qiskit release metadata is read from the package cache file."""
-        pypi_data = PyPIData("banana-compiler")
-        cache_content = json.dumps({"1.0.0": {"upload_at": "2024-01-01"}})
-
-        with patch(QISKIT_VERSIONS_DIRNAME, return_value="/cache"):
-            with patch("builtins.open", mock_open(read_data=cache_content)):
-                versions = pypi_data.all_qiskit_versions()
-
+            with patch.dict(os.environ, {"ECOSYSTEM_RESOURCES_DIR": tmpdir}):
+                versions = PyPIData("banana-compiler").all_qiskit_versions()
         self.assertEqual({"1.0.0": {"upload_at": date(2024, 1, 1)}}, versions)
 
-    def test_all_qiskit_versions_fetches_and_writes_when_forced(self):
-        """Forced updates fetch Qiskit releases from PyPI and cache them."""
-        pypi_data = PyPIData("banana-compiler")
+    def test_all_qiskit_versions_fetches_and_records_when_forced(self):
+        """The first upload of each version, as `releases.csv` keeps every package"""
         qiskit_payload = {
             "releases": {
                 "1.0.0": [
-                    {"upload_time_iso_8601": "2024-01-01"},
-                    {"upload_time_iso_8601": "2024-01-02"},
+                    {"upload_time": "2024-01-02T10:00:00"},
+                    {"upload_time": "2024-01-01T10:00:00"},
                 ],
-                "2.0.0": [{"upload_time_iso_8601": "2025-01-01"}],
+                "2.0.0": [{"upload_time": "2025-01-01T10:00:00"}],
             }
         }
-
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch(QISKIT_VERSIONS_DIRNAME, return_value=tmpdir):
+            with patch.dict(os.environ, {"ECOSYSTEM_RESOURCES_DIR": tmpdir}):
                 with patch(QISKIT_VERSIONS_REQUEST, return_value=qiskit_payload):
-                    versions = pypi_data.all_qiskit_versions(force_update=True)
+                    versions = PyPIData("banana-compiler").all_qiskit_versions(
+                        force_update=True
+                    )
+                rows = Path(tmpdir, "metrics", "releases.csv").read_text()
+        self.assertEqual(date(2024, 1, 1), versions["1.0.0"]["upload_at"])
+        self.assertIn(",pypi,qiskit,2.0.0,2025-01-01", rows)
 
-        self.assertEqual(date(2024, 1, 2), versions["1.0.0"]["upload_at"])
-
-    def test_all_qiskit_versions_fetches_when_cache_missing(self):
-        """A missing cache file triggers a PyPI refresh."""
-        pypi_data = PyPIData("banana-compiler")
-        qiskit_payload = {
-            "releases": {"1.0.0": [{"upload_time_iso_8601": "2024-01-01"}]}
-        }
-
+    def test_all_qiskit_versions_fetches_when_the_file_has_none(self):
+        """A checkout without the rows gets them back from PyPI"""
+        qiskit_payload = {"releases": {"1.0.0": [{"upload_time": "2024-01-01"}]}}
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch(QISKIT_VERSIONS_DIRNAME, return_value=tmpdir):
+            with patch.dict(os.environ, {"ECOSYSTEM_RESOURCES_DIR": tmpdir}):
                 with patch(QISKIT_VERSIONS_REQUEST, return_value=qiskit_payload):
                     with self.assertLogs("ecosystem", level="WARNING"):
-                        versions = pypi_data.all_qiskit_versions()
-
+                        versions = PyPIData("banana-compiler").all_qiskit_versions()
         self.assertEqual(date(2024, 1, 1), versions["1.0.0"]["upload_at"])
 
-    def test_all_qiskit_versions_rejects_releases_without_dates(self):
-        """Qiskit releases without upload dates are treated as invalid."""
-        pypi_data = PyPIData("banana-compiler")
+    def test_all_qiskit_versions_needs_some_release(self):
+        """A payload with no release left is an error, not an empty table"""
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch(QISKIT_VERSIONS_DIRNAME, return_value=tmpdir):
+            with patch.dict(os.environ, {"ECOSYSTEM_RESOURCES_DIR": tmpdir}):
                 with patch(
-                    QISKIT_VERSIONS_REQUEST,
-                    return_value={"releases": {"1.0.0": []}},
+                    QISKIT_VERSIONS_REQUEST, return_value={"releases": {"1.0.0": []}}
                 ):
                     with self.assertLogs("ecosystem", level="ERROR"):
                         with self.assertRaises(EcosystemError):
-                            pypi_data.all_qiskit_versions(force_update=True)
+                            PyPIData("banana-compiler").all_qiskit_versions(
+                                force_update=True
+                            )
 
     def test_request_pypistats_combines_recent_and_overall_data(self):
         """PyPIStats recent and overall responses are normalized."""

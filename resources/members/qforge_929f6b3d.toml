@@ -1,0 +1,58 @@
+name = "QForge"
+url = "https://github.com/nazeeh111/QForge"
+submission_number = 1530
+description = "Compiler for signed fixed-point quantum arithmetic that emits checkable reversible add-oracles and OpenQASM 3."
+labels = ["openqasm", "high-level synthesis", "research"]
+interfaces = ["Python", "Command-line interface (CLI)"]
+category = "Paper artifact"
+reference_paper = "https://doi.org/10.6084/m9.figshare.35411197"
+documentation = "https://github.com/nazeeh111/QForge/blob/main/docs/specification.md"
+packages = [
+  "https://github.com/nazeeh111/QForge/blob/main/benchmarks/requirements.txt",
+]
+uuid = "929f6b3d-e8ef-4bab-aa15-aedb3ed70728"
+maturity = "bugfixing only"
+status = "Very Early Project"
+
+[github]
+url = "https://github.com/nazeeh111/QForge"
+owner = "nazeeh111"
+repo = "QForge"
+homepage = "https://nazeeh111.github.io/papers/qforge/"
+license = "MIT"
+description = "Compile fixed-point nonlinear functions to reversible quantum circuits with checkable error bounds and resource reports."
+created_at = 2026-12-12
+last_commit = 2026-12-26
+last_activity = 2026-12-26
+topics = [
+  "formal-verification",
+  "lean4",
+  "openqasm",
+  "qiskit",
+  "quantum-arithmetic",
+  "quantum-circuit",
+  "quantum-compiler",
+  "quantum-computing",
+  "reversible-computing",
+]
+
+[badge]
+url = "https://qisk.it/e-929f6b3d"
+style = "flat"
+
+[[python]]
+package_name = "qforge-arithmetic"
+version = "0.1.0"
+license = "MIT AND Apache-2.0"
+description = "Checkable synthesis of signed fixed-point quantum add-oracles"
+requires_python = ">=3.10"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
+
+[[requirements]]
+file = "benchmarks/requirements.txt"
+requires_qiskit = "==2.6.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_version = "2.6.2"

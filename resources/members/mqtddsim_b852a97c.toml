@@ -23,8 +23,8 @@ homepage = "https://mqt.readthedocs.io/projects/ddsim"
 license = "MIT"
 description = "MQT DDSIM - A Quantum Circuit Simulator Based on Decision Diagrams"
 created_at = 2020-02-11
-last_commit = 2026-12-24
-last_activity = 2026-12-28
+last_commit = 2026-12-30
+last_activity = 2026-12-30
 topics = [
   "cpp20",
   "decision-diagrams",
@@ -41,16 +41,15 @@ style = "flat"
 [[pypi]]
 package_name = "mqt-ddsim"
 purl = "pkg:pypi/mqt-ddsim"
-version = "2.7.0"
-last_release_date = 2026-10-12
+version = "3.0.0"
+last_release_date = 2026-12-30
 license = "MIT"
-description = "A quantum simulator based on decision diagrams written in C++"
+description = "A quantum circuit simulator based on decision diagrams powered by MQT Core"
 url = "https://pypi.org/project/mqt-ddsim/"
 development_status = "5 - Production/Stable"
 status = "active"
 maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
-requires_qiskit = "<3,>=2.1"
+requires_qiskit = "<3,>=2.5"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"

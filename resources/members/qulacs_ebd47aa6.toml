@@ -11,6 +11,7 @@ documentation = "https://qiskit-qulacs.netlify.app/"
 packages = ["https://pypi.org/project/qiskit-qulacs/"]
 uuid = "ebd47aa6-4dda-4318-a822-dbd1597ed37a"
 maturity = "production-ready"
+status = "Under revision"
 
 [github]
 url = "https://github.com/Gopal-Dahale/qiskit-qulacs"
@@ -41,8 +42,12 @@ maintainers = ["https://pypi.org/user/gopald/"]
 requires_qiskit = ">=1.0.0"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
+
+[[checks.G07]]
+since = 2026-12-31
+details = "Last commit was more than 12 months ago. This might be a sign of a project that is not actively maintained. Maybe `member.maturity` should be set as `as-is`"
+importance = "STRONG-RECOMMENDATION"
 
 [[checks.Q03]]
 xfailed = "Issue asking for the cap submitted https://github.com/Gopal-Dahale/qiskit-qulacs/issues/11, waiting for a release with the fix"

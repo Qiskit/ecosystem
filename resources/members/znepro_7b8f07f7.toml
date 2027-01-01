@@ -21,8 +21,8 @@ homepage = "https://www.znepro.com"
 license = "Apache-2.0"
 description = "Python/Rust client for the ZNEPro quantum error mitigation API: one hardware run per job, adapters for Qiskit/IBM, Braket, Cirq, CU..."
 created_at = 2026-11-12
-last_commit = 2026-12-21
-last_activity = 2026-12-21
+last_commit = 2026-12-30
+last_activity = 2026-12-30
 topics = [
   "amazon-braket",
   "cirq",
@@ -45,8 +45,8 @@ style = "flat"
 [[pypi]]
 package_name = "znepro"
 purl = "pkg:pypi/znepro"
-version = "1.4.6"
-last_release_date = 2026-12-21
+version = "1.4.7"
+last_release_date = 2026-12-30
 license = "Apache-2.0"
 description = "Official Python client and multi-hardware calibration SDK for ZNEPro"
 url = "https://pypi.org/project/znepro/"
@@ -59,20 +59,18 @@ specifier = "<3,>=2.0"
 extra = "dev"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[pypi.requires]]
 specifier = "<3,>=2.0"
 extra = "qiskit"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[cargo]]
 package_name = "znepro-sdk"
-version = "1.4.6"
+version = "1.4.7"
 license = "Apache-2.0"
 description = "Official hardware-calibration extractors and job payload helpers for the ZNEPro API."
 edition = "2021"

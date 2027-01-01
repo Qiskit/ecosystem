@@ -35,7 +35,6 @@ file = "resources/config/requirements_qiskit_1_4_6.txt"
 requires_qiskit = "==1.4.6"
 compatible_with_qiskit_v1 = true
 compatible_with_qiskit_v2 = false
-highest_supported_qiskit_release_date = 2026-06-12
 highest_supported_qiskit_version = "1.4.6"
 
 [[requirements]]
@@ -43,7 +42,6 @@ file = "resources/config/requirements_qiskit_2_0_3.txt"
 requires_qiskit = "==2.0.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2025-06-17
 highest_supported_qiskit_version = "2.0.3"
 
 [[requirements]]
@@ -51,7 +49,6 @@ file = "resources/config/requirements_qiskit_2_1_2.txt"
 requires_qiskit = "==2.1.2"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2025-08-19
 highest_supported_qiskit_version = "2.1.2"
 
 [[requirements]]
@@ -59,7 +56,6 @@ file = "resources/config/requirements_qiskit_2_2_3.txt"
 requires_qiskit = "==2.2.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2025-10-30
 highest_supported_qiskit_version = "2.2.3"
 
 [[requirements]]
@@ -67,7 +63,6 @@ file = "resources/config/requirements_qiskit_2_3_1.txt"
 requires_qiskit = "==2.3.1"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-03-13
 highest_supported_qiskit_version = "2.3.1"
 
 [[requirements]]
@@ -75,7 +70,6 @@ file = "resources/config/requirements_qiskit_2_4_2.txt"
 requires_qiskit = "==2.4.2"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-06-14
 highest_supported_qiskit_version = "2.4.2"
 
 [[requirements]]
@@ -83,7 +77,6 @@ file = "resources/config/requirements_qiskit_2_5_2.txt"
 requires_qiskit = "==2.5.2"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-08-13
 highest_supported_qiskit_version = "2.5.2"
 
 [[requirements]]
@@ -91,8 +84,7 @@ file = "resources/config/requirements_qiskit_2_6_3.txt"
 requires_qiskit = "==2.6.3"
 compatible_with_qiskit_v1 = false
 compatible_with_qiskit_v2 = true
-highest_supported_qiskit_release_date = 2026-12-03
-highest_supported_qiskit_version = "2.6.3"
+highest_supported_qiskit_version = "LATEST"
 
 [[checks.Q02]]
 since = 2026-10-05
