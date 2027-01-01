@@ -177,6 +177,16 @@ class TestTheCrateDependents(CratesPageTestCase):
             self.sample(month, direct, indirect)
         self.assertIn('"subtitle":"12 direct and 3 indirect in total"', self.rendered())
 
+    def test_the_totals_say_only_the_newest_release_counts(self):
+        """Unlike deps.dev, crates.io lists the default version of each dependent"""
+        for month, direct, indirect in ((1, 10, 2), (2, 12, 3)):
+            self.sample(month, direct, indirect)
+        self.assertIn(
+            '"text":"Dependent packages","subtitle":"a crate counts if its newest '
+            'release depends on it"',
+            self.rendered(),
+        )
+
     def test_no_samples_no_line(self):
         """A crate deps.dev never answered for"""
         self.assertNotIn("**Dependents**", self.rendered())

@@ -15,7 +15,8 @@
 import mkdocs_gen_files
 
 from ecosystem.docs import cell
-from ecosystem.docs.metrics_chart import MonthlyChange
+from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
+from ecosystem.docs.project_page import ProjectPage
 from ecosystem.metrics import MetricsStorage
 from ecosystem.qiskit_requirement import QiskitReleases
 
@@ -53,25 +54,39 @@ class QiskitDependentsPage:
         return f"{self.link(name)} {cell(rest)}"
 
     def summary(self) -> list[str]:
-        """The latest counts, and the chart of what they grew each month"""
+        """The latest counts, and the charts of them over time and of each month's new"""
         if not self.series:
             return ["deps.dev has not been sampled yet.", ""]
         last = self.series[-1]
         lines = [
-            f"On {last['date']}, **{int(last['direct']):,}** packages on PyPI depend on "
-            f"`qiskit` directly, and **{int(last['indirect']):,}** only through other "
-            "packages.",
+            f"On {last['date']}, **{int(last['direct']):,}** packages on PyPI have a "
+            f"release that depends on `qiskit` directly, and "
+            f"**{int(last['indirect']):,}** only through other packages.",
             "",
         ]
         dependents = self.metrics.dependents["pypi"]
-        chart = MonthlyChange.stacked(
-            dependents,
-            self.series,
-            {"direct": "direct", "indirect": "indirect"},
-            title="New dependent packages per month",
-            unit="new dependents",
-        )
-        return lines + chart.lines()
+        kinds = {"direct": "direct", "indirect": "indirect"}
+        charts = [
+            MetricsChart.totals(
+                dependents,
+                self.series,
+                kinds,
+                title="Dependent packages",
+                unit="dependents",
+                subtitle=ProjectPage.COUNTED["pypi"],
+            ),
+            MonthlyChange.stacked(
+                dependents,
+                self.series,
+                kinds,
+                title="New dependent packages per month",
+                unit="new dependents",
+            ),
+        ]
+        drawn = [line for chart in charts for line in chart.lines()]
+        if not drawn:
+            return lines
+        return lines + ['<div class="grid" markdown>', "", *drawn, "</div>", ""]
 
     def indirect_table(self) -> list[str]:
         """A row per indirect dependent: the Qiskit it resolves to, and through what"""
@@ -110,7 +125,8 @@ class QiskitDependentsPage:
             "The packages on PyPI that depend on `qiskit`, as "
             "[deps.dev](https://deps.dev/pypi/qiskit) resolves them, sampled weekly. A "
             "package counts once, whatever versions of it depend on whatever versions of "
-            "Qiskit. deps.dev resolves a plain install, so a package that gets Qiskit "
+            "Qiskit, and keeps counting after a release that drops it: deps.dev lists "
+            "every release. deps.dev resolves a plain install, so a package that gets Qiskit "
             "only through an extra (`pip install something[qiskit]`) is not here.",
             "",
             *self.summary(),

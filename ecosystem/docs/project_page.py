@@ -115,6 +115,17 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                     unit="new stars",
                 )
             )
+            github = self.metrics.files["github"]
+            charts.append(
+                MetricsChart.totals(
+                    github,
+                    github.series(member_id),
+                    self.GITHUB_DEPENDENTS,
+                    title="GitHub dependents",
+                    unit="dependents",
+                    subtitle="repositories and packages whose manifest names it",
+                )
+            )
             charts.append(self.dependents_chart())
             charts.append(
                 MonthlyChange.from_metrics(
@@ -143,16 +154,18 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                 )
         return [chart for chart in charts if not chart.is_empty]
 
+    GITHUB_DEPENDENTS = {
+        "dependent_repositories": "repositories",
+        "dependent_packages": "packages",
+    }
+
     def dependents_chart(self) -> MonthlyChange:
         """What the GitHub dependents grew each month, repositories and packages stacked"""
         github = self.metrics.files["github"]
         return MonthlyChange.stacked(
             github,
             github.series(self.project.name_id),
-            {
-                "dependent_repositories": "repositories",
-                "dependent_packages": "packages",
-            },
+            self.GITHUB_DEPENDENTS,
             title="New GitHub dependents per month",
             unit="new dependents",
         )
@@ -162,6 +175,24 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
         "pypi": ("deps.dev", "https://deps.dev/pypi/{}"),
         "crates": ("crates.io", "https://crates.io/crates/{}/reverse_dependencies"),
     }
+    #: what makes a dependent, by registry section: deps.dev keeps every release, so a
+    #: package that dropped it still counts, and crates.io only the newest
+    COUNTED = {
+        "pypi": "a package counts if any of its releases depends on it",
+        "crates": "a crate counts if its newest release depends on it",
+    }
+
+    def package_dependents_totals(self, section: str, package: str) -> MetricsChart:
+        """The dependents of a package over time, direct and indirect"""
+        dependents = self.metrics.dependents[section]
+        return MetricsChart.totals(
+            dependents,
+            dependents.series(self.project.name_id, package),
+            {"direct": "direct", "indirect": "indirect"},
+            title="Dependent packages",
+            unit="dependents",
+            subtitle=self.COUNTED[section],
+        )
 
     def package_dependents_chart(self, section: str, package: str) -> MonthlyChange:
         """What the dependents of a package grew each month, direct and indirect"""

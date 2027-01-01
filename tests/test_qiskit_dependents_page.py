@@ -65,8 +65,8 @@ class TestQiskitDependentsPage(TestCase):
         """Before there are months enough for a bar"""
         self.sample(1, 570, 109)
         self.assertIn(
-            "On 2026-01-01, **570** packages on PyPI depend on `qiskit` directly, and "
-            "**109** only through other packages.",
+            "On 2026-01-01, **570** packages on PyPI have a release that depends on "
+            "`qiskit` directly, and **109** only through other packages.",
             self.rendered(),
         )
 
@@ -77,6 +77,24 @@ class TestQiskitDependentsPage(TestCase):
         self.assertIn(
             '"subtitle":"570 direct and 109 indirect in total"', self.rendered()
         )
+
+    def test_the_totals_and_the_months_side_by_side(self):
+        """A line of the totals next to the bars"""
+        for month, direct, indirect in ((1, 500, 100), (2, 520, 104), (3, 570, 109)):
+            self.sample(month, direct, indirect)
+        page = self.rendered()
+        self.assertIn('<div class="grid" markdown>', page)
+        self.assertLess(
+            page.index('"text":"Dependent packages"'),
+            page.index('"text":"New dependent packages per month"'),
+        )
+
+    def test_one_sample_is_no_chart(self):
+        """And no empty grid either"""
+        self.sample(1, 570, 109)
+        page = self.rendered()
+        self.assertNotIn("vegalite", page)
+        self.assertNotIn('<div class="grid"', page)
 
     def test_not_sampled_yet(self):
         """A page all the same, since the navigation names it"""

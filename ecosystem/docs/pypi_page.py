@@ -61,7 +61,10 @@ class PypiPage(ProjectPage):
             )
         ]
         # this package's own dependents; GitHub's are the repository's, on the project page
-        charts.append(self.package_dependents_chart("pypi", self.package.package_name))
+        charts += [
+            self.package_dependents_totals("pypi", self.package.package_name),
+            self.package_dependents_chart("pypi", self.package.package_name),
+        ]
         return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):

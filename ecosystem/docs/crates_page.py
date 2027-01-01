@@ -55,6 +55,7 @@ class CratesPage(ProjectPage):
         )
         charts = [
             chart,
+            self.package_dependents_totals("crates", self.crate.package_name),
             self.package_dependents_chart("crates", self.crate.package_name),
         ]
         return [chart for chart in charts if not chart.is_empty]

@@ -13,6 +13,7 @@
 """A time graph of one column of `resources/metrics/*.csv`, as a `vegalite` block."""
 
 import json
+from datetime import date
 from dataclasses import dataclass, field
 
 from packaging.version import InvalidVersion, Version
@@ -68,6 +69,22 @@ class MetricsChart:
             chart.releases = metrics.releases.releases(member_id, section, packages[0])
         return chart
 
+    @classmethod
+    def totals(cls, metrics_file, rows: list[dict], kinds: dict, **kwargs):
+        """The totals of several kinds, {column: name}, a line each.
+
+        A line holds to the newest sample of the file: a file with a row only when the
+        value changed would end it at the last change.
+        """
+        chart = cls(**kwargs)
+        last = metrics_file.last_sampled()
+        for column, name in kinds.items():
+            kept = [row for row in rows if row.get(column) not in (None, "")]
+            if kept and last and kept[-1]["date"] < last.isoformat():
+                kept.append(kept[-1] | {"date": last.isoformat()})
+            chart.add(kept, column, name)
+        return chart
+
     @staticmethod
     def is_final(version: str) -> bool:
         """Not a pre-release or a dev release, which would crowd the markers"""
@@ -121,6 +138,18 @@ class MetricsChart:
         """The time axis, and how the tooltip names a point on it"""
         return {"field": "date", "type": "temporal", "title": None}
 
+    #: a chart spanning fewer days than this ticks once a day: Vega would tick hours
+    SHORT_SPAN = 21
+
+    def x_axis(self) -> dict:
+        """The first weeks of a weekly sample, labelled as days, not 06 AM and 06 PM"""
+        if not self.points:
+            return {}
+        first, last = (date.fromisoformat(day) for day in self.span())
+        if (last - first).days >= self.SHORT_SPAN:
+            return {}
+        return {"format": "%b %d", "tickCount": {"interval": "day"}}
+
     def spec(self) -> dict:
         """The Vega-Lite specification"""
         multiple = any("series" in p for p in self.points)
@@ -134,7 +163,7 @@ class MetricsChart:
             },
         ]
         encoding = {
-            "x": self.x(),
+            "x": self.x() | ({"axis": self.x_axis()} if self.x_axis() else {}),
             "y": {
                 "field": "value",
                 "type": "quantitative",
@@ -281,6 +310,10 @@ class MonthlyChange(MetricsChart):
                 self.points.append(point)
             previous = value
         return self
+
+    def x_axis(self) -> dict:
+        """A bar a month never ticks hours"""
+        return {}
 
     def span(self) -> tuple[str, str]:
         """A bar is a whole month, so the last one covers the days to its end"""

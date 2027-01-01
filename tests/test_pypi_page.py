@@ -215,6 +215,23 @@ class TestTheOverTimeSection(PypiPageTestCase):
         self.assertIn('"subtitle":"6 direct and 2 indirect in total"', page)
         self.assertNotIn("New GitHub dependents per month", page)
 
+    def test_the_package_dependents_are_lines_of_both_kinds(self):
+        """The totals, saying that deps.dev counts every release"""
+        for month, direct, indirect in ((1, 3, 1), (2, 4, 1)):
+            self.sample_dependents(month, direct, indirect)
+        page = self.rendered()
+        self.assertIn(
+            '"text":"Dependent packages","subtitle":"a package counts if any of its '
+            'releases depends on it"',
+            page,
+        )
+        self.assertIn('{"date":"2026-02-01","value":1,"series":"indirect"}', page)
+
+    def test_one_sample_is_no_line(self):
+        """The first sample, until the next week's"""
+        self.sample_dependents(1, 3, 1)
+        self.assertNotIn('"text":"Dependent packages"', self.rendered())
+
     def test_the_card_says_the_latest_counts(self):
         """Before there are months enough for a bar"""
         self.sample_dependents(1, 1234, 56)

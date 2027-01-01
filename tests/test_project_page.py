@@ -801,6 +801,23 @@ class TestTheOverTimeSection(ProjectPageTestCase):
         self.assertIn('"series":"repositories"', page)
         self.assertIn('"series":"packages"', page)
 
+    def test_the_dependents_are_lines_of_both_kinds_too(self):
+        """Their totals over time, held to the newest sample of anybody"""
+        for month, repositories in ((1, 3), (2, 4)):
+            github = GitHubData(
+                owner=OWNER,
+                repo=REPO,
+                total_dependent_repositories=repositories,
+                total_dependent_packages=1,
+            )
+            self.sample(date(2026, month, 1), github=github)
+        ProjectPage.metrics.files["github"].append(
+            [{"date": "2026-05-01", "member": "someone_else", "stars": "1"}]
+        )
+        page = self.rendered()
+        self.assertIn('"text":"GitHub dependents"', page)
+        self.assertIn('{"date":"2026-05-01","value":4,"series":"repositories"}', page)
+
     def test_the_contributors_are_bars(self):
         """A running total, so what it grew each month"""
         for month, contributors in ((1, 2), (2, 3), (3, 5)):
