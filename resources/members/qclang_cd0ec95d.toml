@@ -1,0 +1,63 @@
+name = "QCLang"
+url = "https://github.com/Asmodeus14/qclang"
+submission_number = 1540
+description = "Quantum programming language that checks function promises by exact simulation at compile time. Compiles to OpenQASM 3."
+contact_info = "singhabhay3145@gmail.com"
+labels = ["openqasm"]
+interfaces = ["Command-line interface (CLI)", "Web interface"]
+website = "https://asmodeus14.github.io/qclang/"
+category = "Tooling"
+documentation = "https://asmodeus14.github.io/qclang/docs/"
+packages = ["https://pypi.org/project/qclang"]
+uuid = "cd0ec95d-5b66-4757-8f0f-8d877d30609b"
+maturity = "experimental"
+status = "Early Project"
+
+[github]
+url = "https://github.com/Asmodeus14/qclang"
+owner = "Asmodeus14"
+repo = "qclang"
+homepage = "https://asmodeus14.github.io/qclang/"
+license = "Apache-2.0"
+description = "A quantum programming language that checks what your code promises: given/expect promises are verified by exact simulation on every..."
+created_at = 2026-01-21
+last_commit = 2026-12-31
+last_activity = 2026-12-31
+topics = [
+  "affine-types",
+  "compiler",
+  "openqasm",
+  "openqasm3",
+  "programming-language",
+  "qasm",
+  "qclang",
+  "qiskit",
+  "quantum-compiler",
+  "quantum-computing",
+  "quantum-programming",
+  "quantum-programming-language",
+  "rust",
+  "webassembly",
+]
+
+[badge]
+style = "flat"
+
+[[pypi]]
+package_name = "qclang"
+purl = "pkg:pypi/qclang"
+version = "0.5.1"
+last_release_date = 2026-12-31
+license = "Apache-2.0"
+description = "A quantum programming language that checks what your code promises. Compiles to OpenQASM 3."
+url = "https://pypi.org/project/qclang/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = ["https://pypi.org/user/Hello-max-cloud-ally1010/"]
+
+[[pypi.requires]]
+specifier = "<3,>=2.0"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_version = "LATEST"
