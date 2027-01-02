@@ -48,10 +48,36 @@ class QiskitDependentsPage:
             return f"[{cell(name)}](pypi/{name}.md)"
         return f"[{cell(name)}](https://pypi.org/project/{name}/)"
 
-    def step(self, text: str) -> str:
-        """One step of a stored path, `name version (requirement)`, with the name linked"""
-        name, _, rest = text.partition(" ")
-        return f"{self.link(name)} {cell(rest)}"
+    @staticmethod
+    def label(text: str) -> str:
+        """Text inside a Mermaid label: `<` and `>` as entities, not as tags"""
+        return text.replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
+
+    @classmethod
+    def graph(cls, name: str, version: str, paths: list[str]) -> list[str]:
+        """A Mermaid flowchart of the stored paths of one dependent, into Qiskit.
+
+        A node is a release (name and version), so paths through the same one merge; an
+        arrow carries the requirement it met.
+        """
+        nodes, edges = {(name, version): "n0"}, []
+        for path in paths:
+            previous = nodes[(name, version)]
+            for step in path.split(" > "):
+                step_name, step_version, *requirement = step.split(" ", 2)
+                node = nodes.setdefault((step_name, step_version), f"n{len(nodes)}")
+                edge = (previous, node, requirement[0][1:-1] if requirement else "")
+                if edge not in edges:
+                    edges.append(edge)
+                previous = node
+        lines = ["```mermaid", "flowchart LR"]
+        lines += [
+            f'  {i}["{cls.label(n)}<br>{cls.label(v)}"]' for (n, v), i in nodes.items()
+        ]
+        for start, end, requirement in edges:
+            arrow = f'-->|"{cls.label(requirement)}"|' if requirement else "-->"
+            lines.append(f"  {start} {arrow} {end}")
+        return lines + ["```"]
 
     def summary(self) -> list[str]:
         """The latest counts, and the charts of them over time and of each month's new"""
@@ -88,34 +114,29 @@ class QiskitDependentsPage:
             return lines
         return lines + ['<div class="grid" markdown>', "", *drawn, "</div>", ""]
 
-    def indirect_table(self) -> list[str]:
-        """A row per indirect dependent: the Qiskit it resolves to, and through what"""
+    def indirect_graphs(self) -> list[str]:
+        """A graph per indirect dependent, from its release to the Qiskit it resolves to"""
         rows = self.metrics.qiskit_indirect_dependents.read()
         if not rows:
             return []
         paths = {}
         for row in rows:
-            key = (row["dependent"], row["version"], row["qiskit_version"])
-            paths.setdefault(key, []).append(row["path"])
+            paths.setdefault((row["dependent"], row["version"]), []).append(row["path"])
         lines = [
             "## Indirect dependents",
             "",
-            "The shortest paths from the newest version of each that reaches Qiskit, as "
-            "deps.dev resolves it, with the requirement of every step in parentheses.",
+            "The shortest paths from the newest release of each that reaches Qiskit, as "
+            "deps.dev resolves it, with the requirement each step meets on its arrow.",
             "",
-            "| Package | Version | Qiskit | Through |",
-            "|:--|:--|:--|:--|",
         ]
-        for (name, version, qiskit_version), its_paths in paths.items():
-            through = "<br>".join(
-                " → ".join(self.step(step) for step in path.split(" > "))
-                for path in its_paths
-            )
-            lines.append(
-                f"| {self.link(name)} | {cell(version)} | {cell(qiskit_version)} "
-                f"| {through} |"
-            )
-        return lines + [""]
+        for (name, version), its_paths in paths.items():
+            lines += [
+                f"**{self.link(name)}** {cell(version)}",
+                "",
+                *self.graph(name, version, its_paths),
+                "",
+            ]
+        return lines
 
     def lines(self) -> list[str]:
         """The whole page"""
@@ -130,7 +151,7 @@ class QiskitDependentsPage:
             "only through an extra (`pip install something[qiskit]`) is not here.",
             "",
             *self.summary(),
-            *self.indirect_table(),
+            *self.indirect_graphs(),
         ]
 
     def write_page(self):

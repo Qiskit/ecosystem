@@ -103,22 +103,44 @@ class TestQiskitDependentsPage(TestCase):
         self.assertIn("deps.dev has not been sampled yet.", page)
         self.assertNotIn("## Indirect dependents", page)
 
-    def test_a_row_per_dependent_with_its_paths(self):
-        """The steps of a path as arrows, a path per line of the cell"""
+    def test_a_graph_per_dependent_with_its_paths(self):
+        """A node per release, the requirement on the arrow, as Mermaid text"""
         self.paths(
             ("kiwi", "apple 2.0 (~=2.0) > qiskit 2.6.3 (<3)"),
             ("kiwi", "lime 3.0 > qiskit 2.6.3"),
         )
         self.assertIn(
-            "| [kiwi](https://pypi.org/project/kiwi/) | 1.0 | 2.6.3 "
-            "| [apple](https://pypi.org/project/apple/) 2.0 (~=2.0) → "
-            "[qiskit](https://pypi.org/project/qiskit/) 2.6.3 (<3)"
-            "<br>[lime](https://pypi.org/project/lime/) 3.0 → "
-            "[qiskit](https://pypi.org/project/qiskit/) 2.6.3 |",
+            "\n".join(
+                [
+                    "**[kiwi](https://pypi.org/project/kiwi/)** 1.0",
+                    "",
+                    "```mermaid",
+                    "flowchart LR",
+                    '  n0["kiwi<br>1.0"]',
+                    '  n1["apple<br>2.0"]',
+                    '  n2["qiskit<br>2.6.3"]',
+                    '  n3["lime<br>3.0"]',
+                    '  n0 -->|"~=2.0"| n1',
+                    '  n1 -->|"#lt;3"| n2',
+                    "  n0 --> n3",
+                    "  n3 --> n2",
+                    "```",
+                ]
+            ),
             self.rendered(),
         )
 
+    def test_paths_through_the_same_release_merge(self):
+        """A release is one node, and an arrow is drawn once"""
+        self.paths(
+            ("kiwi", "apple 2.0 > qiskit 2.6.3"),
+            ("kiwi", "apple 2.0 > lime 3.0 > qiskit 2.6.3"),
+        )
+        page = self.rendered()
+        self.assertEqual(1, page.count('["apple<br>2.0"]'))
+        self.assertEqual(1, page.count("n0 --> n1"))
+
     def test_a_member_package_links_to_its_page(self):
         """Rather than to PyPI"""
-        self.paths(("kiwi", "apple 2.0 > qiskit 2.6.3"))
-        self.assertIn("[apple](pypi/apple.md) 2.0", self.rendered({"apple"}))
+        self.paths(("apple", "lime 2.0 > qiskit 2.6.3"))
+        self.assertIn("**[apple](pypi/apple.md)** 1.0", self.rendered({"apple"}))
