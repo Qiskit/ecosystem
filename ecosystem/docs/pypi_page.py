@@ -13,6 +13,8 @@
 
 """Pages in https://qiskit.github.io/ecosystem/pypi/<package-name>"""
 
+from packaging.utils import canonicalize_name
+
 from ecosystem.docs.metrics_chart import MetricsChart
 from ecosystem.docs import command_block
 from ecosystem.docs.card import (
@@ -21,10 +23,15 @@ from ecosystem.docs.card import (
     qiskit_compatibility,
 )
 from .project_page import ProjectPage
+from .qiskit_dependents_page import DependencyGraph
 
 
 class PypiPage(ProjectPage):
     """represents a markdown file in docs/pypi/"""
+
+    #: the PyPI names with a page here, for the graphs to link; set by
+    #: `generate_project_pages`, which knows them all before writing any
+    ecosystem: set[str] = frozenset()
 
     def __init__(self, package, project, filename):
         """each of the files in docs/pypi/*.md"""
@@ -40,8 +47,36 @@ class PypiPage(ProjectPage):
         lines += self.general_summary()
         lines += self.over_time()
         lines += qiskit_compatibility(self.package, heading=True)
+        lines += self.through_other_packages()
         # lines += self.checkups()
         return lines
+
+    def through_other_packages(self):
+        """The graph of how the package reaches Qiskit, if it does only through others"""
+        name = canonicalize_name(self.package.package_name)
+        rows = [
+            row
+            for row in self.metrics.qiskit_indirect_dependents.read()
+            if canonicalize_name(row["dependent"]) == name
+        ]
+        if not rows:
+            return []
+        graphs = DependencyGraph(
+            self.ecosystem, self.metrics.qiskit_indirect_newest.read()
+        )
+        first = rows[0]
+        return [
+            "\n---\n### :material-graph-outline: Qiskit through other packages\n",
+            f"deps.dev resolves {first['version']} to Qiskit {first['qiskit_version']} "
+            "only through other packages. The shortest paths, with the requirement each "
+            f"step meets on its arrow. {DependencyGraph.LEGEND} See "
+            "[all the Qiskit dependents](qiskit-dependents.md).",
+            "",
+            *graphs.lines(
+                first["dependent"], first["version"], [r["path"] for r in rows]
+            ),
+            "",
+        ]
 
     def charts(self):
         """The time graphs of this package, out of `metrics/pypi*.csv`"""

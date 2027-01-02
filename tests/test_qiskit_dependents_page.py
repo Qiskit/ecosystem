@@ -10,7 +10,7 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
-"""Tests for the `qiskit-dependents.md` page"""
+"""Tests for the `pypi/qiskit-dependents.md` page"""
 
 import shutil
 import tempfile
@@ -138,7 +138,7 @@ class TestQiskitDependentsPage(TestCase):
         page = self.rendered({"Qiskit_Aer"})
         self.assertIn('  n1(["qiskit-aer<br>0.18.4"])', page)
         self.assertIn(
-            '  click n1 href "../pypi/Qiskit_Aer/" "qiskit-aer in the Qiskit ecosystem"',
+            '  click n1 href "../Qiskit_Aer/" "qiskit-aer in the Qiskit ecosystem"',
             page,
         )
         self.assertIn('  n0["kiwi<br>1.0"]', page)
@@ -200,4 +200,4 @@ class TestQiskitDependentsPage(TestCase):
     def test_a_member_package_links_to_its_page(self):
         """Rather than to PyPI"""
         self.paths(("apple", "lime 2.0 > qiskit 2.6.3"))
-        self.assertIn("**[apple](pypi/apple.md)** 1.0", self.rendered({"apple"}))
+        self.assertIn("**[apple](apple.md)** 1.0", self.rendered({"apple"}))

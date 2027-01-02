@@ -240,3 +240,42 @@ class TestTheOverTimeSection(PypiPageTestCase):
             "([deps.dev](https://deps.dev/pypi/banana))",
             self.rendered(),
         )
+
+
+class TestQiskitThroughOtherPackages(PypiPageTestCase):
+    """The graph of the Qiskit dependents page, on the page of a dependent in it"""
+
+    def setUp(self) -> None:
+        super().setUp()
+        ProjectPage.metrics.qiskit_indirect_dependents.write(
+            [
+                {
+                    "dependent": "banana",
+                    "version": "1.0.0",
+                    "qiskit_version": "2.6.3",
+                    "path": "qiskit-aer 0.18.4 (<0.19) > qiskit 2.6.3 (<3)",
+                }
+            ]
+        )
+
+    def test_a_package_reaching_qiskit_through_others_has_its_graph(self):
+        """Linking the page of them all"""
+        page = self.rendered()
+        self.assertIn(
+            "### :material-graph-outline: Qiskit through other packages", page
+        )
+        self.assertIn('n0["banana<br>1.0.0"]', page)
+        self.assertIn("[all the Qiskit dependents](qiskit-dependents.md)", page)
+
+    def test_the_ecosystem_packages_on_the_way_are_rounded(self):
+        """As on the Qiskit dependents page, the same directory"""
+        with patch.object(PypiPage, "ecosystem", {"qiskit-aer"}):
+            page = self.rendered()
+        self.assertIn('  click n1 href "../qiskit-aer/"', page)
+
+    def test_a_package_that_is_not_an_indirect_dependent_has_none(self):
+        """Most of them: they depend on Qiskit directly, or not at all"""
+        page = "\n".join(
+            self.page(PyPIData(package_name="cherry")).generate_all_lines()
+        )
+        self.assertNotIn("through other packages", page)

@@ -10,7 +10,7 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
-"""The `qiskit-dependents.md` page: who depends on Qiskit, and how the indirect ones do"""
+"""The `pypi/qiskit-dependents.md` page: who depends on Qiskit, how the indirect ones do"""
 
 import mkdocs_gen_files
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
@@ -24,38 +24,30 @@ from ecosystem.metrics import MetricsStorage
 from ecosystem.qiskit_requirement import QiskitReleases
 
 
-class QiskitDependentsPage:
-    """Qiskit's dependents as deps.dev counts them, and the paths of the indirect ones"""
+class DependencyGraph:
+    """Mermaid flowcharts of how a dependent reaches Qiskit, for the pages in `pypi/`"""
 
-    FILENAME = "qiskit-dependents.md"
+    #: what the shapes and colors say, for a page to put next to the graphs
+    LEGEND = (
+        "A rounded box is a package in the Qiskit ecosystem, and opens its page. Green is "
+        "the newest release of its package, yellow a Qiskit 2 release that is not the "
+        "newest, both as of the sample. A thick yellow arrow is a requirement that rules "
+        "out the newest release of where it points: what holds it back."
+    )
 
-    def __init__(self, metrics: MetricsStorage, members: set[str] = frozenset()):
+    def __init__(self, members: set[str], newest: dict[str, str]):
         """
         Args:
-            metrics: the `resources/metrics/` files.
             members: the PyPI names that have a page of their own, to link them.
+            newest: {package: its newest release}, `qiskit_indirect_newest.csv`.
         """
-        self.metrics = metrics
         # deps.dev names are normalized, member files are not always
         self.pages = {canonicalize_name(name): name for name in members}
-        self.newest = metrics.qiskit_indirect_newest.read()
-
-    @property
-    def series(self) -> list[dict]:
-        """Qiskit's weekly counts, oldest first"""
-        return self.metrics.dependents["pypi"].series(
-            QiskitReleases.MEMBER, QiskitReleases.PACKAGE
-        )
+        self.newest = newest
 
     def page(self, name: str) -> str | None:
         """The name of the package's page here, if it is a member's"""
         return self.pages.get(canonicalize_name(name))
-
-    def link(self, name: str) -> str:
-        """A package, linked to its page here if it has one, or to PyPI"""
-        if self.page(name):
-            return f"[{cell(name)}](pypi/{self.page(name)}.md)"
-        return f"[{cell(name)}](https://pypi.org/project/{name}/)"
 
     @staticmethod
     def label(text: str) -> str:
@@ -84,10 +76,10 @@ class QiskitDependentsPage:
         if not page:
             lines = [f"  {node_id}[{text}]"]
         else:
-            # relative to this page's URL, `qiskit-dependents/`
+            # relative to a page in `pypi/`, as the URLs are `pypi/<name>/`
             lines = [
                 f"  {node_id}([{text}])",
-                f'  click {node_id} href "../pypi/{page}/" "{self.label(name)} in the '
+                f'  click {node_id} href "../{page}/" "{self.label(name)} in the '
                 'Qiskit ecosystem"',
             ]
         if self.node_class(name, version):
@@ -107,7 +99,7 @@ class QiskitDependentsPage:
         except (InvalidSpecifier, InvalidVersion):
             return False
 
-    def graph(self, name: str, version: str, paths: list[str]) -> list[str]:
+    def lines(self, name: str, version: str, paths: list[str]) -> list[str]:
         """A Mermaid flowchart of the stored paths of one dependent, into Qiskit.
 
         A node is a release (name and version), so paths through the same one merge; an
@@ -138,6 +130,35 @@ class QiskitDependentsPage:
             # Mermaid numbers the arrows in the order they are written
             lines.append(f"  linkStyle {','.join(forcing)} {self.FORCING}")
         return lines + ["```"]
+
+
+class QiskitDependentsPage:
+    """Qiskit's dependents as deps.dev counts them, and the paths of the indirect ones"""
+
+    #: under "in PyPI" on the left, as it is about PyPI only
+    FILENAME = "pypi/qiskit-dependents.md"
+
+    def __init__(self, metrics: MetricsStorage, members: set[str] = frozenset()):
+        """
+        Args:
+            metrics: the `resources/metrics/` files.
+            members: the PyPI names that have a page of their own, to link them.
+        """
+        self.metrics = metrics
+        self.graphs = DependencyGraph(members, metrics.qiskit_indirect_newest.read())
+
+    @property
+    def series(self) -> list[dict]:
+        """Qiskit's weekly counts, oldest first"""
+        return self.metrics.dependents["pypi"].series(
+            QiskitReleases.MEMBER, QiskitReleases.PACKAGE
+        )
+
+    def link(self, name: str) -> str:
+        """A package, linked to its page here if it has one, or to PyPI"""
+        if self.graphs.page(name):
+            return f"[{cell(name)}]({self.graphs.page(name)}.md)"
+        return f"[{cell(name)}](https://pypi.org/project/{name}/)"
 
     def summary(self) -> list[str]:
         """The latest counts, and the charts of them over time and of each month's new"""
@@ -186,18 +207,15 @@ class QiskitDependentsPage:
             "## Indirect dependents",
             "",
             "The shortest paths from the newest release of each that reaches Qiskit, as "
-            "deps.dev resolves it, with the requirement each step meets on its arrow. A "
-            "rounded box is a package in the Qiskit ecosystem, and opens its page. Green "
-            "is the newest release of its package, yellow a Qiskit 2 release that is not "
-            "the newest, both as of the sample. A thick yellow arrow is a requirement "
-            "that rules out the newest release of where it points: what holds it back.",
+            "deps.dev resolves it, with the requirement each step meets on its arrow. "
+            + DependencyGraph.LEGEND,
             "",
         ]
         for (name, version), its_paths in paths.items():
             lines += [
                 f"**{self.link(name)}** {cell(version)}",
                 "",
-                *self.graph(name, version, its_paths),
+                *self.graphs.lines(name, version, its_paths),
                 "",
             ]
         return lines
