@@ -115,6 +115,17 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                     unit="new stars",
                 )
             )
+            github = self.metrics.files["github"]
+            charts.append(
+                MetricsChart.totals(
+                    github,
+                    github.series(member_id),
+                    self.GITHUB_DEPENDENTS,
+                    title="GitHub dependents",
+                    unit="dependents",
+                    subtitle="repositories and packages whose manifest names it",
+                )
+            )
             charts.append(self.dependents_chart())
             charts.append(
                 MonthlyChange.from_metrics(
@@ -143,32 +154,69 @@ class ProjectPage:  # pylint: disable=redefined-outer-name,too-many-public-metho
                 )
         return [chart for chart in charts if not chart.is_empty]
 
-    def dependents_chart(self) -> MonthlyChange:
-        """What the GitHub dependents grew each month, repositories and packages stacked.
+    GITHUB_DEPENDENTS = {
+        "dependent_repositories": "repositories",
+        "dependent_packages": "packages",
+    }
 
-        A current count like the stars, so bars too. The subtitle names the two totals
-        apart: a sum of repositories and packages is no number anybody reads.
-        """
+    def dependents_chart(self) -> MonthlyChange:
+        """What the GitHub dependents grew each month, repositories and packages stacked"""
         github = self.metrics.files["github"]
-        rows = github.series(self.project.name_id)
-        chart = (
-            MonthlyChange(
-                title="New GitHub dependents per month",
-                unit="new dependents",
-                sampled=github.months,
-            )
-            .add(rows, "dependent_repositories", "repositories")
-            .add(rows, "dependent_packages", "packages")
+        return MonthlyChange.stacked(
+            github,
+            github.series(self.project.name_id),
+            self.GITHUB_DEPENDENTS,
+            title="New GitHub dependents per month",
+            unit="new dependents",
         )
-        latest = {
-            column: next((int(r[column]) for r in reversed(rows) if r.get(column)), 0)
-            for column in ("dependent_repositories", "dependent_packages")
-        }
-        chart.subtitle = (
-            f"{latest['dependent_repositories']:,} repositories and "
-            f"{latest['dependent_packages']:,} packages in total"
+
+    #: where the dependents of a package are counted, by registry section
+    DEPENDENTS_OF = {
+        "pypi": ("deps.dev", "https://deps.dev/pypi/{}"),
+        "crates": ("crates.io", "https://crates.io/crates/{}/reverse_dependencies"),
+    }
+    #: what makes a dependent, by registry section: deps.dev keeps every release, so a
+    #: package that dropped it still counts, and crates.io only the newest
+    COUNTED = {
+        "pypi": "a package counts if any of its releases depends on it",
+        "crates": "a crate counts if its newest release depends on it",
+    }
+
+    def package_dependents_totals(self, section: str, package: str) -> MetricsChart:
+        """The dependents of a package over time, direct and indirect"""
+        dependents = self.metrics.dependents[section]
+        return MetricsChart.totals(
+            dependents,
+            dependents.series(self.project.name_id, package),
+            {"direct": "direct", "indirect": "indirect"},
+            title="Dependent packages",
+            unit="dependents",
+            subtitle=self.COUNTED[section],
         )
-        return chart
+
+    def package_dependents_chart(self, section: str, package: str) -> MonthlyChange:
+        """What the dependents of a package grew each month, direct and indirect"""
+        dependents = self.metrics.dependents[section]
+        return MonthlyChange.stacked(
+            dependents,
+            dependents.series(self.project.name_id, package),
+            {"direct": "direct", "indirect": "indirect"},
+            title="New dependent packages per month",
+            unit="new dependents",
+        )
+
+    def package_dependents_lines(self, section: str, package: str) -> list[str]:
+        """The latest dependents counts of a package, as a card line, or nothing"""
+        rows = self.metrics.dependents[section].series(self.project.name_id, package)
+        if not rows:
+            return []
+        last = rows[-1]
+        where, url = self.DEPENDENTS_OF[section]
+        return [
+            f":material-graph-outline: **Dependents** {int(last['direct']):,} direct, "
+            f"{int(last['indirect']):,} indirect ([{where}]({url.format(package)}))",
+            "",
+        ]
 
     def over_time(self):
         """Over time section: the charts, side by side"""

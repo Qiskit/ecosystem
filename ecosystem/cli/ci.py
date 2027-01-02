@@ -17,11 +17,16 @@ import sys
 import os
 from pathlib import Path
 
+from packaging.utils import canonicalize_name
 from slugify import slugify
 
 from ecosystem.check import checker_nodeid, parse_exclusions
+from ecosystem.crates import CratesDependents
 from ecosystem.dao import DAO
+from ecosystem.deps_dev import DepsDevPackage
+from ecosystem.error_handling import EcosystemError
 from ecosystem.metrics import MetricsStorage
+from ecosystem.qiskit_requirement import QiskitReleases
 from ecosystem.submission_parser import parse_submission_issue
 from ecosystem.error_handling import set_actions_output
 from ecosystem.validation import validate_member
@@ -142,6 +147,112 @@ class CliCI:
                     print("::endgroup::")
             if exit_failed:
                 sys.exit(report.exitcode)
+
+    @staticmethod
+    def update_dependents(
+        resources_dir: str | None = None, every_days: int = 7
+    ) -> None:
+        """Samples the dependents of every package, and Qiskit's indirect ones.
+
+        deps.dev's for PyPI, crates.io's for crates. Weekly: a PyPI package costs a
+        request per version. A package that could not be fetched gets no row, and
+        Qiskit's paths stay as they were if any failed.
+
+        Args:
+            every_days: do nothing when the newest sample is younger than this, so the
+             daily workflow runs it once a week. 0 always runs.
+        """
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
+        metrics = MetricsStorage(resources_dir)
+        today = MetricsStorage.today()
+        last = metrics.dependents["pypi"].last_sampled()
+        if last and (today - last).days < every_days:
+            print(f"dependents sampled on {last}, next one after {every_days} days")
+            return
+
+        counters = {
+            "pypi": lambda name: DepsDevPackage("pypi", name).counts(),
+            "crates": CratesDependents().counts,
+        }
+
+        def sample(member_id, section, name):
+            try:
+                counts = counters[section](name)
+            except EcosystemError as error:
+                print(f"::warning::dependents of {name} ({section}): {error}")
+                return
+            metrics.dependents[section].append(
+                [
+                    {
+                        "date": today.isoformat(),
+                        "member": member_id,
+                        "package": name,
+                        "direct": counts.direct,
+                        "indirect": counts.indirect,
+                    }
+                ]
+            )
+
+        members = DAO(path=resources_dir).get_all()
+        for member in members:
+            if member.is_alumni:
+                continue
+            for section in metrics.dependents:
+                for package in getattr(member, section, None) or []:
+                    sample(member.name_id, section, package.package_name)
+        sample(QiskitReleases.MEMBER, "pypi", QiskitReleases.PACKAGE)
+        metrics.compact()
+        current = {
+            canonicalize_name(package.package_name): package.version
+            for member in members
+            for package in member.pypi or []
+            if package.version
+        }
+        CliCI._qiskit_indirect_dependents(metrics, current)
+
+    @staticmethod
+    def _qiskit_indirect_dependents(metrics: MetricsStorage, current=None):
+        """Rewrites `qiskit_indirect_dependents.csv` and the newest release of every
+        package on its paths, or leaves both if anything failed.
+
+        Args:
+            current: {normalized PyPI name: version} of the members' packages. deps.dev
+             lists an older release than the current one for most, so the current one is
+             tried first, and kept when it still reaches Qiskit only through others.
+        """
+        qiskit = DepsDevPackage("pypi", QiskitReleases.PACKAGE)
+        rows, names = [], set()
+        try:
+            for name, version in sorted(qiskit.indirect_dependents().items()):
+                qiskit_version, paths = qiskit.paths_from(name, version)
+                newer = (current or {}).get(canonicalize_name(name))
+                if newer and newer != version:
+                    newer_qiskit, newer_paths = qiskit.paths_from(name, newer)
+                    if newer_paths and all(len(p.steps) > 1 for p in newer_paths):
+                        version, qiskit_version, paths = (
+                            newer,
+                            newer_qiskit,
+                            newer_paths,
+                        )
+                for path in paths:
+                    rows.append(
+                        {
+                            "dependent": name,
+                            "version": version,
+                            "qiskit_version": qiskit_version,
+                            "path": str(path),
+                        }
+                    )
+                    names |= {name} | {step[0] for step in path.steps}
+            newest = {name: DepsDevPackage("pypi", name).newest() for name in names}
+        except EcosystemError as error:
+            print(f"::warning::Qiskit's indirect dependents stay as they were: {error}")
+            return
+        metrics.qiskit_indirect_dependents.write(rows)
+        metrics.qiskit_indirect_newest.write(newest)
 
     @staticmethod
     def update_member_data(

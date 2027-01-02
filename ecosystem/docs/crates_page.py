@@ -43,7 +43,7 @@ class CratesPage(ProjectPage):
         return lines
 
     def charts(self):
-        """The time graph of this crate, out of `metrics/crates.csv`"""
+        """The time graphs of this crate, out of `metrics/crates*.csv`"""
         chart = MonthlyChange.from_metrics(
             self.metrics,
             "crates",
@@ -53,7 +53,12 @@ class CratesPage(ProjectPage):
             title="Downloads per month",
             unit="downloads",
         )
-        return [] if chart.is_empty else [chart]
+        charts = [
+            chart,
+            self.package_dependents_totals("crates", self.crate.package_name),
+            self.package_dependents_chart("crates", self.crate.package_name),
+        ]
+        return [chart for chart in charts if not chart.is_empty]
 
     def general_summary(self):
         return (
@@ -76,6 +81,9 @@ class CratesPage(ProjectPage):
         """The crate as crates.io describes it"""
         card = CratesPackageCard.from_crates_data(self.crate)
         card.title = None
+        card.body_lines += self.package_dependents_lines(
+            "crates", self.crate.package_name
+        )
         return card.generate()
 
     def project_card(self):

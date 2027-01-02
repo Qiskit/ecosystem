@@ -13,7 +13,9 @@
 """Tests for the time graphs of the metrics, in ecosystem/docs/metrics_chart.py"""
 
 import json
+from datetime import date
 from unittest import TestCase
+from unittest.mock import Mock
 
 from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
 
@@ -118,6 +120,21 @@ class TestMonthlyChange(TestCase):
         """The running total is one number, not a second axis"""
         self.assertEqual(16, self.chart({"2026-01"}).total)
 
+    def test_stacked_kinds_are_totalled_apart(self):
+        """A sum of direct and indirect dependents is no number anybody reads"""
+        rows = [
+            {"date": "2026-01-01", "direct": "3", "indirect": "1"},
+            {"date": "2026-02-01", "direct": "5", "indirect": "2"},
+        ]
+        sampled = Mock(months={"2026-01", "2026-02"})
+        kinds = {"direct": "direct", "indirect": "indirect"}
+        chart = MonthlyChange.stacked(sampled, rows, kinds, title="t", unit="u")
+        self.assertEqual(["5 direct and 2 indirect in total"], chart.subtitles())
+        self.assertEqual(
+            [("direct", 2), ("indirect", 1)],
+            [(p["series"], p["value"]) for p in chart.points],
+        )
+
     def test_bars_by_month(self):
         """A bar per month, on a month axis"""
         spec = self.chart({"2026-01", "2026-02"}).spec()
@@ -197,3 +214,57 @@ class TestTheAxis(TestCase):
         ]
         chart.add(rows, "a", "a").add(rows, "b", "b")
         self.assertEqual((0, 5), chart.extent())
+
+
+class TestTotals(TestCase):
+    """Several totals over time, a line each"""
+
+    ROWS = [
+        {"date": "2026-01-01", "direct": "3", "indirect": "1"},
+        {"date": "2026-02-01", "direct": "5", "indirect": ""},
+    ]
+
+    def chart(self, last):
+        """The `ROWS`, in a file whose newest sample is `last`"""
+        sampled = Mock(last_sampled=Mock(return_value=date.fromisoformat(last)))
+        kinds = {"direct": "direct", "indirect": "indirect"}
+        return MetricsChart.totals(sampled, self.ROWS, kinds, title="t", unit="u")
+
+    def test_a_line_per_kind_holds_to_the_newest_sample(self):
+        """An empty cell is no point, and the last value holds until the file's end"""
+        self.assertEqual(
+            [
+                ("2026-01-01", 3, "direct"),
+                ("2026-02-01", 5, "direct"),
+                ("2026-03-01", 5, "direct"),
+                ("2026-01-01", 1, "indirect"),
+                ("2026-03-01", 1, "indirect"),
+            ],
+            [
+                (p["date"], p["value"], p["series"])
+                for p in self.chart("2026-03-01").points
+            ],
+        )
+
+    def test_a_line_sampled_up_to_the_end_is_as_it_is(self):
+        """Only `indirect`, whose February cell is empty, is held"""
+        points = self.chart("2026-02-01").points
+        self.assertEqual(["direct", "direct"], [p["series"] for p in points[:2]])
+        self.assertEqual(4, len(points))
+
+
+class TestTheTimeAxis(TestCase):
+    """Vega ticks hours on a chart of a few days"""
+
+    def chart(self, *days):
+        """A line through those days of January"""
+        rows = [{"date": f"2027-01-{day:02d}", "n": "1"} for day in days]
+        return MetricsChart("t", "u").add(rows, "n").spec()["layer"][0]["encoding"]["x"]
+
+    def test_a_week_ticks_by_day(self):
+        """The first weeks of a weekly sample"""
+        self.assertEqual({"interval": "day"}, self.chart(1, 8)["axis"]["tickCount"])
+
+    def test_a_longer_span_is_left_to_vega(self):
+        """Months and years label themselves well"""
+        self.assertNotIn("axis", self.chart(1, 30))

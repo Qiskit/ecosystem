@@ -17,7 +17,8 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from tests.common import named, names
-from ecosystem.crates import CratesData, HEADERS
+from ecosystem.crates import CratesData, CratesDependents, HEADERS
+from ecosystem.deps_dev import Dependents
 from ecosystem.error_handling import EcosystemError
 from ecosystem.license import License
 from ecosystem.member import Member
@@ -310,3 +311,91 @@ class TestCratesOnTheMember(CratesTestCase):
             named(member.crates, "banana_parser").to_dict(),
             named(read_back.crates, "banana_parser").to_dict(),
         )
+
+
+def reverse_dependencies(graph):
+    """`request_json` as crates.io answers `reverse_dependencies`: {crate: {dependent: kind}}"""
+
+    def request(url, **_):
+        name = url.split("/crates/")[1].split("/")[0]
+        per_page = int(url.split("per_page=")[1].split("&")[0])
+        page = int(url.split("&page=")[1])
+        dependents = sorted(graph.get(name, {}).items())
+        shown = dependents[(page - 1) * per_page : page * per_page]
+        return {
+            "dependencies": [
+                {"version_id": i, "kind": kind} for i, (_, kind) in enumerate(shown)
+            ],
+            "versions": [
+                {"id": i, "crate": crate} for i, (crate, _) in enumerate(shown)
+            ],
+            "meta": {"total": len(dependents)},
+        }
+
+    return patch("ecosystem.crates.request_json", side_effect=request)
+
+
+class TestCratesDependents(TestCase):
+    """crates.io's reverse dependencies, walked for the indirect ones"""
+
+    def counts(self, graph, name="banana_parser"):
+        """The counts of `name`, with crates.io answering out of `graph`"""
+        with reverse_dependencies(graph) as request:
+            counts = CratesDependents().counts(name)
+        return counts, request
+
+    def test_the_dependents_of_the_dependents_are_indirect(self):
+        """Each crate once, even when it depends on both"""
+        graph = {
+            "banana_parser": {"apple": "normal", "kiwi": "normal"},
+            "apple": {"lime": "normal", "kiwi": "normal"},
+            "lime": {"fig": "build"},
+        }
+        self.assertEqual(Dependents(direct=2, indirect=2), self.counts(graph)[0])
+
+    def test_a_dev_dependency_is_no_dependent(self):
+        """A crate testing with ours does not install it"""
+        graph = {"banana_parser": {"apple": "dev"}, "apple": {"kiwi": "normal"}}
+        self.assertEqual(Dependents(direct=0, indirect=0), self.counts(graph)[0])
+
+    def test_a_cycle_ends(self):
+        """oq3_semantics and oq3_source_file depend on each other, through versions"""
+        graph = {
+            "banana_parser": {"apple": "normal"},
+            "apple": {"kiwi": "normal", "banana_parser": "normal"},
+            "kiwi": {"apple": "normal"},
+        }
+        self.assertEqual(Dependents(direct=1, indirect=1), self.counts(graph)[0])
+
+    def test_every_page(self):
+        """crates.io gives a hundred at a time"""
+        graph = {"banana_parser": {f"crate{i}": "normal" for i in range(5)}}
+        with patch.object(CratesDependents, "PER_PAGE", 2):
+            counts, request = self.counts(graph)
+        self.assertEqual(5, counts.direct)
+        pages = [c for c in request.call_args_list if "/banana_parser/" in c.args[0]]
+        self.assertEqual(3, len(pages))
+
+    def test_politely_and_with_a_user_agent(self):
+        """A request a second, and crates.io answers 403 without a User-Agent"""
+        _, request = self.counts({})
+        self.assertEqual(HEADERS, request.call_args.kwargs["headers"])
+        self.assertEqual(1, request.call_args.kwargs["delay"])
+
+    def test_a_crate_is_asked_once_a_run(self):
+        """The members' crates share most of their dependents"""
+        graph = {"banana_parser": {"apple": "normal"}, "cherry": {"apple": "normal"}}
+        with reverse_dependencies(graph) as request:
+            dependents = CratesDependents()
+            dependents.counts("banana_parser")
+            dependents.counts("cherry")
+        self.assertEqual(3, request.call_count)
+
+    def test_too_many_to_walk_is_an_error(self):
+        """Rather than hours of requests, and no row"""
+        graph = {"banana_parser": {"apple": "normal"}}
+        graph |= {f"c{i}": {f"c{i + 1}": "normal"} for i in range(10)}
+        graph["apple"] = {"c0": "normal"}
+        with patch.object(CratesDependents, "MAX_WALKED", 5):
+            with self.assertRaises(EcosystemError):
+                self.counts(graph)

@@ -31,6 +31,10 @@ jobs:
         python manager.py members update_urls
         python manager.py ci create_sections
         python manager.py ci update_member_data
+    - name: Update dependents (weekly)
+      # deps.dev down is no reason to lose the day's data
+      continue-on-error: true
+      run: python manager.py ci update_dependents
     - name: Run taplo formatter on TOML files
       run: taplo fmt resources/*.toml resources/members/*.toml
     - name: Commit data

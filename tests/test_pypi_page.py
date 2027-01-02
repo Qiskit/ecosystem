@@ -14,7 +14,6 @@
 
 import shutil
 import tempfile
-from datetime import date
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
@@ -193,15 +192,126 @@ class TestThePypiPage(PypiPageTestCase):
 class TestTheOverTimeSection(PypiPageTestCase):
     """The time graphs of a package page"""
 
-    def test_the_repository_dependents_are_charted_too(self):
-        """GitHub counts them per repository, so the package page shows the project's"""
-        page = self.page()
-        for month, repositories in ((1, 3), (2, 4), (3, 6)):
-            github = GitHubData(
-                owner=OWNER, repo=REPO, total_dependent_repositories=repositories
-            )
-            member = Member(name="Banana", uuid=UUID, github=github)
-            ProjectPage.metrics.record(
-                page.project.name_id, member, date(2026, month, 1)
-            )
-        self.assertIn('"text":"New GitHub dependents per month"', self.rendered())
+    def sample_dependents(self, month, direct, indirect):
+        """deps.dev's counts of the package, as `ci update_dependents` appends them"""
+        ProjectPage.metrics.dependents["pypi"].append(
+            [
+                {
+                    "date": f"2026-{month:02d}-01",
+                    "member": self.page().project.name_id,
+                    "package": "banana",
+                    "direct": direct,
+                    "indirect": indirect,
+                }
+            ]
+        )
+
+    def test_the_package_dependents_are_bars_of_both_kinds(self):
+        """deps.dev counts them per package; GitHub's are the project page's"""
+        for month, direct, indirect in ((1, 3, 1), (2, 4, 1), (3, 6, 2)):
+            self.sample_dependents(month, direct, indirect)
+        page = self.rendered()
+        self.assertIn('"text":"New dependent packages per month"', page)
+        self.assertIn('"subtitle":"6 direct and 2 indirect in total"', page)
+        self.assertNotIn("New GitHub dependents per month", page)
+
+    def test_the_package_dependents_are_lines_of_both_kinds(self):
+        """The totals, saying that deps.dev counts every release"""
+        for month, direct, indirect in ((1, 3, 1), (2, 4, 1)):
+            self.sample_dependents(month, direct, indirect)
+        page = self.rendered()
+        self.assertIn(
+            '"text":"Dependent packages","subtitle":"a package counts if any of its '
+            'releases depends on it"',
+            page,
+        )
+        self.assertIn('{"date":"2026-02-01","value":1,"series":"indirect"}', page)
+
+    def test_one_sample_is_no_line(self):
+        """The first sample, until the next week's"""
+        self.sample_dependents(1, 3, 1)
+        self.assertNotIn('"text":"Dependent packages"', self.rendered())
+
+    def test_the_card_says_the_latest_counts(self):
+        """Before there are months enough for a bar"""
+        self.sample_dependents(1, 1234, 56)
+        self.assertIn(
+            "**Dependents** 1,234 direct, 56 indirect "
+            "([deps.dev](https://deps.dev/pypi/banana))",
+            self.rendered(),
+        )
+
+
+class TestQiskitThroughOtherPackages(PypiPageTestCase):
+    """The graph of the Qiskit dependents page, on the page of a dependent in it"""
+
+    def setUp(self) -> None:
+        super().setUp()
+        ProjectPage.metrics.qiskit_indirect_dependents.write(
+            [
+                {
+                    "dependent": "banana",
+                    "version": "1.0.0",
+                    "qiskit_version": "2.6.3",
+                    "path": "qiskit-aer 0.18.4 (<0.19) > qiskit 2.6.3 (<3)",
+                }
+            ]
+        )
+
+    def test_a_package_reaching_qiskit_through_others_has_its_graph(self):
+        """Linking the page of them all"""
+        page = self.rendered()
+        self.assertIn(
+            "### :material-graph-outline: Qiskit through other packages", page
+        )
+        self.assertIn('n0["banana<br>1.0.0"]', page)
+        self.assertIn("[all the Qiskit dependents](qiskit-dependents.md)", page)
+
+    def test_the_ecosystem_packages_on_the_way_are_rounded(self):
+        """As on the Qiskit dependents page, the same directory"""
+        with patch.object(PypiPage, "ecosystem", {"qiskit-aer"}):
+            page = self.rendered()
+        self.assertIn('  click n1 href "../qiskit-aer/"', page)
+
+    def test_a_qiskit_compatibility_section_out_of_the_paths(self):
+        """What the packages it reaches Qiskit through ask, saying which release"""
+        page = self.rendered()
+        self.assertIn("### :simple-qiskit: Qiskit compatibility", page)
+        self.assertIn("| Requires | Needed by | V1 | V2 | Highest supported |", page)
+        self.assertIn("| <3 | through `qiskit-aer<0.19` |", page)
+        self.assertIn(
+            "It requires Qiskit only through other packages, so this is what they ask, "
+            "as deps.dev resolves 1.0.0.",
+            page,
+        )
+
+    def test_an_older_release_than_the_current_one_is_said(self):
+        """deps.dev lags behind new releases, by weeks"""
+        page = self.rendered(self.package(version="1.1.0"))
+        self.assertIn(
+            "as deps.dev resolves 1.0.0, the newest release it lists as reaching Qiskit "
+            "(the current one is 1.1.0).",
+            page,
+        )
+
+    def test_a_package_requiring_qiskit_itself_keeps_its_own(self):
+        """And no graph of an older release that did not"""
+        page = self.rendered(self.package(version="1.1.0", requires_qiskit=">=2.0"))
+        self.assertIn("| >=2.0 |", page)
+        self.assertNotIn("through other packages", page)
+
+    def test_a_stored_requirement_the_current_release_dropped_is_not_its_own(self):
+        """`requires_qiskit` stays in the file after a release stops declaring qiskit"""
+        page = self.rendered(self.package(requires_qiskit=">=2.0"))
+        self.assertNotIn("| >=2.0 |", page)
+        self.assertIn("| <3 | through `qiskit-aer<0.19` |", page)
+        self.assertIn(
+            "### :material-graph-outline: Qiskit through other packages", page
+        )
+
+    def test_a_package_that_is_not_an_indirect_dependent_has_none(self):
+        """Most of them: they depend on Qiskit directly, or not at all"""
+        page = "\n".join(
+            self.page(PyPIData(package_name="cherry")).generate_all_lines()
+        )
+        self.assertNotIn("through other packages", page)

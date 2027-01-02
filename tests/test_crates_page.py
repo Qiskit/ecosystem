@@ -12,7 +12,11 @@
 
 """Tests for the per-crate pages in docs/crates/"""
 
+import shutil
+import tempfile
+from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 
 from tests.common import named
 from ecosystem.crates import CratesData
@@ -21,6 +25,7 @@ from ecosystem.docs.crates_page import CratesPage
 from ecosystem.docs.project_page import ProjectPage
 from ecosystem.github import GitHubData
 from ecosystem.member import Member
+from ecosystem.metrics import MetricsStorage
 
 OWNER = "banana-org"
 REPO = "banana-repo"
@@ -28,7 +33,17 @@ UUID = "banana00-0000-0000-0000-000000000000"
 
 
 class CratesPageTestCase(TestCase):
-    """A page about one published crate, rendered from stored values only"""
+    """A page about one published crate, rendered from stored values only.
+
+    The metrics are an empty temporary directory, not `resources/metrics/`.
+    """
+
+    def setUp(self) -> None:
+        metrics_dir = Path(tempfile.mkdtemp())
+        patcher = patch.object(ProjectPage, "metrics", MetricsStorage(metrics_dir))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.addCleanup(shutil.rmtree, metrics_dir)
 
     @staticmethod
     def crate(**kwargs):
@@ -128,3 +143,50 @@ class TestTheCratesPage(CratesPageTestCase):
         """Which is what makes the crate page reachable"""
         section = "\n".join(ProjectPage(self.project(), "p/banana00.md").packages())
         self.assertIn("[`banana_parser`](../crates/banana_parser.md)", section)
+
+
+class TestTheCrateDependents(CratesPageTestCase):
+    """crates.io's dependents of the crate, out of `crates_dependents.csv`"""
+
+    def sample(self, month, direct, indirect):
+        """The counts, as `ci update_dependents` appends them"""
+        ProjectPage.metrics.dependents["crates"].append(
+            [
+                {
+                    "date": f"2026-{month:02d}-01",
+                    "member": self.project().name_id,
+                    "package": "banana_parser",
+                    "direct": direct,
+                    "indirect": indirect,
+                }
+            ]
+        )
+
+    def test_the_card_says_the_latest_counts(self):
+        """Linking crates.io's list, where they come from"""
+        self.sample(1, 12, 3)
+        self.assertIn(
+            "**Dependents** 12 direct, 3 indirect ([crates.io]"
+            "(https://crates.io/crates/banana_parser/reverse_dependencies))",
+            self.rendered(),
+        )
+
+    def test_the_months_are_bars_of_both_kinds(self):
+        """Next to the downloads"""
+        for month, direct, indirect in ((1, 9, 2), (2, 10, 2), (3, 12, 3)):
+            self.sample(month, direct, indirect)
+        self.assertIn('"subtitle":"12 direct and 3 indirect in total"', self.rendered())
+
+    def test_the_totals_say_only_the_newest_release_counts(self):
+        """Unlike deps.dev, crates.io lists the default version of each dependent"""
+        for month, direct, indirect in ((1, 10, 2), (2, 12, 3)):
+            self.sample(month, direct, indirect)
+        self.assertIn(
+            '"text":"Dependent packages","subtitle":"a crate counts if its newest '
+            'release depends on it"',
+            self.rendered(),
+        )
+
+    def test_no_samples_no_line(self):
+        """A crate deps.dev never answered for"""
+        self.assertNotIn("**Dependents**", self.rendered())
