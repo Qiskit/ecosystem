@@ -13,7 +13,9 @@
 """The `qiskit-dependents.md` page: who depends on Qiskit, and how the indirect ones do"""
 
 import mkdocs_gen_files
+from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.utils import canonicalize_name
+from packaging.version import InvalidVersion
 
 from ecosystem.docs import cell
 from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
@@ -92,6 +94,19 @@ class QiskitDependentsPage:
             lines.append(f"  class {node_id} {self.node_class(name, version)}")
         return lines
 
+    #: an arrow whose requirement rules out the newest release of where it points
+    FORCING = "stroke:#d2a106,stroke-width:3px"
+
+    def forces(self, requirement: str, name: str, version: str) -> bool:
+        """The requirement rules out the newest release, so the step holds this one back"""
+        newest = self.newest.get(name)
+        if not requirement or not newest or newest == version:
+            return False
+        try:
+            return not SpecifierSet(requirement).contains(newest, prereleases=True)
+        except (InvalidSpecifier, InvalidVersion):
+            return False
+
     def graph(self, name: str, version: str, paths: list[str]) -> list[str]:
         """A Mermaid flowchart of the stored paths of one dependent, into Qiskit.
 
@@ -109,12 +124,19 @@ class QiskitDependentsPage:
                     edges.append(edge)
                 previous = node
         lines = ["```mermaid", "flowchart LR"]
-        for (node_name, node_version), node_id in nodes.items():
+        releases = {node_id: release for release, node_id in nodes.items()}
+        for node_id, (node_name, node_version) in releases.items():
             lines += self.node(node_id, node_name, node_version)
-        for start, end, requirement in edges:
+        forcing = []
+        for position, (start, end, requirement) in enumerate(edges):
             arrow = f'-->|"{self.label(requirement)}"|' if requirement else "-->"
             lines.append(f"  {start} {arrow} {end}")
+            if self.forces(requirement, *releases[end]):
+                forcing.append(str(position))
         lines += [f"  classDef {kind} {style}" for kind, style in self.CLASSES.items()]
+        if forcing:
+            # Mermaid numbers the arrows in the order they are written
+            lines.append(f"  linkStyle {','.join(forcing)} {self.FORCING}")
         return lines + ["```"]
 
     def summary(self) -> list[str]:
@@ -167,7 +189,8 @@ class QiskitDependentsPage:
             "deps.dev resolves it, with the requirement each step meets on its arrow. A "
             "rounded box is a package in the Qiskit ecosystem, and opens its page. Green "
             "is the newest release of its package, yellow a Qiskit 2 release that is not "
-            "the newest, both as of the sample.",
+            "the newest, both as of the sample. A thick yellow arrow is a requirement "
+            "that rules out the newest release of where it points: what holds it back.",
             "",
         ]
         for (name, version), its_paths in paths.items():

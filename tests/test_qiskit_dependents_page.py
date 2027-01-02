@@ -165,6 +165,28 @@ class TestQiskitDependentsPage(TestCase):
         self.assertIn('  n1["qiskit<br>2.4.2"]\n  class n1 behind', page)
         self.assertEqual(1, page.count("class n1"))
 
+    def test_an_arrow_ruling_out_the_newest_is_yellow(self):
+        """Arrows count from 0 in the order written; a box at its newest has none"""
+        self.paths(
+            ("kiwi", "apple 2.0 (<2.1) > qiskit 2.4.2 (~=2.4.0)"),
+            ("kiwi", "lime 3.0 (>=3) > qiskit 2.4.2"),
+        )
+        self.metrics.qiskit_indirect_newest.write({"apple": "2.1", "qiskit": "2.6.3"})
+        page = self.rendered()
+        self.assertIn("  linkStyle 0,1 stroke:#d2a106,stroke-width:3px\n```", page)
+
+    def test_no_yellow_arrow_without_a_reason(self):
+        """A requirement the newest meets, none at all, or a newest unknown"""
+        self.paths(("kiwi", "apple 2.0 (>=1) > qiskit 2.4.2 > lime 1.0 (<2)"))
+        self.metrics.qiskit_indirect_newest.write({"apple": "2.1", "qiskit": "2.6.3"})
+        self.assertNotIn("linkStyle", self.rendered())
+
+    def test_a_requirement_that_is_no_specifier_is_no_reason(self):
+        """deps.dev's text is PEP 440, but a page must not fail on one that is not"""
+        self.paths(("kiwi", "apple 2.0 (banana) > qiskit 2.6.3"))
+        self.metrics.qiskit_indirect_newest.write({"apple": "2.1"})
+        self.assertNotIn("linkStyle", self.rendered())
+
     def test_paths_through_the_same_release_merge(self):
         """A release is one node, and an arrow is drawn once"""
         self.paths(
