@@ -17,6 +17,7 @@ import sys
 import os
 from pathlib import Path
 
+from packaging.utils import canonicalize_name
 from slugify import slugify
 
 from ecosystem.check import checker_nodeid, parse_exclusions
@@ -195,7 +196,8 @@ class CliCI:
                 ]
             )
 
-        for member in DAO(path=resources_dir).get_all():
+        members = DAO(path=resources_dir).get_all()
+        for member in members:
             if member.is_alumni:
                 continue
             for section in metrics.dependents:
@@ -203,17 +205,38 @@ class CliCI:
                     sample(member.name_id, section, package.package_name)
         sample(QiskitReleases.MEMBER, "pypi", QiskitReleases.PACKAGE)
         metrics.compact()
-        CliCI._qiskit_indirect_dependents(metrics)
+        current = {
+            canonicalize_name(package.package_name): package.version
+            for member in members
+            for package in member.pypi or []
+            if package.version
+        }
+        CliCI._qiskit_indirect_dependents(metrics, current)
 
     @staticmethod
-    def _qiskit_indirect_dependents(metrics: MetricsStorage):
+    def _qiskit_indirect_dependents(metrics: MetricsStorage, current=None):
         """Rewrites `qiskit_indirect_dependents.csv` and the newest release of every
-        package on its paths, or leaves both if anything failed"""
+        package on its paths, or leaves both if anything failed.
+
+        Args:
+            current: {normalized PyPI name: version} of the members' packages. deps.dev
+             lists an older release than the current one for most, so the current one is
+             tried first, and kept when it still reaches Qiskit only through others.
+        """
         qiskit = DepsDevPackage("pypi", QiskitReleases.PACKAGE)
         rows, names = [], set()
         try:
             for name, version in sorted(qiskit.indirect_dependents().items()):
                 qiskit_version, paths = qiskit.paths_from(name, version)
+                newer = (current or {}).get(canonicalize_name(name))
+                if newer and newer != version:
+                    newer_qiskit, newer_paths = qiskit.paths_from(name, newer)
+                    if newer_paths and all(len(p.steps) > 1 for p in newer_paths):
+                        version, qiskit_version, paths = (
+                            newer,
+                            newer_qiskit,
+                            newer_paths,
+                        )
                 for path in paths:
                     rows.append(
                         {

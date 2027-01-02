@@ -23,7 +23,7 @@ from ecosystem.docs.card import (
     qiskit_compatibility,
 )
 from .project_page import ProjectPage
-from .qiskit_dependents_page import DependencyGraph
+from .qiskit_dependents_page import DependencyGraph, requirements_through
 
 
 class PypiPage(ProjectPage):
@@ -46,19 +46,60 @@ class PypiPage(ProjectPage):
         lines += self.description() + [""]
         lines += self.general_summary()
         lines += self.over_time()
-        lines += qiskit_compatibility(self.package, heading=True)
+        lines += self.compatibility()
         lines += self.through_other_packages()
         # lines += self.checkups()
         return lines
 
-    def through_other_packages(self):
-        """The graph of how the package reaches Qiskit, if it does only through others"""
+    def indirect_rows(self) -> list[dict]:
+        """The stored paths to Qiskit of this package, if deps.dev lists it as indirect"""
         name = canonicalize_name(self.package.package_name)
-        rows = [
+        return [
             row
             for row in self.metrics.qiskit_indirect_dependents.read()
             if canonicalize_name(row["dependent"]) == name
         ]
+
+    def through_others(self) -> list[dict]:
+        """The paths, if it reaches Qiskit only through other packages.
+
+        deps.dev wins for the current release, since a stored `requires_qiskit` outlives a
+        release that dropped qiskit. For an older one, a qiskit declaration wins.
+        """
+        rows = self.indirect_rows()
+        if rows and rows[0]["version"] == self.package.version:
+            return rows
+        if getattr(self.package, "qiskit_declarations", None):
+            return []
+        return rows
+
+    def resolved_release(self, rows) -> str:
+        """Which release the paths are of, and the current one if that is another"""
+        version = rows[0]["version"]
+        if version == self.package.version:
+            return f"deps.dev resolves {version}"
+        return (
+            f"deps.dev resolves {version}, the newest release it lists as reaching Qiskit "
+            f"(the current one is {self.package.version})"
+        )
+
+    def compatibility(self):
+        """Its own Qiskit requirements, or what the packages it reaches Qiskit through ask"""
+        rows = self.through_others()
+        if not rows:
+            return qiskit_compatibility(self.package, heading=True)
+        lines = qiskit_compatibility(
+            self.package, heading=True, declarations=requirements_through(rows)
+        )
+        note = (
+            "It requires Qiskit only through other packages, so this is what they ask, "
+            f"as {self.resolved_release(rows)}."
+        )
+        return lines[:2] + [note, ""] + lines[2:]
+
+    def through_other_packages(self):
+        """The graph of how the package reaches Qiskit, if it does only through others"""
+        rows = self.through_others()
         if not rows:
             return []
         graphs = DependencyGraph(
@@ -67,10 +108,10 @@ class PypiPage(ProjectPage):
         first = rows[0]
         return [
             "\n---\n### :material-graph-outline: Qiskit through other packages\n",
-            f"deps.dev resolves {first['version']} to Qiskit {first['qiskit_version']} "
-            "only through other packages. The shortest paths, with the requirement each "
-            f"step meets on its arrow. {DependencyGraph.LEGEND} See "
-            "[all the Qiskit dependents](qiskit-dependents.md).",
+            f"How {first['version']} reaches Qiskit {first['qiskit_version']}: the "
+            "shortest paths, with the requirement each step meets on its arrow. "
+            f"{DependencyGraph.LEGEND} See [all the Qiskit dependents]"
+            "(qiskit-dependents.md).",
             "",
             *graphs.lines(
                 first["dependent"], first["version"], [r["path"] for r in rows]

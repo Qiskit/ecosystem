@@ -15,13 +15,60 @@
 import mkdocs_gen_files
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.utils import canonicalize_name
-from packaging.version import InvalidVersion
+from packaging.version import InvalidVersion, Version
 
 from ecosystem.docs import cell
 from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
 from ecosystem.docs.project_page import ProjectPage
 from ecosystem.metrics import MetricsStorage
-from ecosystem.qiskit_requirement import QiskitReleases
+from ecosystem.qiskit_requirement import QiskitReleases, QiskitRequirement
+
+
+def requirements_through(rows: list[dict]) -> list[QiskitRequirement]:
+    """What the stored paths of one dependent ask of Qiskit, one per dependency they start at.
+
+    The paths are one resolved install, so everything through a dependency applies at
+    once: the requirements are intersected, and written without the clauses that tell no
+    Qiskit release apart.
+    """
+    through = {}
+    for row in rows:
+        steps = [step.split(" ", 2) for step in row["path"].split(" > ")]
+        if len(steps) < 2:
+            continue  # a direct requirement is the package's own, not through anything
+        first, last = steps[0], steps[-1]
+        via = first[0] + (first[2][1:-1] if len(first) > 2 else "")
+        specifier = last[2][1:-1] if len(last) > 2 else ""
+        through.setdefault(via, []).append(specifier)
+    return [
+        QiskitRequirement(specifier=simplest(specifiers), via=via)
+        for via, specifiers in through.items()
+    ]
+
+
+def simplest(specifiers: list[str]) -> str:
+    """The intersection of some specifiers, keeping only the tightest bound on each side.
+
+    Not against the releases there are: `<3` rules out none today and is still the cap.
+    """
+    lower, upper, others = None, None, set()
+    for clause in (c for s in specifiers for c in SpecifierSet(s or "")):
+        try:
+            bound = Version(clause.version)
+        except InvalidVersion:
+            others.add(str(clause))
+            continue
+        # at the same version, the exclusive one is the tighter
+        if clause.operator in (">=", ">"):
+            key = (bound, clause.operator == ">")
+            lower = max(lower or (key, clause), (key, clause), key=lambda b: b[0])
+        elif clause.operator in ("<=", "<"):
+            key = (bound, clause.operator == "<=")
+            upper = min(upper or (key, clause), (key, clause), key=lambda b: b[0])
+        else:
+            others.add(str(clause))
+    kept = others | {str(b[1]) for b in (lower, upper) if b}
+    return str(SpecifierSet(",".join(kept))) or ">=0"
 
 
 class DependencyGraph:
@@ -31,8 +78,9 @@ class DependencyGraph:
     LEGEND = (
         "A rounded box is a package in the Qiskit ecosystem, and opens its page. Green is "
         "the newest release of its package, yellow a Qiskit 2 release that is not the "
-        "newest, both as of the sample. A thick yellow arrow is a requirement that rules "
-        "out the newest release of where it points: what holds it back."
+        "newest, both as of the sample, and red a Qiskit older than 2.0. A thick yellow "
+        "arrow is a requirement that rules out the newest release of where it points: "
+        "what holds it back."
     )
 
     def __init__(self, members: set[str], newest: dict[str, str]):
@@ -54,20 +102,29 @@ class DependencyGraph:
         """Text inside a Mermaid label: `<` and `>` as entities, not as tags"""
         return text.replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
 
-    #: how a release is told apart: the newest of its package, a Qiskit 2 behind it
+    #: how a release is told apart: the newest of its package, a Qiskit 2 behind it, a
+    #: Qiskit older than 2.0
     CLASSES = {
         "newest": "fill:#a7f0ba,stroke:#198038,color:#161616",
         "behind": "fill:#fddc69,stroke:#8e6a00,color:#161616",
+        "old": "fill:#ffb3b8,stroke:#da1e28,color:#161616",
     }
 
     def node_class(self, name: str, version: str) -> str | None:
-        """`newest` for the newest release, `behind` for an older Qiskit 2"""
+        """`newest` for the newest release, `behind` for an older Qiskit 2, `old` for a
+        Qiskit before 2.0"""
         newest = self.newest.get(name)
         if newest == version:
             return "newest"
-        if name == QiskitReleases.PACKAGE and newest and version.split(".")[0] == "2":
-            return "behind"
-        return None
+        if name != QiskitReleases.PACKAGE:
+            return None
+        try:
+            major = Version(version).major
+        except InvalidVersion:
+            return None
+        if major < 2:
+            return "old"
+        return "behind" if newest and major == 2 else None
 
     def node(self, node_id: str, name: str, version: str) -> list[str]:
         """A box, or a rounded one linking its page for a member's package"""
@@ -99,11 +156,11 @@ class DependencyGraph:
         except (InvalidSpecifier, InvalidVersion):
             return False
 
-    def lines(self, name: str, version: str, paths: list[str]) -> list[str]:
-        """A Mermaid flowchart of the stored paths of one dependent, into Qiskit.
+    @staticmethod
+    def merged(name: str, version: str, paths: list[str]):
+        """{node id: release} and the arrows (from, to, requirement) of the paths.
 
-        A node is a release (name and version), so paths through the same one merge; an
-        arrow carries the requirement it met.
+        A node is a release (name and version), so paths through the same one merge.
         """
         nodes, edges = {(name, version): "n0"}, []
         for path in paths:
@@ -115,8 +172,13 @@ class DependencyGraph:
                 if edge not in edges:
                     edges.append(edge)
                 previous = node
+        return {node_id: release for release, node_id in nodes.items()}, edges
+
+    def lines(self, name: str, version: str, paths: list[str]) -> list[str]:
+        """A Mermaid flowchart of the stored paths of one dependent, into Qiskit, an
+        arrow carrying the requirement it met"""
+        releases, edges = self.merged(name, version, paths)
         lines = ["```mermaid", "flowchart LR"]
-        releases = {node_id: release for release, node_id in nodes.items()}
         for node_id, (node_name, node_version) in releases.items():
             lines += self.node(node_id, node_name, node_version)
         forcing = []

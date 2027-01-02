@@ -446,7 +446,7 @@ def pip_install_target(owner, repo, path=None):
     return target
 
 
-def qiskit_compatibility(package, heading=False):
+def qiskit_compatibility(package, heading=False, declarations=None):
     """The Qiskit compatibility table of a Python distribution.
 
     A section of the `pypi/` and `pip-source/` pages rather than a bullet inside their
@@ -456,8 +456,10 @@ def qiskit_compatibility(package, heading=False):
     on either card.
     """
     # a card carries the values flattened onto itself, a section answers with what it
-    # declares, which for a conditional distribution is its `requires` entries
-    declarations = getattr(package, "qiskit_declarations", None)
+    # declares, which for a conditional distribution is its `requires` entries; a caller
+    # can bring its own, like the requirements of the packages it reaches Qiskit through
+    if declarations is None:
+        declarations = getattr(package, "qiskit_declarations", None)
     if declarations is None:
         declarations = [package] if package.requires_qiskit else []
     if not declarations:
@@ -505,9 +507,12 @@ def _needed_by(declaration):
     """What has to be true for a requirement to apply, as a table cell"""
     extra = getattr(declaration, "extra", None)
     environment = getattr(declaration, "environment", None)
+    via = getattr(declaration, "via", None)
     parts = [f"`[{extra}]`" for extra in (extra,) if extra]
     if environment:
         parts.append(environment)
+    if via:
+        parts.append(f"through `{via}`")
     return ", ".join(parts) or "the package itself"
 
 

@@ -273,6 +273,42 @@ class TestQiskitThroughOtherPackages(PypiPageTestCase):
             page = self.rendered()
         self.assertIn('  click n1 href "../qiskit-aer/"', page)
 
+    def test_a_qiskit_compatibility_section_out_of_the_paths(self):
+        """What the packages it reaches Qiskit through ask, saying which release"""
+        page = self.rendered()
+        self.assertIn("### :simple-qiskit: Qiskit compatibility", page)
+        self.assertIn("| Requires | Needed by | V1 | V2 | Highest supported |", page)
+        self.assertIn("| <3 | through `qiskit-aer<0.19` |", page)
+        self.assertIn(
+            "It requires Qiskit only through other packages, so this is what they ask, "
+            "as deps.dev resolves 1.0.0.",
+            page,
+        )
+
+    def test_an_older_release_than_the_current_one_is_said(self):
+        """deps.dev lags behind new releases, by weeks"""
+        page = self.rendered(self.package(version="1.1.0"))
+        self.assertIn(
+            "as deps.dev resolves 1.0.0, the newest release it lists as reaching Qiskit "
+            "(the current one is 1.1.0).",
+            page,
+        )
+
+    def test_a_package_requiring_qiskit_itself_keeps_its_own(self):
+        """And no graph of an older release that did not"""
+        page = self.rendered(self.package(version="1.1.0", requires_qiskit=">=2.0"))
+        self.assertIn("| >=2.0 |", page)
+        self.assertNotIn("through other packages", page)
+
+    def test_a_stored_requirement_the_current_release_dropped_is_not_its_own(self):
+        """`requires_qiskit` stays in the file after a release stops declaring qiskit"""
+        page = self.rendered(self.package(requires_qiskit=">=2.0"))
+        self.assertNotIn("| >=2.0 |", page)
+        self.assertIn("| <3 | through `qiskit-aer<0.19` |", page)
+        self.assertIn(
+            "### :material-graph-outline: Qiskit through other packages", page
+        )
+
     def test_a_package_that_is_not_an_indirect_dependent_has_none(self):
         """Most of them: they depend on Qiskit directly, or not at all"""
         page = "\n".join(

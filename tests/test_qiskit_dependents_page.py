@@ -17,7 +17,10 @@ import tempfile
 from pathlib import Path
 from unittest import TestCase
 
-from ecosystem.docs.qiskit_dependents_page import QiskitDependentsPage
+from ecosystem.docs.qiskit_dependents_page import (
+    QiskitDependentsPage,
+    requirements_through,
+)
 from ecosystem.metrics import MetricsStorage
 
 
@@ -126,6 +129,7 @@ class TestQiskitDependentsPage(TestCase):
                     "  n3 --> n2",
                     "  classDef newest fill:#a7f0ba,stroke:#198038,color:#161616",
                     "  classDef behind fill:#fddc69,stroke:#8e6a00,color:#161616",
+                    "  classDef old fill:#ffb3b8,stroke:#da1e28,color:#161616",
                     "```",
                 ]
             ),
@@ -155,15 +159,20 @@ class TestQiskitDependentsPage(TestCase):
         self.assertIn("  class n2 newest", page)
 
     def test_a_qiskit_2_behind_the_newest_is_yellow(self):
-        """An older major is neither"""
+        """And one before 2.0 is red, whatever the newest"""
         self.paths(
             ("kiwi", "qiskit 2.4.2"),
             ("lime", "qiskit 1.4.5"),
         )
         self.metrics.qiskit_indirect_newest.write({"qiskit": "2.6.3"})
-        page = self.rendered()
-        self.assertIn('  n1["qiskit<br>2.4.2"]\n  class n1 behind', page)
-        self.assertEqual(1, page.count("class n1"))
+        kiwi, lime = self.rendered().split("**[lime]")
+        self.assertIn('  n1["qiskit<br>2.4.2"]\n  class n1 behind', kiwi)
+        self.assertIn('  n1["qiskit<br>1.4.5"]\n  class n1 old', lime)
+
+    def test_a_qiskit_before_2_is_red_with_no_newest_known(self):
+        """It is old whatever came after it"""
+        self.paths(("kiwi", "qiskit 0.46.3"))
+        self.assertIn("  class n1 old", self.rendered())
 
     def test_an_arrow_ruling_out_the_newest_is_yellow(self):
         """Arrows count from 0 in the order written; a box at its newest has none"""
@@ -201,3 +210,39 @@ class TestQiskitDependentsPage(TestCase):
         """Rather than to PyPI"""
         self.paths(("apple", "lime 2.0 > qiskit 2.6.3"))
         self.assertIn("**[apple](apple.md)** 1.0", self.rendered({"apple"}))
+
+
+class TestRequirementsThrough(TestCase):
+    """What the paths of one dependent ask of Qiskit, for its compatibility table"""
+
+    @staticmethod
+    def rows(*paths):
+        """Stored rows of one dependent"""
+        return [{"dependent": "kiwi", "version": "1.0", "path": p} for p in paths]
+
+    def test_a_row_per_dependency_the_paths_start_at(self):
+        """Named as the release declares it"""
+        rows = self.rows(
+            "apple 2.0 (~=2.0) > qiskit 2.6.3 (<3,>=2.0)",
+            "lime 3.0 > qiskit 2.6.3 (>=1.0)",
+        )
+        self.assertEqual(
+            [("apple~=2.0", "<3,>=2.0"), ("lime", ">=1.0")],
+            [(r.via, r.specifier) for r in requirements_through(rows)],
+        )
+
+    def test_the_paths_through_one_dependency_apply_at_once(self):
+        """Intersected, and the clauses that rule out no release dropped"""
+        rows = self.rows(
+            "apple 2.0 > qiskit 2.6.3 (<3,>=2.6.3)",
+            "apple 2.0 > lime 3.0 > qiskit 2.6.3 (<3.0.0,>=2.3.0)",
+        )
+        (requirement,) = requirements_through(rows)
+        self.assertEqual("<3,>=2.6.3", requirement.specifier)
+        self.assertFalse(requirement.compatible_with_qiskit_v1)
+        self.assertTrue(requirement.compatible_with_qiskit_v2)
+
+    def test_no_requirement_at_the_end_is_any_qiskit(self):
+        """A bare `qiskit`"""
+        (requirement,) = requirements_through(self.rows("apple 2.0 > qiskit 2.6.3"))
+        self.assertEqual(">=0", requirement.specifier)

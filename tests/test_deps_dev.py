@@ -54,9 +54,12 @@ def fake_deps_dev(versions, answers, graphs=None):
             return answers[version]
         if url.endswith(":dependencies"):
             name = url.split("/packages/")[1].split("/")[0]
-            if name not in (graphs or {}):
+            version = url.split("/versions/")[1].split(":")[0]
+            # a graph of one release, or of whichever is asked
+            found = (graphs or {}).get((name, version), (graphs or {}).get(name))
+            if found is None:
                 raise EcosystemError(f"Bad response {url}: Not Found (404)")
-            return graphs[name]
+            return found
         return {
             "versions": [
                 {"versionKey": {"version": v}, "isDefault": v == versions[-1]}
@@ -271,6 +274,55 @@ package_name = "banana"
         self.assertEqual(
             {"apple": "1.0", "kiwi": "1.0", "qiskit": "1.0"},
             self.metrics.qiskit_indirect_newest.read(),
+        )
+
+    def member_at(self, version):
+        """A member whose package is kiwi, at `version`"""
+        member = self.path / "members" / "kiwi_1.toml"
+        member.write_text(
+            'name = "Kiwi"\nurl = "https://github.com/kiwi-org/kiwi"\n\n'
+            f'[[pypi]]\npackage_name = "kiwi"\nversion = "{version}"\n'
+        )
+
+    def test_a_members_current_release_is_resolved_first(self):
+        """deps.dev lists an older one, for most of them"""
+        self.member_at("2.0")
+        nodes = [("kiwi", "2.0"), ("lime", "3.0"), ("qiskit", "2.6.3")]
+        graphs = {
+            ("kiwi", "1.0"): graph(
+                (0, 1, ""), nodes=[("kiwi", "1.0"), ("qiskit", "2.0")]
+            ),
+            ("kiwi", "2.0"): graph((0, 1, ""), (1, 2, ""), nodes=nodes),
+        }
+        self.run_it({"1.0": answer([], ["kiwi"])}, graphs)
+        (row,) = self.metrics.qiskit_indirect_dependents.read()
+        self.assertEqual(
+            ("2.0", "lime 3.0 > qiskit 2.6.3"), (row["version"], row["path"])
+        )
+
+    def test_a_current_release_deps_dev_has_not_resolved_is_not_the_one(self):
+        """it lags weeks behind new releases"""
+        self.member_at("2.0")
+        old = [("kiwi", "1.0"), ("lime", "3.0"), ("qiskit", "2.0")]
+        graphs = {("kiwi", "1.0"): graph((0, 1, ""), (1, 2, ""), nodes=old)}
+        self.run_it({"1.0": answer([], ["kiwi"])}, graphs)
+        (row,) = self.metrics.qiskit_indirect_dependents.read()
+        self.assertEqual("1.0", row["version"])
+
+    def test_a_current_release_requiring_qiskit_itself_is_not_the_one(self):
+        """deps.dev counts the package as indirect for the older one"""
+        self.member_at("2.0")
+        old = [("kiwi", "1.0"), ("lime", "3.0"), ("qiskit", "2.0")]
+        graphs = {
+            ("kiwi", "1.0"): graph((0, 1, ""), (1, 2, ""), nodes=old),
+            ("kiwi", "2.0"): graph(
+                (0, 1, ""), nodes=[("kiwi", "2.0"), ("qiskit", "2.6.3")]
+            ),
+        }
+        self.run_it({"1.0": answer([], ["kiwi"])}, graphs)
+        self.assertEqual(
+            {"1.0"},
+            {r["version"] for r in self.metrics.qiskit_indirect_dependents.read()},
         )
 
     def test_once_a_week(self):
