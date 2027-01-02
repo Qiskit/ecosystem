@@ -19,7 +19,8 @@ package, directly and indirectly: as [deps.dev](https://deps.dev) resolves them 
 and from crates.io's reverse dependencies for crates. They are sampled weekly, and
 Qiskit's are the rows with no member.
 `qiskit_indirect_dependents.csv` has a row per path from each indirect dependent of
-Qiskit to the Qiskit it resolves to, rewritten on every sample.
+Qiskit to the Qiskit it resolves to, and `qiskit_indirect_newest.csv` the newest release
+of every package on those paths; both are rewritten on every sample.
 
 `highest_supported_qiskit_version = "LATEST"` in a member file means the newest Qiskit
 release, read from Qiskit's rows in `releases.csv`, so a Qiskit release does not rewrite

@@ -71,10 +71,25 @@ class DepsDevPackage:
         self.system = self.SYSTEMS[source]
         self._per_version = None
 
+    def package(self) -> dict:
+        """deps.dev's package: its versions, and which one is the default"""
+        return request_json(f"{self.API}/{self.system}/packages/{quote(self.name)}")
+
     def versions(self) -> list[str]:
         """Every version deps.dev has of the package"""
-        package = request_json(f"{self.API}/{self.system}/packages/{quote(self.name)}")
-        return [version["versionKey"]["version"] for version in package["versions"]]
+        return [v["versionKey"]["version"] for v in self.package()["versions"]]
+
+    def newest(self) -> str | None:
+        """The default version, the registry's newest final release; a 404 is None"""
+        try:
+            versions = self.package()["versions"]
+        except EcosystemError as error:
+            if "(404)" in str(error):
+                return None
+            raise
+        return next(
+            (v["versionKey"]["version"] for v in versions if v.get("isDefault")), None
+        )
 
     def version_dependents(self, version: str) -> dict | None:
         """The website's dependents of one version, or None when deps.dev has no list"""

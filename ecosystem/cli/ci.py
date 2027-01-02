@@ -207,25 +207,29 @@ class CliCI:
 
     @staticmethod
     def _qiskit_indirect_dependents(metrics: MetricsStorage):
-        """Rewrites `qiskit_indirect_dependents.csv`, or leaves it if anything failed"""
+        """Rewrites `qiskit_indirect_dependents.csv` and the newest release of every
+        package on its paths, or leaves both if anything failed"""
         qiskit = DepsDevPackage("pypi", QiskitReleases.PACKAGE)
-        rows = []
+        rows, names = [], set()
         try:
             for name, version in sorted(qiskit.indirect_dependents().items()):
                 qiskit_version, paths = qiskit.paths_from(name, version)
-                rows += [
-                    {
-                        "dependent": name,
-                        "version": version,
-                        "qiskit_version": qiskit_version,
-                        "path": str(path),
-                    }
-                    for path in paths
-                ]
+                for path in paths:
+                    rows.append(
+                        {
+                            "dependent": name,
+                            "version": version,
+                            "qiskit_version": qiskit_version,
+                            "path": str(path),
+                        }
+                    )
+                    names |= {name} | {step[0] for step in path.steps}
+            newest = {name: DepsDevPackage("pypi", name).newest() for name in names}
         except EcosystemError as error:
             print(f"::warning::Qiskit's indirect dependents stay as they were: {error}")
             return
         metrics.qiskit_indirect_dependents.write(rows)
+        metrics.qiskit_indirect_newest.write(newest)
 
     @staticmethod
     def update_member_data(

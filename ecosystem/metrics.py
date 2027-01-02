@@ -406,6 +406,38 @@ class IndirectDependentsFile:
             )
 
 
+class NewestReleasesFile:
+    """`qiskit_indirect_newest.csv`: the newest release of every package on those paths.
+
+    Taken with the paths, so a graph can tell a release that is the newest from one that
+    is behind, as they were that week.
+    """
+
+    HEADER = ["package", "version"]
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    def read(self) -> dict[str, str]:
+        """{package: newest version}"""
+        if not self.path.exists():
+            return {}
+        with open(self.path, newline="") as file:
+            return {row["package"]: row["version"] for row in csv.DictReader(file)}
+
+    def write(self, newest: dict[str, str | None]):
+        """Replaces the file, sorted by package; a package with no version is left out"""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(self.HEADER)
+            writer.writerows(
+                (name, newest[name])
+                for name in sorted(newest, key=str.lower)
+                if newest[name]
+            )
+
+
 class MetricsStorage:
     """The `resources/metrics/` files: the samples, the releases and the dependents"""
 
@@ -424,6 +456,9 @@ class MetricsStorage:
         }
         self.qiskit_indirect_dependents = IndirectDependentsFile(
             self.metrics_dir / "qiskit_indirect_dependents.csv"
+        )
+        self.qiskit_indirect_newest = NewestReleasesFile(
+            self.metrics_dir / "qiskit_indirect_newest.csv"
         )
 
     @staticmethod

@@ -57,7 +57,12 @@ def fake_deps_dev(versions, answers, graphs=None):
             if name not in (graphs or {}):
                 raise EcosystemError(f"Bad response {url}: Not Found (404)")
             return graphs[name]
-        return {"versions": [{"versionKey": {"version": v}} for v in versions]}
+        return {
+            "versions": [
+                {"versionKey": {"version": v}, "isDefault": v == versions[-1]}
+                for v in versions
+            ]
+        }
 
     return patch("ecosystem.deps_dev.request_json", side_effect=request)
 
@@ -117,6 +122,23 @@ class TestCounts(TestCase):
         with fake_deps_dev(list(answers), answers):
             dependents = DepsDevPackage("pypi", "banana").indirect_dependents()
         self.assertEqual({"kiwi": "0.10"}, dependents)
+
+
+class TestNewest(TestCase):
+    """The default version, which deps.dev takes as the current one"""
+
+    def test_the_default_version(self):
+        """Not the last listed, which can be a pre-release"""
+        versions = {"versions": [{"versionKey": {"version": v}} for v in ("1", "2")]}
+        versions["versions"][0]["isDefault"] = True
+        with patch("ecosystem.deps_dev.request_json", return_value=versions):
+            self.assertEqual("1", DepsDevPackage("pypi", "banana").newest())
+
+    def test_a_package_deps_dev_does_not_know(self):
+        """Is no newest, not a failure"""
+        error = EcosystemError("Bad response: Not Found (404)")
+        with patch("ecosystem.deps_dev.request_json", side_effect=error):
+            self.assertIsNone(DepsDevPackage("pypi", "banana").newest())
 
 
 class TestPaths(TestCase):
@@ -234,6 +256,21 @@ package_name = "banana"
                 }
             ],
             self.metrics.qiskit_indirect_dependents.read(),
+        )
+
+    def test_the_newest_release_of_every_package_on_the_paths(self):
+        """The dependent, each step and Qiskit, for the graphs to color"""
+        graphs = {
+            "kiwi": graph(
+                (0, 1, ""),
+                (1, 2, ">=2"),
+                nodes=[("kiwi", "1.0"), ("apple", "2.0"), ("qiskit", "2.6.3")],
+            )
+        }
+        self.run_it({"1.0": answer(["apple"], ["kiwi"])}, graphs)
+        self.assertEqual(
+            {"apple": "1.0", "kiwi": "1.0", "qiskit": "1.0"},
+            self.metrics.qiskit_indirect_newest.read(),
         )
 
     def test_once_a_week(self):

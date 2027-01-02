@@ -13,6 +13,7 @@
 """The `qiskit-dependents.md` page: who depends on Qiskit, and how the indirect ones do"""
 
 import mkdocs_gen_files
+from packaging.utils import canonicalize_name
 
 from ecosystem.docs import cell
 from ecosystem.docs.metrics_chart import MetricsChart, MonthlyChange
@@ -33,7 +34,9 @@ class QiskitDependentsPage:
             members: the PyPI names that have a page of their own, to link them.
         """
         self.metrics = metrics
-        self.members = members
+        # deps.dev names are normalized, member files are not always
+        self.pages = {canonicalize_name(name): name for name in members}
+        self.newest = metrics.qiskit_indirect_newest.read()
 
     @property
     def series(self) -> list[dict]:
@@ -42,10 +45,14 @@ class QiskitDependentsPage:
             QiskitReleases.MEMBER, QiskitReleases.PACKAGE
         )
 
+    def page(self, name: str) -> str | None:
+        """The name of the package's page here, if it is a member's"""
+        return self.pages.get(canonicalize_name(name))
+
     def link(self, name: str) -> str:
         """A package, linked to its page here if it has one, or to PyPI"""
-        if name in self.members:
-            return f"[{cell(name)}](pypi/{name}.md)"
+        if self.page(name):
+            return f"[{cell(name)}](pypi/{self.page(name)}.md)"
         return f"[{cell(name)}](https://pypi.org/project/{name}/)"
 
     @staticmethod
@@ -53,8 +60,39 @@ class QiskitDependentsPage:
         """Text inside a Mermaid label: `<` and `>` as entities, not as tags"""
         return text.replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
 
-    @classmethod
-    def graph(cls, name: str, version: str, paths: list[str]) -> list[str]:
+    #: how a release is told apart: the newest of its package, a Qiskit 2 behind it
+    CLASSES = {
+        "newest": "fill:#a7f0ba,stroke:#198038,color:#161616",
+        "behind": "fill:#fddc69,stroke:#8e6a00,color:#161616",
+    }
+
+    def node_class(self, name: str, version: str) -> str | None:
+        """`newest` for the newest release, `behind` for an older Qiskit 2"""
+        newest = self.newest.get(name)
+        if newest == version:
+            return "newest"
+        if name == QiskitReleases.PACKAGE and newest and version.split(".")[0] == "2":
+            return "behind"
+        return None
+
+    def node(self, node_id: str, name: str, version: str) -> list[str]:
+        """A box, or a rounded one linking its page for a member's package"""
+        text = f'"{self.label(name)}<br>{self.label(version)}"'
+        page = self.page(name)
+        if not page:
+            lines = [f"  {node_id}[{text}]"]
+        else:
+            # relative to this page's URL, `qiskit-dependents/`
+            lines = [
+                f"  {node_id}([{text}])",
+                f'  click {node_id} href "../pypi/{page}/" "{self.label(name)} in the '
+                'Qiskit ecosystem"',
+            ]
+        if self.node_class(name, version):
+            lines.append(f"  class {node_id} {self.node_class(name, version)}")
+        return lines
+
+    def graph(self, name: str, version: str, paths: list[str]) -> list[str]:
         """A Mermaid flowchart of the stored paths of one dependent, into Qiskit.
 
         A node is a release (name and version), so paths through the same one merge; an
@@ -71,12 +109,12 @@ class QiskitDependentsPage:
                     edges.append(edge)
                 previous = node
         lines = ["```mermaid", "flowchart LR"]
-        lines += [
-            f'  {i}["{cls.label(n)}<br>{cls.label(v)}"]' for (n, v), i in nodes.items()
-        ]
+        for (node_name, node_version), node_id in nodes.items():
+            lines += self.node(node_id, node_name, node_version)
         for start, end, requirement in edges:
-            arrow = f'-->|"{cls.label(requirement)}"|' if requirement else "-->"
+            arrow = f'-->|"{self.label(requirement)}"|' if requirement else "-->"
             lines.append(f"  {start} {arrow} {end}")
+        lines += [f"  classDef {kind} {style}" for kind, style in self.CLASSES.items()]
         return lines + ["```"]
 
     def summary(self) -> list[str]:
@@ -126,7 +164,10 @@ class QiskitDependentsPage:
             "## Indirect dependents",
             "",
             "The shortest paths from the newest release of each that reaches Qiskit, as "
-            "deps.dev resolves it, with the requirement each step meets on its arrow.",
+            "deps.dev resolves it, with the requirement each step meets on its arrow. A "
+            "rounded box is a package in the Qiskit ecosystem, and opens its page. Green "
+            "is the newest release of its package, yellow a Qiskit 2 release that is not "
+            "the newest, both as of the sample.",
             "",
         ]
         for (name, version), its_paths in paths.items():

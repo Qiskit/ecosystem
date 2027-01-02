@@ -124,11 +124,46 @@ class TestQiskitDependentsPage(TestCase):
                     '  n1 -->|"#lt;3"| n2',
                     "  n0 --> n3",
                     "  n3 --> n2",
+                    "  classDef newest fill:#a7f0ba,stroke:#198038,color:#161616",
+                    "  classDef behind fill:#fddc69,stroke:#8e6a00,color:#161616",
                     "```",
                 ]
             ),
             self.rendered(),
         )
+
+    def test_a_member_package_is_rounded_and_opens_its_page(self):
+        """Matched on the normalized name, as deps.dev normalizes them"""
+        self.paths(("kiwi", "qiskit-aer 0.18.4 > qiskit 2.6.3"))
+        page = self.rendered({"Qiskit_Aer"})
+        self.assertIn('  n1(["qiskit-aer<br>0.18.4"])', page)
+        self.assertIn(
+            '  click n1 href "../pypi/Qiskit_Aer/" "qiskit-aer in the Qiskit ecosystem"',
+            page,
+        )
+        self.assertIn('  n0["kiwi<br>1.0"]', page)
+
+    def test_the_newest_release_is_green(self):
+        """Of any package, Qiskit included, as `qiskit_indirect_newest.csv` says"""
+        self.paths(("kiwi", "apple 2.0 > qiskit 2.6.3"))
+        self.metrics.qiskit_indirect_newest.write(
+            {"kiwi": "1.0", "apple": "2.1", "qiskit": "2.6.3"}
+        )
+        page = self.rendered()
+        self.assertIn("  class n0 newest", page)
+        self.assertNotIn("class n1", page)
+        self.assertIn("  class n2 newest", page)
+
+    def test_a_qiskit_2_behind_the_newest_is_yellow(self):
+        """An older major is neither"""
+        self.paths(
+            ("kiwi", "qiskit 2.4.2"),
+            ("lime", "qiskit 1.4.5"),
+        )
+        self.metrics.qiskit_indirect_newest.write({"qiskit": "2.6.3"})
+        page = self.rendered()
+        self.assertIn('  n1["qiskit<br>2.4.2"]\n  class n1 behind', page)
+        self.assertEqual(1, page.count("class n1"))
 
     def test_paths_through_the_same_release_merge(self):
         """A release is one node, and an arrow is drawn once"""
